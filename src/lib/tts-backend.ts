@@ -215,6 +215,12 @@ export function effectiveVoice(voice: string, backend: Pick<TtsBackend, "provide
   if (backend.provider !== "openai" || !backend.defaultVoice) {
     return asked;
   }
+  // A server that lists no voices (an audio.cpp one answers { voices: [] })
+  // says nothing about what it takes, so what was chosen is what is sent;
+  // a choice the server rejects fails audibly (issue 88), not silently.
+  if (serverVoices.length === 0) {
+    return asked;
+  }
   const kokoroId = TTS_VOICES.some((entry) => entry.id === asked);
   // The voice mixer makes weighted Kokoro blends ("af_nicole(60)+am_onyx(40)")
   // as easily as a single voice, so one carried to a server without those

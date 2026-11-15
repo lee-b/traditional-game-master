@@ -139,6 +139,9 @@ await test("a Kokoro voice on a server without it becomes the default voice", ()
   // A server whose list answers in Kokoro's shape speaks Kokoro voices even
   // when this one is missing from the list: what was chosen is what is sent.
   assert.equal(effectiveVoice("af_heart", openai, ["bm_lewis", "af_nicole"]), "af_heart");
+  // A server that lists nothing (audio.cpp answers { voices: [] }) says
+  // nothing about what it takes, so the chosen voice is sent as written.
+  assert.equal(effectiveVoice("af_heart", openai, []), "af_heart");
   // A custom voice is the server's to understand.
   assert.equal(effectiveVoice("alloy+nova", openai, ["alloy"]), "alloy+nova");
   assert.equal(effectiveVoice("david attenborough, but more dramatic", openai, []), "david attenborough, but more dramatic");
