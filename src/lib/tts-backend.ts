@@ -10,6 +10,7 @@ import { builtinVoice, HUSHED_VOICE, hushedVoice } from "@/lib/kokoro-logic";
 import { kokoroInstalled } from "@/lib/kokoro-install";
 import { KOKORO_RATE, speakKokoro } from "@/lib/kokoro";
 import { encodeSpeech, shapedPace, speechEncoder } from "@/lib/speech-shape";
+import { KOKORO_ID } from "@/lib/tts-cast";
 import { TTS_VOICES } from "@/lib/tts-voices";
 import { REALTIME_ENDPOINT, REALTIME_VOICES, RealtimeSpeechError, realtimeSpeech, realtimeVoice } from "@/lib/tts-realtime";
 
@@ -198,26 +199,54 @@ export function fallbackVoices(backend: Pick<TtsBackend, "provider" | "v1">): st
   return isOpenAiHost(backend.v1) ? OPENAI_TTS_VOICES : [];
 }
 
-// The voice actually asked for. Campaigns, personalities and NPCs made on a
-// Kokoro server carry Kokoro voice ids; on a server that has no such voice
-// they would fail every passage, so a Kokoro id the server does not list
-// becomes the server's default voice. Anything else is sent as written: a
-// custom voice string is the server's to understand.
+// The voice actually asked for, and the one that goes out. A voice the
+// server lists, and a custom string, are sent as written: the server is to
+// understand them. On an OpenAI-kind server (any /v1/audio/speech, not only
+// api.openai.com) a shipped Kokoro id it does not list would fail every
+// passage — campaigns, NPCs and voices made on a Kokoro server carry Kokoro
+// ids — so it becomes the server's default voice. But only when the server
+// cannot speak Kokoro ids at all: one whose voice list answers in Kokoro's
+// own shape does, whatever its list endpoint omits (issue 89: a speech
+// server whose list skipped af_bella heard "af_bella" as "bm_lewis"). The
+// same-shaped list is what the picker and the casting pool read, so the
+// server and the table agree on what its voices are.
 export function effectiveVoice(voice: string, backend: Pick<TtsBackend, "provider" | "defaultVoice">, serverVoices: string[]): string {
   const asked = voice.trim() || backend.defaultVoice;
   if (backend.provider !== "openai" || !backend.defaultVoice) {
     return asked;
   }
   const kokoroId = TTS_VOICES.some((entry) => entry.id === asked);
-  if (kokoroId) {
-    return serverVoices.includes(asked) ? asked : backend.defaultVoice;
-  }
   // The voice mixer makes weighted Kokoro blends ("af_nicole(60)+am_onyx(40)")
   // as easily as a single voice, so one carried to a server without those
   // voices falls back the same way instead of failing every passage.
   const parts = asked.split("+").map((part) => /^([a-z][fm]_[a-z0-9]+)\(\d+(?:\.\d+)?\)$/.exec(part.trim())?.[1]);
   const blend = parts.length > 1 && parts.every(Boolean);
-  return blend && !parts.every((id) => serverVoices.includes(id!)) ? backend.defaultVoice : asked;
+  if (!kokoroId && !blend) {
+    return asked;
+  }
+  const taken = blend ? parts.every((id) => serverVoices.includes(id!)) : serverVoices.includes(asked);
+  if (taken || (!blend && serverVoices.some((id) => KOKORO_ID.test(id)))) {
+    return asked;
+  }
+  // A voice the server will not take: say which one went out instead, so a
+  // passage heard in the wrong voice is diagnosable from the log, not only
+  // by ear.
+  console.warn(`[tts] voice "${asked}" is not on this server's voice list; asking for the default "${backend.defaultVoice}"`);
+  return backend.defaultVoice;
+}
+
+// The default voice a server of the OpenAI kind falls back to when the admin
+// named none: a documented OpenAI voice the server really lists first, else
+// the first of its list alphabetically, else none. voices[0] used to be
+// taken in the order the server lists them, which on some servers is an
+// arbitrary id (a Kokoro server's list starts "bm_lewis"), so a passage the
+// admin meant to hear in the chosen voice played in whatever came first.
+export function servedDefaultVoice(voices: string[], official: boolean): string {
+  // api.openai.com always has its documented voices, so alloy stands.
+  if (official) {
+    return "alloy";
+  }
+  return OPENAI_TTS_VOICES.find((id) => voices.includes(id)) ?? [...voices].sort()[0] ?? "";
 }
 
 // Why a render failed, in words for the table (issue 88). Never the key, and
@@ -504,6 +533,25 @@ export async function withNarrationModel(backend: TtsBackend): Promise<TtsBacken
   return model === backend.model ? backend : { ...backend, model };
 }
 
+// The voice a request for `voice` goes out with on this backend: what was
+// chosen when the server takes it, the default when it would not. Shared by
+// the render path and the preview, so a Test button hears exactly what a
+// passage would.
+export async function resolveSpeechVoice(voice: string, backend: TtsBackend = ttsBackend()): Promise<string> {
+  if (backend.builtin) {
+    return builtinVoice(voice.trim(), backend.defaultVoice);
+  }
+  if (backend.provider !== "openai") {
+    return voice.trim() || backend.defaultVoice;
+  }
+  if (usesRealtime(backend)) {
+    return speechVoice(voice, backend);
+  }
+  const voices = await serverVoiceIds(backend);
+  const defaultVoice = backend.defaultVoice || servedDefaultVoice(voices, isOpenAiHost(backend.v1));
+  return effectiveVoice(voice, { ...backend, defaultVoice }, voices);
+}
+
 // One clip of speech from the configured server. Every kind of server is
 // handed the words with plain quotation marks (plainSpeechMarks): this is
 // the one door narration, previews and the admin's test all go through.
@@ -543,9 +591,13 @@ export async function synthesizeSpeech(text: string, voice: string, speed = 1, c
     });
   }
   const voices = backend.provider === "openai" ? await serverVoiceIds(backend) : [];
-  // A local server with no default named falls back to the first voice it
-  // lists, as the admin form says it will.
-  const defaultVoice = backend.defaultVoice || voices[0] || "";
+  // The default voice a server with none named takes is one of its own,
+  // deterministically (resolveSpeechVoice), never merely the first id its
+  // list happens to start with — on some servers that first id is an
+  // arbitrary one (a Kokoro-compatible server's list can begin
+  // "bm_lewis"), and a passage the admin meant to hear in the chosen voice
+  // played in whatever came first.
+  const defaultVoice = backend.defaultVoice || servedDefaultVoice(voices, isOpenAiHost(backend.v1));
   const ask: SpeechAsk = {
     backend,
     input,
@@ -621,4 +673,10 @@ export async function serverVoices(backend: TtsBackend = ttsBackend(), fresh = f
 
 async function serverVoiceIds(backend: TtsBackend): Promise<string[]> {
   return (await serverVoices(backend)).ids;
+}
+
+// Drops the voice-list cache, for the tests that change what a stand-in
+// server lists (forgetSoleModelsForTests does the same for models).
+export function forgetVoicesForTests() {
+  globalThis.__odmTtsVoices?.clear();
 }

@@ -30,6 +30,8 @@ const {
   labelVoices,
   fallbackVoices,
   effectiveVoice,
+  servedDefaultVoice,
+  resolveSpeechVoice,
   describeSpeechFailure,
   upstreamDetail,
   speechTimeoutMs,
@@ -38,6 +40,7 @@ const {
   synthesizeSpeech,
   narrationModel,
   serverVoices,
+  forgetVoicesForTests,
   ttsBackend,
   SpeechHttpError,
   SpeechEmptyError,
@@ -133,12 +136,27 @@ await test("a Kokoro voice on a server without it becomes the default voice", ()
   assert.equal(effectiveVoice("af_heart(30)+af_bella(70)", openai, ["alloy"]), "alloy");
   assert.equal(effectiveVoice("af_river(51)+am_puck(49)", openai, ["af_river"]), "alloy");
   assert.equal(effectiveVoice("af_river(51)+am_puck(49)", openai, ["af_river", "am_puck"]), "af_river(51)+am_puck(49)");
+  // A server whose list answers in Kokoro's shape speaks Kokoro voices even
+  // when this one is missing from the list: what was chosen is what is sent.
+  assert.equal(effectiveVoice("af_heart", openai, ["bm_lewis", "af_nicole"]), "af_heart");
   // A custom voice is the server's to understand.
   assert.equal(effectiveVoice("alloy+nova", openai, ["alloy"]), "alloy+nova");
   assert.equal(effectiveVoice("david attenborough, but more dramatic", openai, []), "david attenborough, but more dramatic");
   assert.equal(effectiveVoice("", openai, []), "alloy");
   // Kokoro itself is always sent what was asked.
   assert.equal(effectiveVoice("am_adam", { provider: "kokoro", defaultVoice: "af_heart" }, []), "am_adam");
+});
+
+await test("a server with no default named takes a deterministic one of its own", () => {
+  // A documented OpenAI voice the server lists, in the documented order.
+  assert.equal(servedDefaultVoice(["echo", "nova", "zzz"], false), "echo");
+  assert.equal(servedDefaultVoice(["alloy"], true), "alloy");
+  // api.openai.com always has the documented voices, so the first one stands.
+  assert.equal(servedDefaultVoice([], true), "alloy");
+  // None documented listed: the first of the server's list, by name, not by
+  // the order it happened to send.
+  assert.equal(servedDefaultVoice(["bm_lewis", "af_nicole"], false), "af_nicole");
+  assert.equal(servedDefaultVoice([], false), "");
 });
 
 await test("a failure is described in words, without the key", () => {
@@ -213,6 +231,9 @@ let mode = "ok";
 const hung = [];
 // What the stand-in lists at /v1/models; null answers 404, as Kokoro does.
 let listedModels = null;
+// The voices the stand-in lists at /audio/voices, changed by tests that
+// need a server of another shape.
+let listedVoices = ["af_heart", "narrator_one"];
 const server = http.createServer((request, response) => {
   let body = "";
   request.on("data", (chunk) => (body += chunk));
@@ -225,7 +246,7 @@ const server = http.createServer((request, response) => {
     }
     if (request.url === "/v1/audio/voices") {
       response.writeHead(200, { "Content-Type": "application/json" });
-      response.end(JSON.stringify({ voices: ["af_heart", "narrator_one"] }));
+      response.end(JSON.stringify({ voices: listedVoices }));
       return;
     }
     if (request.url === "/v1/audio/speech") {
@@ -326,11 +347,42 @@ await test("the server's own voice list is what pickers are offered", async () =
   assert.equal(listed, true);
 });
 
-await test("a Kokoro voice the server lacks is swapped for the default before it is sent", async () => {
-  await synthesizeSpeech("Hi.", "bm_fable", 1, ttsBackend());
+await test("a Test button hears what a passage would be read in", async () => {
+  const { renderVoicePreview } = await import("../src/lib/tts.ts");
+  // The stand-in lists af_heart, so it speaks Kokoro ids: af_bella goes out
+  // as af_bella, not as whatever the list starts with.
+  const name = await renderVoicePreview("af_bella");
+  assert.match(name, /^[0-9a-f]{32}\.mp3$/);
+  assert.equal(seen.filter((entry) => entry.url === "/v1/audio/speech").at(-1).body.voice, "af_bella");
+  // A second ask is served from the file, without a new request.
+  const before = seen.filter((entry) => entry.url === "/v1/audio/speech").length;
+  assert.equal(await renderVoicePreview("af_bella"), name);
+  assert.equal(seen.filter((entry) => entry.url === "/v1/audio/speech").length, before);
+  // A server that cannot take Kokoro ids: the sample is the default voice,
+  // the one the passage would be read in, not the one asked for.
+  listedVoices = ["narrator_one"];
+  forgetVoicesForTests();
+  await renderVoicePreview("af_bella");
   assert.equal(seen.filter((entry) => entry.url === "/v1/audio/speech").at(-1).body.voice, "narrator_one");
+  listedVoices = ["af_heart", "narrator_one"];
+  forgetVoicesForTests();
+});
+
+await test("a voice the server cannot take is swapped for the default, and one it can is sent as written", async () => {
+  // The stand-in lists af_heart, so it speaks Kokoro ids: what was chosen
+  // goes out as chosen, even for an id its list endpoint omits.
+  await synthesizeSpeech("Hi.", "bm_fable", 1, ttsBackend());
+  assert.equal(seen.filter((entry) => entry.url === "/v1/audio/speech").at(-1).body.voice, "bm_fable");
   await synthesizeSpeech("Hi.", "af_heart", 1, ttsBackend());
   assert.equal(seen.filter((entry) => entry.url === "/v1/audio/speech").at(-1).body.voice, "af_heart");
+  // A server whose list holds no Kokoro id at all cannot speak one: the
+  // default goes out instead, and the log says which was asked for.
+  listedVoices = ["narrator_one"];
+  forgetVoicesForTests();
+  await synthesizeSpeech("Hi.", "bm_fable", 1, ttsBackend());
+  assert.equal(seen.filter((entry) => entry.url === "/v1/audio/speech").at(-1).body.voice, "narrator_one");
+  listedVoices = ["af_heart", "narrator_one"];
+  forgetVoicesForTests();
 });
 
 // The events a table would be sent, read off the bus as the SSE chunks the

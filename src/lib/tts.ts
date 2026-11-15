@@ -7,7 +7,7 @@ import path from "node:path";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { publishMediaStatus } from "@/lib/dm/images";
 import { enqueueMediaJob } from "@/lib/media-queue";
-import { describeSpeechFailure, speechVoice, synthesizeSpeech, ttsBackend, withNarrationModel, type TtsBackend } from "@/lib/tts-backend";
+import { describeSpeechFailure, resolveSpeechVoice, speechVoice, synthesizeSpeech, ttsBackend, withNarrationModel, type TtsBackend } from "@/lib/tts-backend";
 import type { Speaker, SpokenLine } from "@/lib/dm/speech";
 import { closeLiveNarration, openLiveNarration, pushLiveNarration, renderSpeech } from "@/lib/tts-render";
 import { castUnvoiced, voiceRoster, type RosterEntry } from "@/lib/tts-roster";
@@ -318,22 +318,28 @@ export function voicePreviewCached(voice: string, text = PREVIEW_LINE): boolean 
 }
 
 // Resolves to the clip's file name under generated-audio/previews.
-export function renderVoicePreview(voice: string, text = PREVIEW_LINE): Promise<string> {
+export async function renderVoicePreview(voice: string, text = PREVIEW_LINE): Promise<string> {
   if (!isPreviewableVoice(voice)) {
     return Promise.reject(new Error(`Unknown voice: ${voice}`));
   }
   const backend = ttsBackend();
-  const name = voicePreviewName(voice, backend, text);
+  // The sample the server really renders: resolveSpeechVoice is the same
+  // read the render path makes, so a Test button hears exactly what a
+  // passage would — on an OpenAI-kind server that omits "af_bella" from its
+  // list, the sample is the voice the passage would actually be read in
+  // (issue 89), named and cached by that id.
+  const asked = await resolveSpeechVoice(voice, backend);
+  const name = voicePreviewName(asked, backend, text);
   const file = voicePreviewPath(name);
   if (existsSync(file)) {
-    return Promise.resolve(name);
+    return name;
   }
   const inFlight = previewRenders.get(name);
   if (inFlight) {
     return inFlight;
   }
   const render = (async () => {
-    const audio = await synthesizeSpeech(text, voice, 1, backend);
+    const audio = await synthesizeSpeech(text, asked, 1, backend);
     mkdirSync(path.dirname(file), { recursive: true });
     writeFileSync(file, audio);
     return name;

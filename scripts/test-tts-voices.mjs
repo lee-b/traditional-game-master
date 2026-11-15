@@ -187,6 +187,57 @@ await test("on an OpenAI Realtime model a narrator saved with a voice it lacks k
   assert.equal(voiceSex("cedar"), "m");
 });
 
+await test("a voice chosen for a character survives the sheet id changing", async () => {
+  const { createSheet, deleteSheetById } = await import("../src/lib/db/sheets.ts");
+  const { setCampaignVoice } = await import("../src/lib/db/voices.ts");
+  const player = createUser("voices-hero", "x");
+  // A hero the way a door admits one, minus what this test never needs.
+  const heroInput = (name) => ({
+    name,
+    race: "human",
+    class: "fighter",
+    subclass: "",
+    background: "",
+    alignment: "",
+    sex: "",
+    appearance: "",
+    abilities: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
+    maxHp: 30,
+    ac: 12,
+    acOverride: true,
+    speed: 30,
+    hitDice: { die: "d10", total: 1, spent: 0 },
+    classes: [],
+    hitDicePools: null,
+    proficiencies: { saves: [], skills: [], expertise: [], languages: ["Common"], tools: [], armor: [], weapons: [] },
+    equipment: [],
+    gold: 0,
+    copper: 0,
+    feats: [],
+    features: [],
+    asiChoices: [],
+    spellcasting: null,
+    portrait: null,
+    notes: "",
+    backstory: "",
+  });
+  const first = createSheet(CAMP, player.id, 1, heroInput("Sella"));
+  setCampaignVoice(CAMP, `pc:${first.id}`, first.name, { voiceId: "bf_emma", speed: 1.1 });
+  assert.equal(entry("Sella").voice?.voiceId, "bf_emma");
+  // The sheet the table holds now is another one — an edit, a fallen hero's
+  // replacement, a companion come back — and the old row is stale. The
+  // voice is found by the name it was saved for, so what was chosen is
+  // heard instead of the narrator's.
+  deleteSheetById(CAMP, player.id, first.id);
+  const second = createSheet(CAMP, player.id, 1, heroInput("Sella"));
+  const found = voiceRoster(CAMP).find((candidate) => candidate.name === "Sella");
+  assert.ok(found && found.key === `pc:${second.id}`);
+  assert.equal(found.voice?.voiceId, "bf_emma", "the saved voice is found by name");
+  // And a voice saved again writes to the sheet the table holds now.
+  assert.ok(setRosterVoice(CAMP, found, { voiceId: "af_bella", speed: 1 }));
+  assert.equal(listCampaignVoices(CAMP).find((row) => row.key === `pc:${second.id}`)?.voice.voiceId, "af_bella");
+});
+
 await test("a long passage asks for a short first clip and loses nothing", async () => {
   asked.length = 0;
   const long = "The rain comes down on the slate roofs of the lower town and does not stop. ".repeat(30).trim();

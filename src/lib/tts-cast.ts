@@ -24,8 +24,10 @@ const OPENAI_VOICE_SEX: Record<string, VoiceSex> = {
   verse: "m",
 };
 
-// Kokoro ids are <language><f|m>_<name>: af_heart, bm_george.
-const KOKORO_ID = /^([a-z])([fm])_[a-z0-9]+$/;
+// Kokoro ids are <language><f|m>_<name>: af_heart, bm_george. Exported so
+// the backend can tell a Kokoro-compatible server from its voice list
+// (src/lib/tts-backend.ts effectiveVoice).
+export const KOKORO_ID = /^([a-z])([fm])_[a-z0-9]+$/;
 
 export function voiceSex(voiceId: string): VoiceSex {
   const kokoro = KOKORO_ID.exec(voiceId);

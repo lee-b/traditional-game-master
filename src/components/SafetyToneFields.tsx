@@ -97,6 +97,20 @@ export function SafetyToneFields({
 }) {
   const t = useT();
   const [presets, setPresets] = useState<Personality[]>([]);
+  // The voice the sample hears: the one just picked, not the saved one. The
+  // settings a parent passes only change when the save is read back, so a
+  // Test pressed straight after a pick used to sample the voice saved
+  // before it and heard the wrong one.
+  const [voice, setVoice] = useState(ttsVoice ?? "");
+  const [voiceFor, setVoiceFor] = useState(ttsVoice ?? "");
+  if (voiceFor !== (ttsVoice ?? "")) {
+    setVoiceFor(ttsVoice ?? "");
+    setVoice(ttsVoice ?? "");
+  }
+  const pickVoice = (next: string) => {
+    setVoice(next);
+    onVoice?.(next);
+  };
   useEffect(() => {
     if (!showPresets) {
       return;
@@ -117,7 +131,7 @@ export function SafetyToneFields({
   // A preset's voice counts only where it can narrate this table.
   const voiced = (preset: Personality) => personalityVoiceFits(tableLanguage, preset.ttsVoice);
   const isChosen = (preset: Personality) =>
-    preset.gm.strictness === gm.strictness && preset.gm.tone.join() === gm.tone.join() && (!ttsVoice || !voiced(preset) || preset.ttsVoice === ttsVoice);
+    preset.gm.strictness === gm.strictness && preset.gm.tone.join() === gm.tone.join() && (!voice || !voiced(preset) || preset.ttsVoice === voice);
   const chosenPreset = presets.find(isChosen);
   const toggleTone = (tone: Tone) => {
     const has = gm.tone.includes(tone);
@@ -187,7 +201,7 @@ export function SafetyToneFields({
                   onClick={() => {
                     onGm({ strictness: preset.gm.strictness, tone: [...preset.gm.tone] });
                     if (voiced(preset)) {
-                      onVoice?.(preset.ttsVoice);
+                      pickVoice(preset.ttsVoice);
                     }
                   }}
                   className={cn(chip, active ? on : off)}
@@ -196,7 +210,7 @@ export function SafetyToneFields({
                 </button>
               );
             })}
-            {ttsVoice ? <VoicePreviewButton voice={ttsVoice} /> : null}
+            {voice ? <VoicePreviewButton voice={voice} /> : null}
           </div>
           {/* The chosen personality says what it is without a hover, which a
               finger never makes. */}

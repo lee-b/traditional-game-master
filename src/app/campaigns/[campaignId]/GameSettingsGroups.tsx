@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { STAGES, isStageEnabled } from "@/lib/dm/stages";
 import { DELEGATIONS } from "@/lib/dm/delegation";
 import { Select } from "@/components/ui/Select";
@@ -294,6 +295,16 @@ export function NarrationGroup({
   narrationOff,
 }: Base & { campaignId: string; narrating: boolean; narrationOff: boolean }) {
   const t = useT();
+  // The voice the Test button hears: the one just picked, not the saved one.
+  // The panel's controls render the server's settings, so a change read back
+  // over SSE a moment later; a Test pressed straight after a pick used to
+  // sample the voice saved before it, and heard the wrong one.
+  const [voice, setVoice] = useState(settings.ttsVoice);
+  const [voiceFor, setVoiceFor] = useState(settings.ttsVoice);
+  if (voiceFor !== settings.ttsVoice) {
+    setVoiceFor(settings.ttsVoice);
+    setVoice(settings.ttsVoice);
+  }
   return (
     <>
       <div className="flex flex-wrap items-center gap-2">
@@ -303,8 +314,18 @@ export function NarrationGroup({
         </SettingToggle>
         {narrating ? (
           <>
-            <VoicePicker genre={settings.genre} size="sm" label={t("Narration voice")} value={settings.ttsVoice} onChange={(ttsVoice) => patch({ ttsVoice })} language={settings.tableLanguage} />
-            <VoicePreviewButton voice={settings.ttsVoice} />
+            <VoicePicker
+              genre={settings.genre}
+              size="sm"
+              label={t("Narration voice")}
+              value={voice}
+              onChange={(ttsVoice) => {
+                setVoice(ttsVoice);
+                patch({ ttsVoice });
+              }}
+              language={settings.tableLanguage}
+            />
+            <VoicePreviewButton voice={voice} />
           </>
         ) : null}
       </div>

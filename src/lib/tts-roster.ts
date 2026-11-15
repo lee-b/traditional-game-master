@@ -1,7 +1,7 @@
 import { activePublicEncounter } from "@/lib/db/encounter-view";
 import { listCastNpcs, setNpcVoice } from "@/lib/db/npcs";
 import { listSheets } from "@/lib/db/sheets";
-import { listCampaignVoices, setCampaignVoice } from "@/lib/db/voices";
+import { listCampaignVoices, setCampaignVoice, type SavedVoice } from "@/lib/db/voices";
 import { publishCast } from "@/lib/dm/cast";
 import type { NpcVoice } from "@/lib/npcs/forge";
 import { castingPool, pickVoice, type VoiceSex } from "@/lib/tts-cast";
@@ -38,6 +38,19 @@ function monsterKey(name: string): string {
 
 export function voiceRoster(campaignId: string): RosterEntry[] {
   const saved = new Map(listCampaignVoices(campaignId).map((entry) => [entry.key, entry]));
+  // A voice saved under a sheet id the table no longer holds (a character
+  // edited, replaced by a fallen hero's successor, brought in again as a
+  // returning companion — every such door mints a new sheet id) still says
+  // who it was saved for. Its name finds the speaker again, so the voice
+  // chosen for them is heard after the id changed instead of silently
+  // falling back to the narrator's or being cast anew.
+  const held = new Set(listSheets(campaignId).map((sheet) => `pc:${sheet.id}`));
+  const byName = new Map<string, SavedVoice>();
+  for (const row of saved.values()) {
+    if (row.key.startsWith("pc:") && !held.has(row.key) && !byName.has(textKey(row.name))) {
+      byName.set(textKey(row.name), row);
+    }
+  }
   const roster: RosterEntry[] = [];
   for (const sheet of listSheets(campaignId)) {
     // A conjured creature is a sheet too, and has nothing to say.
@@ -53,7 +66,7 @@ export function voiceRoster(campaignId: string): RosterEntry[] {
       portraitUrl: sheet.portrait?.url ?? "",
       ownerUserId: sheet.isCompanion ? "" : sheet.userId,
       sex: sexMark(sheet.sex),
-      voice: saved.get(key)?.voice ?? null,
+      voice: saved.get(key)?.voice ?? byName.get(textKey(sheet.name))?.voice ?? null,
     });
   }
   // A companion's own row is voiced through their sheet, above.
