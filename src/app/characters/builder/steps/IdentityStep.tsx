@@ -1,6 +1,8 @@
 "use client";
 
 import { Camera, Dices, UserRound } from "lucide-react";
+import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { normalizeSex } from "@/lib/placeholders";
 import { useId } from "react";
 import { AttractionPicker, CHARACTER_ATTRACTION_HINT } from "@/components/AttractionPicker";
 import { InfoButton } from "@/components/ui/InfoDialog";
@@ -27,6 +29,18 @@ import { Field, StepPanel, inputClass } from "./shared";
 // scripts/test-story-hopes.mjs).
 const BACKSTORY_MAX = 2000;
 const HOPES_MAX = 500;
+
+// The stand-in plates the defaults replaced (docs/art/portrait-provenance.md),
+// shipped as real files so a player who liked them keeps them: picking one
+// saves it as the hero's own portrait, which every surface then shows.
+const ALT_PLATE_URL = /^\/assets\/character-plates\//;
+function altPlateAttachment(sex: string) {
+  return {
+    url: `/assets/character-plates/${normalizeSex(sex)}.webp`,
+    name: "Stand-in plate",
+    type: "image/webp",
+  };
+}
 
 // The last step before the summary (backlog F4): who the hero is, once the
 // player knows what they made. The name (its dice roll a name that fits the
@@ -173,6 +187,27 @@ export function IdentityStep({
             </span>
           )}
           <div className="min-w-0">
+            <SegmentedControl
+              size="sm"
+              label={t("Stand-in art")}
+              value={portrait?.url && ALT_PLATE_URL.test(portrait.url) ? "varied" : "classic"}
+              onChange={(pick) => {
+                if (pick === "varied") {
+                  setPortrait(altPlateAttachment(state.sex));
+                } else if (portrait?.url && ALT_PLATE_URL.test(portrait.url)) {
+                  // Back to the default plate: the portrait slot empties, so
+                  // the stand-in resolves the usual way again.
+                  setPortrait(null);
+                }
+              }}
+              options={[
+                { value: "classic", label: t("Classic") },
+                { value: "varied", label: t("Varied") },
+              ]}
+            />
+            <p className="mt-1.5 text-xs text-stone-500">
+              {t("The varied plates are the earlier stand-in art; picking one saves it as the hero's portrait.")}
+            </p>
             <div className="flex flex-wrap items-center gap-2">
               {/* The upload is offered everywhere, whether or not a painter
                   exists: a photo is always a way to give a hero a face. */}
