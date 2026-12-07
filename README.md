@@ -42,11 +42,15 @@ no key from upstream.**
   fine: voice chat uses public STUN servers, which connect most tables.
 - **The broker's source is included**, MIT licensed, in
   [workers/tunnel-broker](workers/tunnel-broker). It adds a voice relay for
-  strict networks and lasting assistant links for app-hosted worlds.
+  strict networks, lasting assistant links for app-hosted worlds, and the
+  invite page behind shared links and QR codes.
 - **Your broker serves any build.** No signing key or official release is
-  needed. Deploy it on your own Cloudflare account, replacing the upstream
-  addresses and storage ID in its `wrangler.toml`, then set
-  `ODM_ICE_BROKER_URL`. Set it to `off` to never look for a broker.
+  needed. Deploy it on your own Cloudflare account (its `wrangler.toml` says
+  what to fill in), then set `ODM_ICE_BROKER_URL`. Set it to `off` to never
+  look for a broker.
+- **Invite links are yours.** They go straight to your server, or through your
+  broker's invite page once you name one that your players can reach. That
+  page offers "Open in the app" beside joining in the browser.
 
 This differs from upstream, whose hosted broker is reserved for its own release
 builds: they sign their requests with a key the source does not contain, so a
@@ -353,16 +357,12 @@ references an existing setting is an unofficial fan work with no affiliation wit
 or endorsement from that setting's rights holders, and the app labels it as such
 wherever it appears. Only original works are bundled in this repository.
 
-**The license covers the code, not the project's hosted services.** The apps'
-named share addresses, room codes, voice relay and assistant links go through a
-small broker on the project's own Cloudflare account. That account is kept for
-the project's own releases, which sign their requests with a key the source does
-not hold. A fork is welcome to all of the code and runs those services itself:
-deploy [workers/tunnel-broker](workers/tunnel-broker) and
-[workers/j-redirector](workers/j-redirector) on your own Cloudflare account, and
-point your build at them (`ODM_ICE_BROKER_URL` for the server, the broker
-address in the apps' `src/shared/broker.ts`, and the invite link domain in
-`src/lib/share-link.ts`).
+**This project runs no hosted services.** Upstream's named share addresses,
+room codes, voice relay and assistant links run on its own account, for its own
+releases. To have them here, deploy
+[workers/tunnel-broker](workers/tunnel-broker) on your own Cloudflare account
+and point your server at it with `ODM_ICE_BROKER_URL` (the apps name theirs in
+`src/shared/broker.ts`).
 
 - The workshop's WorldForge tool is ported from WorldForge, the world-building
   app by Albert Ng (Smoebo), who licenses that code under MIT with the rest of

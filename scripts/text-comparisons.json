@@ -2893,7 +2893,7 @@
     "lib/share-link.ts#[a-z]": [["key",1,"origin, invite codes"]],
     "lib/broker-signature.ts#[a-z]": [["key",2,"the shape of a build's broker signing key (<id>.<secret>), a value the release pipeline writes"]],
     "lib/broker-signature.ts#toUpperCase": [["key",1,"the HTTP method a broker request is signed for"]],
-    "lib/share-link.ts#re-word": [["key",1,"share host name"]],
+    "lib/share-link.ts#re-word": [["key",2,"share host name, and the broker address that means this machine"]],
     "lib/share-link.ts#toLowerCase": [["key",1,"origin, invite codes"]],
     "lib/share-link.ts#toUpperCase": [["key",2,"origin, invite codes"]],
     "lib/report-setup-server.ts#str-key": [["key",1,"the image backend's and text server's labels, looked up by their fixed code"]],

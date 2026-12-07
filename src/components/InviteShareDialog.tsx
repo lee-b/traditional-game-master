@@ -155,10 +155,10 @@ export function RoomCodeHeldNotice({
 // One place to hand an invite to someone: QR for a phone camera, the link
 // for chat apps, the bare code for typing, and the OS share sheet where the
 // browser has one (that covers "share to social media" on every phone).
-// The QR, the copy button, and the share sheet all carry the /j
-// interstitial link (buildShareLinks), which knows both the server and the
-// campaign and works whether or not the recipient has the app. The direct
-// /join link stays visible as text so people can read where it leads.
+// The QR, the copy button, and the share sheet all carry the same link
+// (buildShareLinks): the broker's /j page where one is named, else the
+// direct /join link, which also stays visible as text so people can read
+// where it leads.
 export function InviteShareDialog({
   open,
   onOpenChange,
@@ -178,6 +178,7 @@ export function InviteShareDialog({
   const [regenerating, setRegenerating] = useState(false);
   const [error, setError] = useState("");
   const [publicOrigin, setPublicOrigin] = useState("");
+  const [inviteBroker, setInviteBroker] = useState("");
   const t = useT();
   // Inside the desktop or Android app, on the app's own world: the tunnel
   // that lets friends anywhere join. Nothing here starts it. The row below
@@ -204,9 +205,10 @@ export function InviteShareDialog({
     let cancelled = false;
     fetch("/api/auth/providers")
       .then((response) => response.json())
-      .then((data: { publicUrl?: string }) => {
+      .then((data: { publicUrl?: string; inviteBroker?: string }) => {
         if (!cancelled && typeof data.publicUrl === "string") {
           setPublicOrigin(data.publicUrl);
+          setInviteBroker(data.inviteBroker ?? "");
         }
       })
       .catch(() => undefined);
@@ -215,7 +217,7 @@ export function InviteShareDialog({
     };
   }, [open, shareState, shareUrl]);
 
-  const { joinUrl, appUrl } = buildShareLinks({ publicOrigin, inviteCode });
+  const { joinUrl, appUrl } = buildShareLinks({ publicOrigin, inviteCode, inviteBroker });
 
   async function copy(kind: "link" | "code") {
     const worked = await copyText(kind === "link" ? appUrl : inviteCode);

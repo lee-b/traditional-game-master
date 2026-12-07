@@ -6,11 +6,12 @@
 //   joinUrl: `${origin}/join/CODE`. Human readable, opens this server
 //     directly in a browser. Shown as text so people can see where a link
 //     leads before they follow it.
-//   appUrl: the /j interstitial on the app's one registered deep-link
-//     domain (workers/j-redirector, /j?s=<origin>&c=<CODE>). It carries
-//     both the server origin and the code, so a phone with the app
-//     installed gets an odm:// button while one without still gets a
-//     working browser join. Copy buttons and QR codes use this one.
+//   appUrl: what copy buttons and QR codes hand out. With a broker that
+//     guests can reach (ODM_ICE_BROKER_URL), its /j page
+//     (/j?s=<origin>&c=<CODE>), which carries both the server origin and
+//     the code, so a phone with the app gets an odm:// button while one
+//     without still gets a working browser join. Otherwise the same
+//     address as joinUrl.
 //
 // publicOrigin is the server's configured publicUrl ("" when unset); the
 // fallback is the address the current visitor used. A host playing on
@@ -18,7 +19,22 @@
 
 import { pageOrigin } from "./navigation.ts";
 
-const SHARE_DOMAIN = "https://opengamemaster.com";
+// The configured broker as the base of invite links, or "" when a link
+// through it would be no use to a guest: none named, "off", or an address
+// that means the guest's own machine.
+export function inviteBrokerUrl(configured: string): string {
+  let url: URL;
+  try {
+    url = new URL(configured.trim());
+  } catch {
+    return "";
+  }
+  const own = /^(localhost|.+\.localhost|127(\.\d+){3}|0\.0\.0\.0|\[::1?\])$/.test(url.hostname);
+  if (own || (url.protocol !== "https:" && url.protocol !== "http:") || url.username || url.password) {
+    return "";
+  }
+  return `${url.origin}${url.pathname}`.replace(/\/+$/, "");
+}
 
 export type ShareLinks = {
   origin: string;
@@ -52,10 +68,13 @@ export function buildShareLinks({
   publicOrigin,
   inviteCode,
   fallbackOrigin,
+  inviteBroker = "",
 }: {
   publicOrigin: string;
   inviteCode: string;
   fallbackOrigin?: string;
+  // inviteBrokerUrl of the server's broker, as /api/auth/providers sends it.
+  inviteBroker?: string;
 }): ShareLinks {
   const fallback = fallbackOrigin ?? pageOrigin();
   const origin = (publicOrigin || fallback).replace(/\/+$/, "");
@@ -64,10 +83,11 @@ export function buildShareLinks({
     return { origin, joinUrl: "", appUrl: "", roomCode: "" };
   }
   const hostCode = hostCodeFromOrigin(origin);
+  const joinUrl = `${origin}/join/${code}`;
   return {
     origin,
-    joinUrl: `${origin}/join/${code}`,
-    appUrl: `${SHARE_DOMAIN}/j?s=${encodeURIComponent(origin)}&c=${code}`,
+    joinUrl,
+    appUrl: inviteBroker ? `${inviteBroker}/j?s=${encodeURIComponent(origin)}&c=${code}` : joinUrl,
     roomCode: hostCode ? `${hostCode}-${code}` : "",
   };
 }

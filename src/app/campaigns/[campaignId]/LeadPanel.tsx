@@ -101,13 +101,15 @@ function InvitesCard({
   // For the copied invite link: a tunnel host plays on 127.0.0.1, an address
   // guests cannot reach, so prefer the server's publicUrl.
   const [publicOrigin, setPublicOrigin] = useState("");
+  const [inviteBroker, setInviteBroker] = useState("");
   useEffect(() => {
     let cancelled = false;
     fetch("/api/auth/providers")
       .then((response) => (response.ok ? response.json() : {}))
-      .then((data: { publicUrl?: string }) => {
+      .then((data: { publicUrl?: string; inviteBroker?: string }) => {
         if (!cancelled && typeof data.publicUrl === "string") {
           setPublicOrigin(data.publicUrl);
+          setInviteBroker(data.inviteBroker ?? "");
         }
       })
       .catch(() => undefined);
@@ -134,8 +136,7 @@ function InvitesCard({
   }
 
   async function copyInviteLink() {
-    // The /j interstitial link works for both app and browser recipients.
-    const links = buildShareLinks({ publicOrigin, inviteCode });
+    const links = buildShareLinks({ publicOrigin, inviteCode, inviteBroker });
     if (await copyText(links.appUrl || links.joinUrl)) {
       setInviteCopied(true);
       setTimeout(() => setInviteCopied(false), 1500);

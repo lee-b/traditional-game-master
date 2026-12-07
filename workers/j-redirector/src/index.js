@@ -1,7 +1,7 @@
 // The /j invite redirector.
 //
 // An ODM invite is really two facts: which server, and which room code. A
-// link like  https://opengamemaster.com/j?s=https://host&c=CODE  carries
+// link like  https://broker.example.org/j?s=https://host&c=CODE  carries
 // both through one stable domain, which buys three things:
 //
 //   1. The client apps can register ONE domain for deep links (Android App
@@ -19,16 +19,10 @@
 // uppercased and checked against the invite alphabet before either is
 // echoed into HTML, and everything is escaped on the way out anyway.
 
-// Hosts whose pages now live on the site: the domain the project moved off,
-// and both www names. Their invite links (/j) and App Link check are still
-// answered where they are, so links already shared and the Android apps
-// already installed keep working until the old domain lapses.
-const MOVED_HOSTS = new Set(["opendungeonmaster.com", "www.opendungeonmaster.com", "www.opengamemaster.com"]);
-
-// The project's site (SITE_URL in wrangler.toml): the downloads every page
-// points at, and where a moved host's pages go.
+// The operator's own site (SITE_URL in wrangler.toml), where the page points
+// people without the app and where every other path goes. "" when unset.
 function siteUrl(env) {
-  return parseServer(env?.SITE_URL ?? "") || "https://opengamemaster.com";
+  return parseServer(env?.SITE_URL ?? "") || "";
 }
 
 // Campaign room codes: 4 to 12 chars from the unambiguous alphabet
@@ -141,14 +135,14 @@ const worker = {
     }
     const site = siteUrl(env);
     if (url.pathname !== "/j" && !url.pathname.startsWith("/j/")) {
-      // A moved host's page goes to the same path on the site, for good. On
-      // the site's own host only /j* reaches this Worker; the rest goes home.
-      if (MOVED_HOSTS.has(url.hostname) && url.origin !== site) {
-        return Response.redirect(`${site}${url.pathname}${url.search}`, 301);
-      }
-      return Response.redirect(site, 302);
+      // Never round in a loop: a site on this same host has its own routes.
+      return site && url.origin !== site
+        ? Response.redirect(site, 302)
+        : new Response("Not found", { status: 404 });
     }
-    const siteLink = `<a href="${escapeHtml(site)}" style="color:#fcd34d">${escapeHtml(new URL(site).host)}</a>`;
+    const about = site
+      ? ` More at <a href="${escapeHtml(site)}" style="color:#fcd34d">${escapeHtml(new URL(site).host)}</a>.`
+      : "";
 
     // Both shapes are accepted: /j?s=...&c=CODE and /j/CODE?s=...
     const pathCode = url.pathname.split("/")[2] ?? "";
@@ -157,10 +151,9 @@ const worker = {
 
     if (!server || !code) {
       return page(
-        "Open Game Master",
+        "Invite",
         `<h1>That invite link is incomplete</h1>
-         <p>Ask whoever sent it to share it again from their campaign.</p>
-         <a class="btn secondary" href="${escapeHtml(site)}">About Open Game Master</a>`,
+         <p>Ask whoever sent it to share it again from their campaign.${about}</p>`,
       );
     }
 
@@ -175,10 +168,9 @@ const worker = {
        <p class="code">${escapeHtml(code)}</p>
        <a class="btn primary" href="${escapeHtml(browserLink)}">Join in your browser</a>
        <a class="btn secondary" href="${escapeHtml(appLink)}">Open in the app</a>
-       <p class="fine">No app yet? The browser works fully. Downloads live at
-         ${siteLink}.</p>
+       <p class="fine">No app yet? The browser works fully.${about}</p>
        <p class="fine">Only continue if you expected this invite. This game server is run by
-         whoever shared the link, not by Open Game Master.</p>`,
+         whoever shared the link, not by whoever runs this invite page.</p>`,
     );
   },
 };

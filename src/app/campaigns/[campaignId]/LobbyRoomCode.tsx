@@ -56,6 +56,7 @@ export function LobbyRoomCode({
   const [linkCopied, setLinkCopied] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [publicOrigin, setPublicOrigin] = useState("");
+  const [inviteBroker, setInviteBroker] = useState("");
   const t = useT();
   // The tunnel's public address and the Wi-Fi address: their changes are
   // the moments the server's publicUrl may have changed too.
@@ -72,9 +73,10 @@ export function LobbyRoomCode({
     let cancelled = false;
     fetch("/api/auth/providers")
       .then((response) => response.json())
-      .then((data: { publicUrl?: string }) => {
+      .then((data: { publicUrl?: string; inviteBroker?: string }) => {
         if (!cancelled && typeof data.publicUrl === "string") {
           setPublicOrigin(data.publicUrl);
+          setInviteBroker(data.inviteBroker ?? "");
         }
       })
       .catch(() => undefined);
@@ -83,9 +85,9 @@ export function LobbyRoomCode({
     };
   }, [shareUrl, lanUrl]);
 
-  // The copied link is the /j interstitial: it works whether the recipient
-  // has the app or only a browser. The readable /join form stays on screen.
-  const shareLinks = buildShareLinks({ publicOrigin, inviteCode });
+  // The copied link and the QR: the broker's /j page where one is named,
+  // else the direct /join link. The readable /join form stays on screen.
+  const shareLinks = buildShareLinks({ publicOrigin, inviteCode, inviteBroker });
 
   async function copyInvite() {
     if (await copyText(inviteCode)) {

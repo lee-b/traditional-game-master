@@ -9,7 +9,7 @@
 // The key must be one that signs anything (no @route), as the apps' is.
 import { SIGNATURE_HEADER, signatureFor } from "./src/signature.js";
 
-const base = (process.argv[2] || "https://broker.opengamemaster.com").replace(/\/+$/, "");
+const base = (process.argv[2] || "http://localhost:8787").replace(/\/+$/, "");
 const signature = await signatureFor(process.env.OGM_BROKER_KEY, "GET", `${base}/lanes`);
 if (!signature) {
   console.error("Set OGM_BROKER_KEY to one of the broker's CLIENT_KEYS entries (<id>.<secret>).");

@@ -2,23 +2,14 @@ name = "odm-tunnel-broker"
 main = "src/index.js"
 compatibility_date = "2026-08-01"
 
-# Served at every address below. The zone hostnames are the ones the apps
-# use from client 0.14.7 / server 0.23.9 on, and are where a zone's free WAF
-# rate limiting rule and bot protection apply; workers.dev stays for the
-# apps installed before that.
-#   https://broker.opengamemaster.com
-#   https://broker.opendungeonmaster.com (the old domain, until it lapses)
+# Served at its workers.dev address:
 #   https://odm-tunnel-broker.<your-subdomain>.workers.dev
+# Add routes for a domain of your own, for example
+#   routes = [{ pattern = "broker.example.org", custom_domain = true }]
+# and point the server at it (ODM_ICE_BROKER_URL). It also answers invite
+# links at /j (src/invite.js); SITE_URL and ANDROID_CERT_SHA256 in [vars] are
+# described in ../j-redirector/wrangler.toml.
 workers_dev = true
-routes = [
-  { pattern = "broker.opengamemaster.com", custom_domain = true },
-  { pattern = "agents.opengamemaster.com", custom_domain = true },
-  { pattern = "broker.opendungeonmaster.com", custom_domain = true },
-  { pattern = "agents.opendungeonmaster.com", custom_domain = true },
-]
-# agents.* serves assistant links only (src/relay.js): the address ChatGPT,
-# Claude, Grok or Muse saves for a world, which keeps working when the world
-# is shared again at a new tunnel hostname.
 
 # Secrets, set with `wrangler secret put`:
 #   ACCOUNT_ID       required. The Cloudflare account id (kept out of the
@@ -86,35 +77,22 @@ name = "RELAY_ALL"
 namespace_id = "1004"
 simple = { limit = 600, period = 60 }
 
-# The KV namespace the broker lived on until 2026-09-26. Read once by the
-# Durable Object to carry the table claims and live sessions over. Safe to
-# remove (binding and namespace) after every row in it has expired, which
-# is 45 days after the move.
-[[kv_namespaces]]
-binding = "LEGACY_KV"
-id = "47fe1069128549d199527670da4b7dd5"
-
 # Hourly: session purge, TURN egress, sweep. Every ten minutes: the
 # assistant relay's kill switch (src/worlds.js, RELAY_CRON).
 [triggers]
 crons = ["17 * * * *", "*/10 * * * *"]
 
 [vars]
-# Who the broker serves. "refuse": only requests signed with one of
-# CLIENT_KEYS get a tunnel, a room code, a relay or an assistant link; the
-# rest are told to run their own broker (and still get STUN for voice, and
-# can always hand back what they made). "allow": everyone, as before
-# signing, which is the way back if a release ever goes out without its
-# key. `node lanes.mjs` shows who is still calling unsigned.
-UNSIGNED = "refuse"
-# Every session is named play-CODE in each of these zones (src/util.js,
-# playZones), and the app hears back the one in the domain it called the
-# broker on. ZONE_NAME stays the old domain while installed apps build room
-# codes on it; when it lapses, ZONE_NAME becomes opengamemaster.com and the
-# secondary list empties.
-ZONE_NAME = "opendungeonmaster.com"
-SECONDARY_ZONE_NAMES = "opengamemaster.com"
-AGENTS_ORIGIN = "https://agents.opengamemaster.com"
+# Who the broker serves. "allow": everyone, whatever they were built from.
+# "refuse": only requests signed with one of CLIENT_KEYS get a tunnel, a room
+# code, a relay or an assistant link (src/signature.js).
+UNSIGNED = "allow"
+# Your own Cloudflare zone, needed for tunnels and room codes: every session
+# is named play-CODE in it. SECONDARY_ZONE_NAMES (comma separated) names more.
+# ZONE_NAME = "example.org"
+# Assistant links start at the address the broker was called on, unless you
+# give them a hostname of their own here (add it to routes too).
+# AGENTS_ORIGIN = "https://agents.example.org"
 # Account-wide requests in a UTC day past which assistant links stop
 # forwarding until midnight (default 50000, half the free plan).
 RELAY_DAILY_REQUEST_CAP = "50000"

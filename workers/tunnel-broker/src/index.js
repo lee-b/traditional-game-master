@@ -13,6 +13,7 @@
 import { DurableObject } from "cloudflare:workers";
 import worker from "./broker.js";
 import { gate } from "./gate.js";
+import { invite, isInvitePath } from "./invite.js";
 import { createRelay, isRelayPath } from "./relay.js";
 import { SqlStore, importLegacy } from "./store.js";
 import { worldRoute } from "./worlds.js";
@@ -67,6 +68,7 @@ export default {
         headers: { "content-type": "application/json" },
       });
     }
+    if (isInvitePath(url.pathname)) return invite(request, env);
     const refused = await gate(request, env);
     if (refused) return refused;
     return stub(env).fetch(request);

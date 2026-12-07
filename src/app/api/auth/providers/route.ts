@@ -4,7 +4,8 @@ import { discordCredentials } from "@/lib/discord-oauth";
 import { safeNetworkInterfaces } from "@/lib/network-interfaces";
 import { resolveSignupMode } from "@/lib/schemas/global-config";
 import { livePublicUrl } from "@/lib/server-address";
-import { isDeviceWorld } from "@/lib/server-env";
+import { isDeviceWorld, serverEnv } from "@/lib/server-env";
+import { inviteBrokerUrl } from "@/lib/share-link";
 import { needsSetup, setupCodeInDockerLog } from "@/lib/setup-code";
 
 export const runtime = "nodejs";
@@ -44,6 +45,9 @@ export async function GET() {
     // A saved private address this machine no longer holds is dropped
     // (livePublicUrl), so an invite never carries a dead link.
     publicUrl: livePublicUrl(config.publicUrl, safeNetworkInterfaces()),
+    // The broker whose /j page invite links go through; "" sends them
+    // straight to this server.
+    inviteBroker: inviteBrokerUrl(serverEnv("ODM_ICE_BROKER_URL", "")),
     // Stable across restarts and address changes. Client apps use it to
     // recognize a world they already have a session on when it comes back
     // at a new tunnel hostname, and rebind their saved entry to it.

@@ -9,6 +9,7 @@ import { createRelay, parseRelayPath } from "./src/relay.js";
 import { buildOf, parseBuildKeys, refusesUnsigned, SIGNATURE_HEADER, signatureFor } from "./src/signature.js";
 import { SqlStore, importLegacy } from "./src/store.js";
 import { checkRelayUsage, parseWorldUrl, RELAY_CRON, worldRoute } from "./src/worlds.js";
+import { invite, isInvitePath } from "./src/invite.js";
 
 // The store under test is the real SqlStore over node:sqlite, so every
 // check below runs against the SQL the Durable Object runs. Writes and
@@ -1307,16 +1308,23 @@ await test("a broker with no keys serves everyone, whatever UNSIGNED says", asyn
   assert.equal((await worker.fetch(request("POST", "/session", { body: { port: 3210 } }), e)).status, 200);
 });
 
-await test("the broker as deployed keeps the account for signed builds", async () => {
+await test("the broker as shipped serves any build", async () => {
   // wrangler.toml is what `wrangler deploy` ships, so the variable there is
-  // the one that decides it; a slip back to "allow" reopens the account to
-  // every fork that never changed the address.
+  // the one that decides it, even for an operator who sets keys.
   const toml = readFileSync(new URL("./wrangler.toml", import.meta.url), "utf8");
   const value = /^UNSIGNED\s*=\s*"([^"]*)"/m.exec(toml)?.[1];
   const e = keyedEnv({ UNSIGNED: value });
-  assert.equal(refusesUnsigned(e), true);
-  assert.equal((await worker.fetch(request("POST", "/session", { body: { port: 3210 } }), e)).status, 403);
+  assert.equal(refusesUnsigned(e), false);
+  assert.equal((await worker.fetch(request("POST", "/session", { body: { port: 3210 } }), e)).status, 200);
   assert.equal((await worker.fetch(await signed(APPS_KEY, "POST", "/session", { body: { port: 3210 } }), e)).status, 200);
+});
+
+await test("invite links are answered by the broker itself", async () => {
+  assert.ok(isInvitePath("/j") && isInvitePath("/j/B63DBZQD") && isInvitePath("/.well-known/assetlinks.json"));
+  assert.ok(!isInvitePath("/join") && !isInvitePath("/session"));
+  const page = await invite(new Request("https://broker.example.org/j?s=https%3A%2F%2Fgame.example.org&c=B63DBZQD"), {});
+  assert.equal(page.status, 200);
+  assert.ok((await page.text()).includes("https://game.example.org/join/B63DBZQD"));
 });
 
 await test("the tally says how many calls each key made and how many were unsigned", async () => {

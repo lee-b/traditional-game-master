@@ -1,7 +1,7 @@
 // Canonical invite link shapes, cross-checked against the deployed /j
 // redirector's own parsers so the two cannot drift apart silently.
 import assert from "node:assert/strict";
-import { buildShareLinks, hostCodeFromOrigin } from "../src/lib/share-link.ts";
+import { buildShareLinks, hostCodeFromOrigin, inviteBrokerUrl } from "../src/lib/share-link.ts";
 import { parseCode, parseServer } from "../workers/j-redirector/src/index.js";
 
 let passed = 0;
@@ -18,10 +18,7 @@ test("publicOrigin wins over the visitor's address", () => {
   });
   assert.equal(links.origin, "https://abc.trycloudflare.com");
   assert.equal(links.joinUrl, "https://abc.trycloudflare.com/join/WXYZ2345");
-  assert.equal(
-    links.appUrl,
-    "https://opengamemaster.com/j?s=https%3A%2F%2Fabc.trycloudflare.com&c=WXYZ2345",
-  );
+  assert.equal(links.appUrl, links.joinUrl, "with no broker the link goes straight to the server");
 });
 
 test("falls back to the visitor's address when publicUrl is unset", () => {
@@ -38,11 +35,12 @@ test("trailing slashes never leak into links", () => {
     publicOrigin: "https://odm.example.com/",
     inviteCode: "WXYZ2345",
     fallbackOrigin: "",
+    inviteBroker: "https://broker.example.org",
   });
   assert.equal(links.joinUrl, "https://odm.example.com/join/WXYZ2345");
   assert.equal(
     links.appUrl,
-    "https://opengamemaster.com/j?s=https%3A%2F%2Fodm.example.com&c=WXYZ2345",
+    "https://broker.example.org/j?s=https%3A%2F%2Fodm.example.com&c=WXYZ2345",
   );
 });
 
@@ -66,12 +64,21 @@ test("the /j link round-trips through the redirector's parsers", () => {
     publicOrigin: "https://abc.trycloudflare.com",
     inviteCode: "wxyz2345",
     fallbackOrigin: "",
+    inviteBroker: "https://broker.example.org",
   });
   const url = new URL(appUrl);
-  assert.equal(url.origin, "https://opengamemaster.com");
+  assert.equal(url.origin, "https://broker.example.org");
   assert.equal(url.pathname, "/j");
   assert.equal(parseServer(url.searchParams.get("s")), "https://abc.trycloudflare.com");
   assert.equal(parseCode(url.searchParams.get("c")), "WXYZ2345");
+});
+
+test("only a broker a guest can reach carries invite links", () => {
+  assert.equal(inviteBrokerUrl("https://broker.example.org/"), "https://broker.example.org");
+  assert.equal(inviteBrokerUrl("http://192.168.1.5:8787"), "http://192.168.1.5:8787");
+  for (const none of ["", "off", "http://localhost:8787", "http://127.0.0.1:8787", "http://[::1]:8787", "ftp://x.example.org"]) {
+    assert.equal(inviteBrokerUrl(none), "", none);
+  }
 });
 
 test("a brokered address turns into a typeable room code", () => {
