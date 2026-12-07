@@ -10,6 +10,9 @@
 // Only device worlds take part. A server with an address of its own is
 // reachable directly; the relay exists for the addresses that move, and
 // every call through it counts against the broker's free plan.
+//
+// The broker is looked for on this machine unless ODM_ICE_BROKER_URL names
+// another, or is "off". Running without one is normal.
 
 import { randomBytes } from "node:crypto";
 import { brokerSignatureHeaders } from "@/lib/broker-signature";
@@ -88,14 +91,16 @@ function loadState(): RelayState {
 }
 
 // What this world's assistant links start with, or "" where there are none:
-// not a device world, or never yet registered while shared online.
+// not a device world, the broker turned off, or never yet registered while shared
+// online.
 export function assistantRelayUrl(): string {
-  return isDeviceWorld() ? (readState()?.relayUrl ?? "") : "";
+  return isDeviceWorld() && brokerBase() ? (readState()?.relayUrl ?? "") : "";
 }
 
 function brokerBase(): string {
   // The broker the voice mesh already asks for ICE servers (src/lib/voice/mesh.ts).
-  return serverEnv("ODM_ICE_BROKER_URL", "https://broker.opengamemaster.com").replace(/\/+$/, "");
+  const broker = serverEnv("ODM_ICE_BROKER_URL", "http://localhost:8787");
+  return broker === "off" ? "" : broker.replace(/\/+$/, "");
 }
 
 declare global {
@@ -108,7 +113,7 @@ export async function syncAssistantRelay(
   now = Date.now(),
   fetchImpl: typeof fetch = fetch,
 ): Promise<RelayStep["kind"] | "skipped" | "failed"> {
-  if (!isDeviceWorld()) return "skipped";
+  if (!isDeviceWorld() || !brokerBase()) return "skipped";
   const gate = (globalThis.__odmAssistantRelay ??= { running: false, failedAt: 0 });
   if (gate.running || (gate.failedAt && now - gate.failedAt < RETRY_MS)) return "skipped";
   const state = loadState();

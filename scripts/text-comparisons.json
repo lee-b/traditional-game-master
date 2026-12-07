@@ -1219,6 +1219,7 @@
     "lib/addons/support.ts#str-eq": [["key",1,"an environment switch's value"]],
     "lib/addons/support.ts#toLowerCase": [["key",1,"a setting word"]],
     "lib/addons/uploads.ts#[a-z]": [["key",1,"a file name made safe"]],
+    "lib/agents/assistant-relay.ts#str-eq": [["key",1,"the setting value \"off\" (an env value)"]],
     "lib/agents/activity.ts#re-word": [["key",1,"MCP tool name prefixes (ODM's own ids)"]],
     "lib/agents/agent-results.ts#str-eq": [["key",3,"message author types and result field names"]],
     "lib/agents/agent-results.ts#str-list": [["key",3,"message author types and result field names"]],

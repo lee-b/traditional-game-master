@@ -32,6 +32,26 @@
 > first and it carries here — and contributions judged unaligned with the
 > fork's focus may be rejected.
 
+## Open all the way: no gatekept services
+
+**Everything this server does by way of a broker, you can run yourself, with
+no key from upstream.**
+
+- **No one else's broker is contacted unless you choose it.** The server looks
+  for one on your own machine (`http://localhost:8787`). Running without one is
+  fine: voice chat uses public STUN servers, which connect most tables.
+- **The broker's source is included**, MIT licensed, in
+  [workers/tunnel-broker](workers/tunnel-broker). It adds a voice relay for
+  strict networks and lasting assistant links for app-hosted worlds.
+- **Your broker serves any build.** No signing key or official release is
+  needed. Deploy it on your own Cloudflare account, replacing the upstream
+  addresses and storage ID in its `wrangler.toml`, then set
+  `ODM_ICE_BROKER_URL`. Set it to `off` to never look for a broker.
+
+This differs from upstream, whose hosted broker is reserved for its own release
+builds: they sign their requests with a key the source does not contain, so a
+server built from that same source is turned away.
+
 **Open Game Master** runs multiplayer (and solo) 5e
 campaigns with an AI Game Master, on your own machine. The narrator is whichever
 AI you already have: **a local model** (llama.cpp, Ollama, LM Studio, vLLM), **an
