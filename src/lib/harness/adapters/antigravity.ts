@@ -7,7 +7,7 @@
 // the maintainers have not run it signed in, so the admin page marks its
 // lockdown unproven until a Test the table run passes on that machine.
 //
-// NOT SUPPORTED OR TESTED by Open Game Master: agy loads at most 20,000
+// NOT SUPPORTED OR TESTED by Traditional Game Master: agy loads at most 20,000
 // tokens of tool definitions and drops the largest first, so it cannot hold
 // the full tool set (about 28K) and is played on the compact profile
 // (reducedTools below; src/lib/harness/types.ts says what that changes).
@@ -496,7 +496,7 @@ async function start(options: HarnessStartOptions) {
         const tools = Array.isArray(body.tools) ? body.tools.map(toolName).filter(Boolean) : [];
         const unknown = tools.filter((tool) => !antigravityKnownTool(tool));
         if (unknown.length) {
-          stop(`Antigravity started with tools Open Game Master does not know (${unknown.slice(0, 4).join(", ")}), so the turn was stopped.`);
+          stop(`Antigravity started with tools Traditional Game Master does not know (${unknown.slice(0, 4).join(", ")}), so the turn was stopped.`);
           return;
         }
         options.onEvent({ type: "ready", tools });

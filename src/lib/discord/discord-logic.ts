@@ -24,7 +24,7 @@ export const DISCORD_LIMITS = {
 // The server stays under it with room for the JSON beside the files.
 export const MAX_ATTACHMENT_BYTES = 8 * 1024 * 1024;
 
-export const DISCORD_FOOTER = "Made with Open Game Master · opengamemaster.com";
+export const DISCORD_FOOTER = "Made with Traditional Game Master · opengamemaster.com";
 
 // The table's gold, so a recap card looks like it came from the same place.
 export const EMBED_COLOR = 0xd4ab3a;
@@ -229,7 +229,7 @@ export function helloPayload(campaignTitle: string): DiscordPayload {
   const name = campaignTitle.trim() || "this campaign";
   return {
     content: cutAtSentence(
-      neutralizeMentions(`Open Game Master is connected to this channel. Session recaps from ${name} will appear here.`),
+      neutralizeMentions(`Traditional Game Master is connected to this channel. Session recaps from ${name} will appear here.`),
       DISCORD_LIMITS.content,
     ),
     allowed_mentions: { parse: [] },

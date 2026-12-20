@@ -272,7 +272,7 @@ export function AdminHarnessSection({
   const models = chosen?.models ?? [];
   const usage = data.usage;
   // Programs that cannot play the full rules stay off the list unless one
-  // is already chosen or the admin adds them on purpose: Open Game Master
+  // is already chosen or the admin adds them on purpose: Traditional Game Master
   // does not support, test or recommend them.
   const listed = data.statuses.filter((status) => !status.reducedTools || addReduced || status.id === draft.id || status.id === data.config.id);
   const unlisted = data.statuses.filter((status) => !listed.includes(status));
@@ -280,7 +280,7 @@ export function AdminHarnessSection({
   return (
     <PageSection id="admin-harness" heading={t("Agent program")} glyph="ui-agent">
       <p className="mb-3 text-xs text-stone-500">
-        {t("Let an agent you already have, Claude Code, Codex, opencode, Grok Build or Pi, narrate the tables on its own sign-in. It is started with none of its own tools: the only thing it can touch is the table's rules engine, turn by turn, under the same rules and caps as the built-in storyteller. Open Game Master never asks for or stores its password or key.")}
+        {t("Let an agent you already have, Claude Code, Codex, opencode, Grok Build or Pi, narrate the tables on its own sign-in. It is started with none of its own tools: the only thing it can touch is the table's rules engine, turn by turn, under the same rules and caps as the built-in storyteller. Traditional Game Master never asks for or stores its password or key.")}
       </p>
       {everywhereUnavailable ? (
         <p className="reveal mb-3 rounded-lg border border-amber-700/40 bg-amber-950/30 p-3 text-xs text-amber-200">
@@ -359,7 +359,7 @@ export function AdminHarnessSection({
               <p role="alert" className="flex gap-2 rounded-lg border border-amber-700/40 bg-amber-950/30 p-3 text-xs leading-5 text-amber-200">
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <span>
-                  {t("{name} cannot play the full rules: it holds fewer tools than the table's full set, so it plays on a reduced tool set and rules. Open Game Master does not support or test this, and fights and other rules may not run properly. For real play, choose another program.", { name: chosen.label })}
+                  {t("{name} cannot play the full rules: it holds fewer tools than the table's full set, so it plays on a reduced tool set and rules. Traditional Game Master does not support or test this, and fights and other rules may not run properly. For real play, choose another program.", { name: chosen.label })}
                 </span>
               </p>
             ) : null}

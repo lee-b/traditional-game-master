@@ -1,4 +1,4 @@
-// The one window Open Game Master supports for the storyteller: the full
+// The one window Traditional Game Master supports for the storyteller: the full
 // rules with the full tool set. The tool set alone is about 28K tokens on a
 // four-hero campaign, and the turn chooses the full set only when it leaves
 // at least 32K of the window for the rules, the story and the reply
@@ -7,7 +7,7 @@
 // llama-server commands and the apps start with (-c 65536).
 //
 // Below it the turn still runs, on the trimmed or the compact tool set and
-// the rules that ride with it, but Open Game Master does not support, test
+// the rules that ride with it, but Traditional Game Master does not support, test
 // or recommend that: the model pickers leave such models off their lists
 // (src/lib/model-registry/catalog-logic.ts assessModel), and they can only
 // be typed in by hand. The two floors below are where the compact profile
@@ -83,7 +83,7 @@ export function storyNeeds(t: T): string {
 }
 
 // "short": too small even to narrate. "reduced": plays only on a cut tool
-// set and rules, which Open Game Master does not support or test. "ok": the
+// set and rules, which Traditional Game Master does not support or test. "ok": the
 // full rules.
 export type StoryWindowLevel = "short" | "reduced" | "ok";
 
@@ -105,7 +105,7 @@ export function storyWindowVerdict(tOrTokens: T | number, maybeTokens?: number):
   if (tokens < FULL_RULES_WINDOW) {
     return {
       level: "reduced",
-      text: t("{size} window is too small for the full rules: the GM would play on a cut tool set and rules, which Open Game Master does not support or test. {needs}", { size, needs }),
+      text: t("{size} window is too small for the full rules: the GM would play on a cut tool set and rules, which Traditional Game Master does not support or test. {needs}", { size, needs }),
     };
   }
   return { level: "ok", text: "" };

@@ -34,7 +34,7 @@ export async function GET() {
     // Where that log is, while it matters: a Docker install's operator is
     // told the command that prints it.
     setupCodeInDockerLog: setup && setupCodeInDockerLog(),
-    serverName: config.serverName || "Open Game Master",
+    serverName: config.serverName || "Traditional Game Master",
     version: packageJson.version,
     // How long a deleted account lingers before the purge, so confirmation
     // copy in the app and the client shells can quote the real number.

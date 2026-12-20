@@ -150,7 +150,7 @@ export function AgentConnectLines({
         <li>
           <span className="su-step-n">3</span>
           <span className="min-w-0 flex-1">
-            {t("Ask it something about this server, for example “list my Open Game Master campaigns”.")}
+            {t("Ask it something about this server, for example “list my Traditional Game Master campaigns”.")}
           </span>
         </li>
       </ol>

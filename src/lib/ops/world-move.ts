@@ -537,7 +537,7 @@ export async function findWorldMove(input: { code: unknown; origins: unknown }):
   const origins = [...new Set([...reached, ...tried.filter((origin) => origin.startsWith("https:"))])];
   const ours = currentBuild().version;
   if (details.serverVersion && ours && compareVersions(details.serverVersion, ours) > 0) {
-    throw new WorldArchiveError(`The other device has a newer Open Game Master (${details.serverVersion}). Update the app here, then try again.`, 409);
+    throw new WorldArchiveError(`The other device has a newer Traditional Game Master (${details.serverVersion}). Update the app here, then try again.`, 409);
   }
   const need = details.bytes * 3 + 64 * 1024 * 1024;
   await fs.promises.mkdir(worldTransferDir(), { recursive: true });

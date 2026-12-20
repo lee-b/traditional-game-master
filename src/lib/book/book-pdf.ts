@@ -255,8 +255,8 @@ export async function buildAdventureBookPdf(book: AdventureBook, options: BuildB
   // below the folio: the cover and the credits page name the maker, this is
   // the one a reader can follow.
   addPdfCredit(doc, fonts.serif!);
-  doc.setCreator("Open Game Master");
-  doc.setProducer("Open Game Master");
+  doc.setCreator("Traditional Game Master");
+  doc.setProducer("Traditional Game Master");
   doc.setLanguage(options.locale);
   return doc.save();
 }

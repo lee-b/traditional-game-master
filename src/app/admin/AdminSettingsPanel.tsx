@@ -372,14 +372,14 @@ export function AdminSettingsPanel() {
           <div className="mb-3">
             <Field
               label={t("Server name")}
-              hint={t("Shown on the login screen and in client apps' server pickers. Blank = Open Game Master.")}
+              hint={t("Shown on the login screen and in client apps' server pickers. Blank = Traditional Game Master.")}
             >
               <input
                 className={ui.input}
                 value={config.serverName}
                 maxLength={100}
                 onChange={(event) => setConfig({ ...config, serverName: event.target.value })}
-                placeholder={t("Open Game Master")}
+                placeholder={t("Traditional Game Master")}
               />
             </Field>
           </div>

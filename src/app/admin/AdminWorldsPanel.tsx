@@ -261,7 +261,7 @@ export function AdminWorldsPanel() {
           {t("A world pack renames the rules into a setting: its own races, classes, spells, gear, monsters, factions and lore, plus a brief telling the GM how that world sounds. Every mechanic stays 5e, so a character built in one still works anywhere.")}
         </p>
         <p className="mt-2 text-xs leading-5 text-stone-500">
-          {t("Packs based on an existing universe are community works. They are not distributed with Open Game Master, are not covered by its MIT license, and are not endorsed by the rights holders of the settings they reference. Installing one is your decision as the operator of this server.")}
+          {t("Packs based on an existing universe are community works. They are not distributed with Traditional Game Master, are not covered by its MIT license, and are not endorsed by the rights holders of the settings they reference. Installing one is your decision as the operator of this server.")}
         </p>
         <p className="mt-2 text-xs leading-5 text-stone-400">
           {t("Make your own in a workshop's Plugin tool, or from a world you built in WorldForge: ")}{" "}

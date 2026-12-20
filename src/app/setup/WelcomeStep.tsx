@@ -54,7 +54,7 @@ export function WelcomeStep({
           value={draft.serverName}
           maxLength={100}
           onChange={(event) => update((current) => ({ ...current, serverName: event.target.value }))}
-          placeholder="Open Game Master"
+          placeholder="Traditional Game Master"
         />
         <span className="mt-1 block text-[11px] text-stone-500">{t("Shown on the sign-in page and in the apps' server lists.")}</span>
       </label>

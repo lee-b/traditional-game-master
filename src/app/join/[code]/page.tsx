@@ -153,7 +153,7 @@ export default function JoinPage({ params }: { params: Promise<{ code: string }>
                 {error}
               </p>
               <Link href="/" className={ui.btnSecondary}>
-                {t("Back to Open Game Master")}
+                {t("Back to Traditional Game Master")}
               </Link>
             </div>
           ) : (
@@ -164,7 +164,7 @@ export default function JoinPage({ params }: { params: Promise<{ code: string }>
                   installed app does not have. */}
               <p className="mt-4 text-center">
                 <Link href="/" className="text-xs text-stone-500 hover:text-amber-200">
-                  {t("Not now, back to Open Game Master")}
+                  {t("Not now, back to Traditional Game Master")}
                 </Link>
               </p>
             </>

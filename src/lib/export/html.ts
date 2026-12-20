@@ -77,7 +77,7 @@ export function renderStoryHtml(doc: StoryDocument): string {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="${escapeXml(doc.premise).slice(0, 300)}" />
-<meta name="generator" content="Open Game Master" />
+<meta name="generator" content="Traditional Game Master" />
 <title>${escapeXml(doc.title)}${doc.scopeLabel ? `: ${escapeXml(doc.scopeLabel)}` : ""}</title>
 <style>
   :root { color-scheme: dark; }
@@ -142,7 +142,7 @@ ${toc}
     </ol>
   </nav>
   ${body}
-  <p class="footer">${escapeXml(labels.exportedOn.replace("{date}", exportedDate))} ${escapeXml(labels.madeWith)} <a href="${OGM_SITE}">Open Game Master</a>.</p>
+  <p class="footer">${escapeXml(labels.exportedOn.replace("{date}", exportedDate))} ${escapeXml(labels.madeWith)} <a href="${OGM_SITE}">Traditional Game Master</a>.</p>
 </div>
 </body>
 </html>`;

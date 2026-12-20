@@ -200,7 +200,7 @@ export type HarnessAdapter = {
   // (pc_attack, request_roll, start_encounter), where the full set is about
   // 28K. Such a program is played on the compact profile, served only the
   // tools each call offers, and started again when those change mid-turn
-  // (src/lib/harness/bridge.ts). Open Game Master does not support, test or
+  // (src/lib/harness/bridge.ts). Traditional Game Master does not support, test or
   // recommend it: the program lists leave it off unless the admin adds it on
   // purpose, and it carries a warning there.
   reducedTools?: boolean;

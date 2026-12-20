@@ -22,7 +22,7 @@ export async function GET(request: Request) {
   const config = getGlobalConfig();
   const interfaces = safeNetworkInterfaces();
   return Response.json({
-    serverName: config.serverName || "Open Game Master",
+    serverName: config.serverName || "Traditional Game Master",
     publicUrl: livePublicUrl(config.publicUrl, interfaces),
     lanUrls: lanOrigins(interfaces, protocol, url.port),
   });

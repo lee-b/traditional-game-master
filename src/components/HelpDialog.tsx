@@ -426,7 +426,7 @@ export function HelpDialog({
 
       <Section icon={BookOpen} title={t("About", { context: "help.about.heading" })} id="About">
         <p>
-          {t("Open Game Master is a self-hosted, multiplayer Dungeons & Dragons 5e platform run by an AI Game Master. Server admins manage users, models, images, voice and campaign plugins from the Admin panel. Game content comes from the SRD 5.1 and Open5e; see ")}
+          {t("Traditional Game Master is a self-hosted, multiplayer Dungeons & Dragons 5e platform run by an AI Game Master. Server admins manage users, models, images, voice and campaign plugins from the Admin panel. Game content comes from the SRD 5.1 and Open5e; see ")}
           <Link href="/licenses" className="text-amber-300 underline-offset-2 hover:underline">
             {t("licenses and attribution")}
           </Link>

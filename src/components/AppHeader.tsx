@@ -54,7 +54,7 @@ export function AppHeader({
           painting's. */}
       <AppBrand className="app-brand">
         <D20Mark className="app-brand-book" />
-        <span className="app-wordmark">Open Game Master</span>
+        <span className="app-wordmark">Traditional Game Master</span>
       </AppBrand>
       {/* The cluster fades into a slot the row already reserves (min-h-9). */}
       {resolved ? (

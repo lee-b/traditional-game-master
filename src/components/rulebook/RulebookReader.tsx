@@ -492,7 +492,7 @@ function Frontispiece({ onBegin }: { onBegin: () => void }) {
   const t = useT();
   return (
     <div className="rb-frontis">
-      <p className="rb-running">Open Game Master</p>
+      <p className="rb-running">Traditional Game Master</p>
       <h1 className="rb-frontis-title">{t("The Rulebook")}</h1>
       <p className="rb-frontis-sub">{t("Fifth Edition · System Reference Document 5.1")}</p>
       {/* eslint-disable-next-line @next/next/no-img-element */}

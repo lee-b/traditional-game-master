@@ -238,8 +238,8 @@ export function InviteShareDialog({
     await sheet({
       title: t("Join {title}", { title }),
       text: campaignTitle
-        ? t("Join \"{title}\" on Open Game Master", { title: campaignTitle })
-        : t("Join my campaign on Open Game Master"),
+        ? t("Join \"{title}\" on Traditional Game Master", { title: campaignTitle })
+        : t("Join my campaign on Traditional Game Master"),
       url: appUrl,
     });
   }

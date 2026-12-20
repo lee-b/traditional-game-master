@@ -62,7 +62,7 @@ export function sessionRecapPayload(input: {
   pictureName: string;
   endedAt: string;
 }): DiscordPayload {
-  const author = cutAtSentence(postLine(input.campaignTitle) || "Open Game Master", DISCORD_LIMITS.title);
+  const author = cutAtSentence(postLine(input.campaignTitle) || "Traditional Game Master", DISCORD_LIMITS.title);
   const title = `Session ${input.number}`;
   const linkLine = input.link ? `[Read the whole recap](${input.link})` : "";
   const fixed = author.length + title.length + DISCORD_FOOTER.length + 32;

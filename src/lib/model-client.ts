@@ -1606,7 +1606,7 @@ async function requestCustomMessageNow(
     if (isOpenRouter) {
       // OpenRouter credits a request to the app these two headers name.
       headers["HTTP-Referer"] = serverEnv("OPENROUTER_APP_URL", "http://localhost:3000");
-      headers["X-Title"] = serverEnv("OPENROUTER_APP_TITLE", "Open Game Master");
+      headers["X-Title"] = serverEnv("OPENROUTER_APP_TITLE", "Traditional Game Master");
     }
     upstream = await fetchBackend(endpoint, jsonPost(requestPayload, requestTimeout.signal, headers));
   } catch (error) {

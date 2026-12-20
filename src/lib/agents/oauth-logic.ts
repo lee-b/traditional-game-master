@@ -58,7 +58,7 @@ export function protectedResourceMetadata(origin: string) {
     authorization_servers: [origin],
     scopes_supported: [...AGENT_SCOPES],
     bearer_methods_supported: ["header"],
-    resource_name: "Open Game Master",
+    resource_name: "Traditional Game Master",
   };
 }
 

@@ -276,7 +276,7 @@ export async function renderCard(
   const png = await new Promise<Blob>((resolve, reject) =>
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("The picture could not be made."))), "image/png"),
   );
-  const bytes = withShareText(new Uint8Array(await png.arrayBuffer()), { ai: cardHasAi(drawn), credit: "Open Game Master", url: OGM_SITE });
+  const bytes = withShareText(new Uint8Array(await png.arrayBuffer()), { ai: cardHasAi(drawn), credit: "Traditional Game Master", url: OGM_SITE });
   canvas.width = 0;
   canvas.height = 0;
   // A fresh ArrayBuffer, so the Blob never sees a SharedArrayBuffer-backed view.

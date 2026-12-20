@@ -455,11 +455,11 @@ export function assessModel(
   // (src/lib/dm/model-tuning-logic.ts SMALL_MODEL_PARAMS), which Open Game
   // Master does not support or test.
   if (role === "story" && typeof input.parameters === "number" && input.parameters > 0 && input.parameters < SMALL_MODEL_PARAMS) {
-    unfit(t("About {count}B parameters: below {min}B the GM plays on short rules and a cut tool set, which Open Game Master does not support or test.", { count: Math.round(input.parameters / 1e8) / 10, min: SMALL_MODEL_PARAMS / 1e9 }));
+    unfit(t("About {count}B parameters: below {min}B the GM plays on short rules and a cut tool set, which Traditional Game Master does not support or test.", { count: Math.round(input.parameters / 1e8) / 10, min: SMALL_MODEL_PARAMS / 1e9 }));
   }
   if (!catalog) {
     if (role === "image" && !isImageModelId(input.id)) {
-      warn(t("Not in the catalog, and its name does not say it paints. Open Game Master will try it as a picture model."));
+      warn(t("Not in the catalog, and its name does not say it paints. Traditional Game Master will try it as a picture model."));
     }
     return { fit: fit === "ok" ? "unknown" : fit, warnings, summary: describeCatalogModel(null) };
   }

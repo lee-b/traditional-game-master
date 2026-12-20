@@ -314,7 +314,7 @@ export function writeCredits(w: Writer, book: AdventureBook): void {
     w,
     holder
       ? w.t("This adventure is a fan-created work and is not affiliated with, sponsored by, or endorsed by {holder}.", { holder })
-      : w.t("This adventure is community-created content and does not ship with Open Game Master."),
+      : w.t("This adventure is community-created content and does not ship with Traditional Game Master."),
     { size: 8.8 },
   );
   prose(
@@ -325,5 +325,5 @@ export function writeCredits(w: Writer, book: AdventureBook): void {
     { size: 8.8 },
   );
   w.flow.advance(10);
-  w.flow.text([span(w.t("Made with Open Game Master."), "italic", BODY, MUTED)], LEADING, { align: "left" });
+  w.flow.text([span(w.t("Made with Traditional Game Master."), "italic", BODY, MUTED)], LEADING, { align: "left" });
 }

@@ -3,7 +3,7 @@ import { PageSection, PageShell } from "@/components/PageShell";
 import { T } from "@/components/T";
 
 export const metadata = {
-  title: "Privacy Policy | Open Game Master",
+  title: "Privacy Policy | Traditional Game Master",
 };
 
 const P = "text-sm leading-6 text-stone-400";
@@ -27,13 +27,13 @@ export default function PrivacyPage() {
       blurb={<T k="What this server stores, what it never does, and who is responsible for it." />}
       actions={
         <Link href="/" className="text-sm text-amber-200 hover:text-amber-100">
-          <T k="Back to Open Game Master" />
+          <T k="Back to Traditional Game Master" />
         </Link>
       }
     >
       <PageSection bodyClassName="space-y-4">
         <p className={P}>
-          <T k={"Open Game Master is an open source (MIT licensed), self-hosted application. You run it on your own server, or on your own phone or computer, and your data stays there. The creator of Open Game Master does not collect, sell, or share any user data, and has no access to the data on any server or device running the app. The one exception is described under \"Sharing a world from your device\" below."} />
+          <T k={"Traditional Game Master is an open source (MIT licensed), self-hosted application. You run it on your own server, or on your own phone or computer, and your data stays there. The creator of Traditional Game Master does not collect, sell, or share any user data, and has no access to the data on any server or device running the app. The one exception is described under \"Sharing a world from your device\" below."} />
         </p>
         <p className={P}>
           <T
@@ -51,7 +51,7 @@ export default function PrivacyPage() {
 
       <PageSection heading={<T k="What data is stored" />}>
         <p className={P}>
-          <T k="Open Game Master stores only the information needed to run your server, in a local database on your machine:" />
+          <T k="Traditional Game Master stores only the information needed to run your server, in a local database on your machine:" />
         </p>
         <ul className={LIST}>
           <li>
@@ -75,14 +75,14 @@ export default function PrivacyPage() {
             <T k="No advertising or third-party services." />
           </li>
           <li>
-            <T k="No data is sold or shared with any third party, including the creator of Open Game Master. The only things that ever leave your server or device are the optional integrations and the sharing tunnel described below, each of which you or your operator switches on." />
+            <T k="No data is sold or shared with any third party, including the creator of Traditional Game Master. The only things that ever leave your server or device are the optional integrations and the sharing tunnel described below, each of which you or your operator switches on." />
           </li>
         </ul>
       </PageSection>
 
       <PageSection heading={<T k="The desktop and Android apps" />}>
         <p className={P}>
-          <T k="The Open Game Master apps are a shell around this same server. They can run a world on your own device, share it with friends, or connect to a server somebody else runs. Everything a world stores stays in the app's private storage on that device, and is excluded from Android and desktop cloud backups. The apps ask for these device permissions, each only when you use the feature:" />
+          <T k="The Traditional Game Master apps are a shell around this same server. They can run a world on your own device, share it with friends, or connect to a server somebody else runs. Everything a world stores stays in the app's private storage on that device, and is excluded from Android and desktop cloud backups. The apps ask for these device permissions, each only when you use the feature:" />
         </p>
         <ul className={LIST}>
           <li>
@@ -117,7 +117,7 @@ export default function PrivacyPage() {
 
       <PageSection heading={<T k="Sharing a world from your device" />}>
         <p className={P}>
-          <T k="When you tap Share, the app opens an outbound tunnel so friends can reach the world on your device from anywhere. That involves two things the creator of Open Game Master runs, and this is the only place where anything reaches infrastructure that is not yours:" />
+          <T k="When you tap Share, the app opens an outbound tunnel so friends can reach the world on your device from anywhere. That involves two things the creator of Traditional Game Master runs, and this is the only place where anything reaches infrastructure that is not yours:" />
         </p>
         <ul className={LIST}>
           <li>
@@ -149,7 +149,7 @@ export default function PrivacyPage() {
           </li>
         </ul>
         <p className={`mt-3 ${P}`}>
-          <T k="Stop sharing, and both end. Nothing about the session is kept by the creator of Open Game Master once the temporary address expires." />
+          <T k="Stop sharing, and both end. Nothing about the session is kept by the creator of Traditional Game Master once the temporary address expires." />
         </p>
       </PageSection>
 
@@ -172,7 +172,7 @@ export default function PrivacyPage() {
           </li>
         </ul>
         <p className={`mt-3 ${P}`}>
-          <T k="These are choices made by the operator of the server you are using, not by Open Game Master or its creator. If you are unsure which integrations are enabled on your server, ask your operator." />
+          <T k="These are choices made by the operator of the server you are using, not by Traditional Game Master or its creator. If you are unsure which integrations are enabled on your server, ask your operator." />
         </p>
       </PageSection>
 

@@ -52,7 +52,7 @@ export default {
       const composer = decodeURIComponent(popup.url());
       check(composer.startsWith("https://twitter.com/intent/tweet") || composer.includes("x.com"), `the X tile opens its composer (${popup.url().slice(0, 60)})`);
       check(
-        composer.includes("Our first night") && composer.includes("#ttrpg") && composer.includes("Made with Open Game Master") && composer.includes("https://opengamemaster.com"),
+        composer.includes("Our first night") && composer.includes("#ttrpg") && composer.includes("Made with Traditional Game Master") && composer.includes("https://opengamemaster.com"),
         "the composer's post carries the title, the tag and the credit with its link",
       );
       await popup.close();
@@ -68,7 +68,7 @@ export default {
       const { readFileSync } = await import("node:fs");
       const bytes = readFileSync(path);
       check(bytes.subarray(1, 4).toString("latin1") === "PNG", "the saved file is a PNG");
-      check(bytes.includes(Buffer.from("Open Game Master")) && bytes.includes(Buffer.from("https://opengamemaster.com")), "the PNG carries the credit in its bytes");
+      check(bytes.includes(Buffer.from("Traditional Game Master")) && bytes.includes(Buffer.from("https://opengamemaster.com")), "the PNG carries the credit in its bytes");
       await eventually(() => dialog.getByText("Saved as our-first-night.png.").count(), { label: "the dialog saying what was saved" });
     }
     await page.keyboard.press("Escape");

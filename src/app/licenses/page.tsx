@@ -11,7 +11,7 @@ import { T } from "@/components/T";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Licenses | Open Game Master",
+  title: "Licenses | Traditional Game Master",
 };
 
 // The copyright line for the WorldForge code (docs/LICENSES.md lists it). Its
@@ -21,7 +21,7 @@ const WORLDFORGE_COPYRIGHT = "Copyright (c) 2026 Albert Ng";
 
 const NOT_SHIPPED = (
   <span className="text-stone-200">
-    <T k="not distributed with Open Game Master" />
+    <T k="not distributed with Traditional Game Master" />
   </span>
 );
 
@@ -42,13 +42,13 @@ export default function LicensesPage() {
       blurb={<T k="Where the bundled rules, imported content and sounds come from." />}
       actions={
         <Link href="/" className="text-sm text-amber-200 hover:text-amber-100">
-          <T k="Back to Open Game Master" />
+          <T k="Back to Traditional Game Master" />
         </Link>
       }
     >
       <PageSection bodyClassName="space-y-3 text-sm leading-6 text-stone-300">
         <p>
-          <T k="Open Game Master bundles game content from the System Reference Document 5.1 (SRD 5.1) by Wizards of the Coast LLC, available under the Creative Commons Attribution 4.0 International License (CC-BY-4.0)." />
+          <T k="Traditional Game Master bundles game content from the System Reference Document 5.1 (SRD 5.1) by Wizards of the Coast LLC, available under the Creative Commons Attribution 4.0 International License (CC-BY-4.0)." />
         </p>
         <p>
           <T
@@ -276,7 +276,7 @@ export default function LicensesPage() {
 
       <PageSection heading={<T k="WorldForge" />}>
         <p className="text-sm leading-6 text-stone-400">
-          <T k="The workshop's WorldForge tool is ported from WorldForge, the world-building app by Albert Ng (Smoebo). That code is under the MIT license, the same terms as the rest of Open Game Master:" />
+          <T k="The workshop's WorldForge tool is ported from WorldForge, the world-building app by Albert Ng (Smoebo). That code is under the MIT license, the same terms as the rest of Traditional Game Master:" />
         </p>
         <div className="mt-4 rounded-lg border border-stone-800 bg-stone-900/60 p-4 text-xs leading-5 text-stone-400">
           <p>{WORLDFORGE_COPYRIGHT}</p>
@@ -284,7 +284,7 @@ export default function LicensesPage() {
       </PageSection>
 
       <p className="px-1 text-xs text-stone-500">
-        <T k="Open Game Master itself is MIT licensed. Homebrew content belongs to the user who created it, and installed campaign plugins belong to their authors." />
+        <T k="Traditional Game Master itself is MIT licensed. Homebrew content belongs to the user who created it, and installed campaign plugins belong to their authors." />
       </p>
     </PageShell>
   );

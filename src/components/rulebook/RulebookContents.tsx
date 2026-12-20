@@ -220,7 +220,7 @@ export function RulebookContents({
   return (
     <div className="rb-contents" data-no-motion>
       <header className="rb-contents-head">
-        <p className="rb-running">Open Game Master</p>
+        <p className="rb-running">Traditional Game Master</p>
         <h2 className="rb-book-title">{t("The Rulebook")}</h2>
         <p className="rb-book-sub">{t("Fifth Edition · System Reference Document 5.1")}</p>
       </header>

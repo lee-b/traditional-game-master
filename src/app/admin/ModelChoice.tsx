@@ -223,13 +223,13 @@ export function ModelChoiceField(props: ModelChoiceProps) {
       {chosen ? (
         <p className={cn("mt-1 text-[11px] leading-4", modelTone(chosen))}>{modelLine(t, chosen)}</p>
       ) : value && choices && !loading ? (
-        <p className="mt-1 text-[11px] leading-4 text-stone-500">{t("Not in the catalog; Open Game Master will try it as typed.")}</p>
+        <p className="mt-1 text-[11px] leading-4 text-stone-500">{t("Not in the catalog; Traditional Game Master will try it as typed.")}</p>
       ) : null}
       {unfit.length && !revealUnfit ? (
         <p className="mt-1 text-[11px] leading-4 text-stone-500">
           {tp(
-            "1 model the backend lists cannot play the full rules and is left off the list. To use it anyway, choose Type a model id; Open Game Master does not support or test it.",
-            "{count} models the backend lists cannot play the full rules and are left off the list. To use one anyway, choose Type a model id; Open Game Master does not support or test them.",
+            "1 model the backend lists cannot play the full rules and is left off the list. To use it anyway, choose Type a model id; Traditional Game Master does not support or test it.",
+            "{count} models the backend lists cannot play the full rules and are left off the list. To use one anyway, choose Type a model id; Traditional Game Master does not support or test them.",
             { count: unfit.length },
           )}
         </p>

@@ -256,7 +256,7 @@ export function AdminAddonsPanel() {
         {!state.support.supported ? (
           <EmptyState art="scrolls" size="sm" title={t("Addons are not available on this server.")} />
         ) : !state.catalog.url ? (
-          <EmptyState art="scrolls" size="sm" title={t("This server's addon list is turned off.")} hint={t("Clear the list address below to use the Open Game Master list.")} />
+          <EmptyState art="scrolls" size="sm" title={t("This server's addon list is turned off.")} hint={t("Clear the list address below to use the Traditional Game Master list.")} />
         ) : state.catalog.error ? (
           <p role="alert" className="motion-shake rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-300">
             {state.catalog.error}
@@ -291,7 +291,7 @@ export function AdminAddonsPanel() {
         )}
         {state.catalog.bundled ? (
           <p className="mt-2 text-[11px] leading-4 text-stone-500">
-            {t("GitHub could not be reached, so this is the list this version of Open Game Master shipped with. Addons added since then show once it can be reached again.")}
+            {t("GitHub could not be reached, so this is the list this version of Traditional Game Master shipped with. Addons added since then show once it can be reached again.")}
           </p>
         ) : null}
         {state.catalog.skipped ? (
@@ -308,7 +308,7 @@ export function AdminAddonsPanel() {
             key={state.config.registryUrl}
             ref={registryInput}
             defaultValue={state.config.registryUrl}
-            placeholder={t("Blank uses the Open Game Master list")}
+            placeholder={t("Blank uses the Traditional Game Master list")}
             aria-label={t("Addon list address")}
             className={cn(ui.input, "min-w-0 flex-1 text-xs")}
           />
@@ -325,7 +325,7 @@ export function AdminAddonsPanel() {
         <p className="mt-1 text-[11px] leading-4 text-stone-500">
           {t("Blank falls through to the ")}
           <span className="font-code">ADDON_REGISTRY_URL</span>
-          {t(" environment variable, then to the Open Game Master list. Point it at your own over https, or set it to ")}
+          {t(" environment variable, then to the Traditional Game Master list. Point it at your own over https, or set it to ")}
           <span className="font-code">off</span>.
           {state.catalog.url ? <span className="block break-all font-code">Reading: {state.catalog.url}</span> : null}
         </p>

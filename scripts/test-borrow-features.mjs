@@ -103,7 +103,7 @@ await test("the box holds a class's own features in the subclass form too, from 
 await test("the server finds a setting class's features and its subclass's, which the browser does not carry", () => {
   const found = servedFeatures({ userIds: mine, q: "netrunner" });
   assert.ok(found.length > 10, `${found.length} rows`);
-  assert.ok(found.every((row) => row.className === "Netrunner" && row.source === "bundled" && row.document === "Open Game Master"));
+  assert.ok(found.every((row) => row.className === "Netrunner" && row.source === "bundled" && row.document === "Traditional Game Master"));
   assert.ok(found.some((row) => row.subclass === ""), "the class's own");
   assert.ok(found.some((row) => row.subclass !== ""), "and its subclass's");
   assert.ok(found.every((row) => row.name && row.level >= 1 && row.level <= 20));

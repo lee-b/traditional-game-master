@@ -583,7 +583,7 @@ export async function listOpencodeModels(api: OpencodeModelApi, timeoutMs = LOAD
 // on 1.x.
 function unsupportedMessage(version: string | undefined) {
   const install = onWindows() ? INSTALL_HINT_WINDOWS : INSTALL_HINT;
-  return `${version ? `opencode ${version} is installed` : "This opencode is older than 2.x"}; Open Game Master drives opencode 2.x. Upgrade with \`opencode upgrade --major\` (opencode 1.19 or later), or install it with \`${install}\`.`;
+  return `${version ? `opencode ${version} is installed` : "This opencode is older than 2.x"}; Traditional Game Master drives opencode 2.x. Upgrade with \`opencode upgrade --major\` (opencode 1.19 or later), or install it with \`${install}\`.`;
 }
 
 type OpencodeApi = <T>(method: string, route: string, body?: unknown, missing?: T) => Promise<T>;
@@ -794,13 +794,13 @@ export async function startOpencode(options: HarnessStartOptions, config: unknow
 
     const agent = await waitFor(() => api<{ data: { permissions: OpencodeRule[] } } | null>("GET", `/api/agent/${AGENT}`, undefined, null));
     if (!agent) {
-      return await refuse("lockdown", `opencode did not load Open Game Master's ${AGENT} agent, so no turn was started.`);
+      return await refuse("lockdown", `opencode did not load Traditional Game Master's ${AGENT} agent, so no turn was started.`);
     }
     // The agent's rules as opencode resolved them (its defaults, any system
     // config, ODM's), checked alone: the session's rules come on top and
     // must not hide an agent that would allow more.
     if (!opencodeLockdownHolds(agent.data.permissions, Boolean(options.mcp))) {
-      return await refuse("lockdown", "opencode's resolved rules allow more than Open Game Master's tools, so no turn was started.");
+      return await refuse("lockdown", "opencode's resolved rules allow more than Traditional Game Master's tools, so no turn was started.");
     }
 
     // Every opencode model is named "provider/model"; anything else is no
@@ -837,7 +837,7 @@ export async function startOpencode(options: HarnessStartOptions, config: unknow
         return status === "connected" || null;
       });
       if (status !== "connected") {
-        return await refuse("crash", `opencode could not reach Open Game Master's tools (MCP status: ${status}), so no turn was started.`);
+        return await refuse("crash", `opencode could not reach Traditional Game Master's tools (MCP status: ${status}), so no turn was started.`);
       }
       // "connected" comes before the tools are offered: opencode rebuilds
       // its tool list from the server's 100 ms after it connects (2.0.27,

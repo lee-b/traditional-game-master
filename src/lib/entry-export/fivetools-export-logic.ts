@@ -314,7 +314,7 @@ export function fivetoolsFile(
     const full = provenance.source || `${provenance.authors?.join(", ")}'s work`;
     const json = sourceKey(full);
     if (!sources.has(json)) {
-      sources.set(json, { json, abbreviation: json.slice(0, 8), full, authors: provenance.authors ?? [], version: provenance.version ?? "1.0.0", ...(provenance.url ? { url: provenance.url } : {}), convertedBy: ["Open Game Master"] });
+      sources.set(json, { json, abbreviation: json.slice(0, 8), full, authors: provenance.authors ?? [], version: provenance.version ?? "1.0.0", ...(provenance.url ? { url: provenance.url } : {}), convertedBy: ["Traditional Game Master"] });
     }
     return json;
   };

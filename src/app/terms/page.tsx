@@ -3,7 +3,7 @@ import { PageSection, PageShell } from "@/components/PageShell";
 import { T } from "@/components/T";
 
 export const metadata = {
-  title: "Terms of Service | Open Game Master",
+  title: "Terms of Service | Traditional Game Master",
 };
 
 const P = "text-sm leading-6 text-stone-400";
@@ -27,16 +27,16 @@ export default function TermsPage() {
       blurb={<T k="What the software is, what it is not, and who is responsible for what." />}
       actions={
         <Link href="/" className="text-sm text-amber-200 hover:text-amber-100">
-          <T k="Back to Open Game Master" />
+          <T k="Back to Traditional Game Master" />
         </Link>
       }
     >
       <PageSection bodyClassName="space-y-4">
         <p className={P}>
-          <T k="Open Game Master is open source (MIT licensed), self-hosted software. There is no hosted service to sign up for, no company behind it, and no account with the project itself. You download the code and run it on hardware you control. These terms explain what the software is, what it is not, and who is responsible for what." />
+          <T k="Traditional Game Master is open source (MIT licensed), self-hosted software. There is no hosted service to sign up for, no company behind it, and no account with the project itself. You download the code and run it on hardware you control. These terms explain what the software is, what it is not, and who is responsible for what." />
         </p>
         <p className={P}>
-          <T k="By installing, running, or playing on an install of Open Game Master, you accept these terms. If you do not accept them, do not use the software." />
+          <T k="By installing, running, or playing on an install of Traditional Game Master, you accept these terms. If you do not accept them, do not use the software." />
         </p>
       </PageSection>
 
@@ -62,7 +62,7 @@ export default function TermsPage() {
           </li>
           <li>
             <T
-              k="{lead} The person or group operating that server is who you are actually dealing with. They control the accounts, the data, the rules of the table, and whether the server keeps running. The creator of Open Game Master is not a party to that arrangement, has no access to that server, and cannot moderate, recover, or delete anything on it."
+              k="{lead} The person or group operating that server is who you are actually dealing with. They control the accounts, the data, the rules of the table, and whether the server keeps running. The creator of Traditional Game Master is not a party to that arrangement, has no access to that server, and cannot moderate, recover, or delete anything on it."
               slots={{ lead: <Lead k="If you play on someone else's server." /> }}
             />
           </li>
@@ -112,7 +112,7 @@ export default function TermsPage() {
 
       <PageSection heading={<T k="Acceptable use" />}>
         <p className={P}>
-          <T k="Whether you are the operator or a player, do not use Open Game Master to:" />
+          <T k="Whether you are the operator or a player, do not use Traditional Game Master to:" />
         </p>
         <ul className={LIST}>
           <li>

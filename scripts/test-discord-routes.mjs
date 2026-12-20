@@ -151,7 +151,7 @@ await test("the test post says hello in the channel and is remembered for the se
   assert.equal(post.url, `${WEBHOOK}?wait=true`);
   assert.equal(post.redirect, "error");
   const payload = payloadOf(post);
-  assert.match(payload.content, /Open Game Master is connected to this channel\. Session recaps from Enforcement will appear here\./);
+  assert.match(payload.content, /Traditional Game Master is connected to this channel\. Session recaps from Enforcement will appear here\./);
   assert.deepEqual(payload.allowed_mentions, { parse: [] });
   assert.equal((await call(discordRoute.GET, json("GET"))).body.lastPost.kind, "test");
 });
@@ -208,7 +208,7 @@ await test("ending a session posts its recap once it is written, and a repeat pr
   const [embed] = payloadOf(sent[0]).embeds;
   assert.equal(embed.title, "Session 1");
   assert.equal(embed.author.name, "Enforcement");
-  assert.match(embed.footer.text, /Open Game Master/);
+  assert.match(embed.footer.text, /Traditional Game Master/);
   assert.deepEqual(payloadOf(sent[0]).allowed_mentions, { parse: [] });
   assert.equal((await call(discordRoute.GET, json("GET"))).body.lastPost.kind, "recap");
 

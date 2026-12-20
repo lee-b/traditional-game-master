@@ -61,9 +61,9 @@ const cinzel = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Open Game Master",
+  title: "Traditional Game Master",
   description: "Multiplayer D&D 5e campaigns with an AI Game Master.",
-  applicationName: "Open Game Master",
+  applicationName: "Traditional Game Master",
   appleWebApp: {
     capable: true,
     title: "Open GM",

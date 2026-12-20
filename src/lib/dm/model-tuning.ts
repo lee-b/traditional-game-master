@@ -59,7 +59,7 @@ export function storyModelTuning(
   // An agent program reads its whole catalogue once and keeps its own
   // context, so it is offered the full set (or the trimmed one when asked).
   // One that cannot hold the full set (the Antigravity CLI) is played on the
-  // compact profile, which Open Game Master does not support or test
+  // compact profile, which Traditional Game Master does not support or test
   // (HarnessAdapter.reducedTools).
   if (settings.textProvider === "harness" && harnessReducedTools()) {
     return {
@@ -69,7 +69,7 @@ export function storyModelTuning(
       briefRules: false,
       thinking: env.thinking !== "0",
       outputCap: null,
-      notes: ["Compact tool set: the agent program cannot hold the full tool set, so it plays on the compact profile, which Open Game Master does not support or test."],
+      notes: ["Compact tool set: the agent program cannot hold the full tool set, so it plays on the compact profile, which Traditional Game Master does not support or test."],
     };
   }
   if (settings.textProvider === "harness") {

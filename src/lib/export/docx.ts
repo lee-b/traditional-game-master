@@ -117,13 +117,13 @@ export async function renderStoryDocx(doc: StoryDocument): Promise<Uint8Array> {
     new Paragraph({
       children: [
         new TextRun(`${labels.madeWith} `),
-        new ExternalHyperlink({ link: OGM_SITE, children: [new TextRun({ text: "Open Game Master", style: "Hyperlink" })] }),
+        new ExternalHyperlink({ link: OGM_SITE, children: [new TextRun({ text: "Traditional Game Master", style: "Hyperlink" })] }),
       ],
     }),
   );
 
   const document = new Document({
-    creator: "Open Game Master",
+    creator: "Traditional Game Master",
     title: doc.scopeLabel ? `${doc.title}: ${doc.scopeLabel}` : doc.title,
     description: doc.premise.slice(0, 500),
     features: { updateFields: true },

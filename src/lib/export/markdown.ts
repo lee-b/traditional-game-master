@@ -80,6 +80,6 @@ export function renderStoryMarkdown(doc: StoryDocument): string {
     }
   }
   const date = new Date(doc.meta.exportedAt).toLocaleString(doc.locale ?? "en");
-  out.push("---", `*${escapeMarkdown(labels.exportedOn.replace("{date}", date))} ${escapeMarkdown(labels.madeWith)} [Open Game Master](${OGM_SITE}).*`);
+  out.push("---", `*${escapeMarkdown(labels.exportedOn.replace("{date}", date))} ${escapeMarkdown(labels.madeWith)} [Traditional Game Master](${OGM_SITE}).*`);
   return `${out.join("\n\n")}\n`;
 }

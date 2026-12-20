@@ -230,7 +230,7 @@ await test("a shared PDF carries the credit as a real link on every page", async
   doc.addPage([612, 792]);
   addPdfCredit(doc, font);
   const reread = await PDFDocument.load(await doc.save());
-  assert.equal(reread.getCreator(), "Open Game Master");
+  assert.equal(reread.getCreator(), "Traditional Game Master");
   for (const page of reread.getPages()) {
     const annots = page.node.Annots();
     assert.ok(annots && annots.size() === 1, "one link per page");
@@ -257,7 +257,7 @@ await test("the character sheet PDF carries the credit", async () => {
   });
   const bytes = await buildCharacterSheetPdf(libraryToPdfCharacter({ name: "Ilsa", race: "elf", class: "wizard", subclass: "", background: "sage", level: 1, sheet }));
   const reread = await PDFDocument.load(bytes);
-  assert.equal(reread.getCreator(), "Open Game Master");
+  assert.equal(reread.getCreator(), "Traditional Game Master");
   assert.ok(reread.getPages().every((page) => page.node.Annots()?.size() >= 1));
 });
 
@@ -273,7 +273,7 @@ await test("every story export ends with the credit as a real link", async () =>
     questLog: [],
     chapters: [{ index: 1, heading: "Chapter 1: Rain", status: "closed", summary: "It rained.", highlights: [], transcript: [] }],
   };
-  assert.ok(renderStoryHtml(doc).includes(`<a href="${OGM_SITE}">Open Game Master</a>`));
+  assert.ok(renderStoryHtml(doc).includes(`<a href="${OGM_SITE}">Traditional Game Master</a>`));
   const odt = await JSZip.loadAsync(await renderStoryOdt(doc));
   const content = await odt.file("content.xml").async("string");
   assert.ok(content.includes(`xlink:href="${OGM_SITE}"`));
@@ -307,13 +307,13 @@ await test("every platform tile opens its composer with the caption, and a file 
   // the clipboard beside the picture where the composer takes no text.
   for (const tile of tiles) {
     const text = tile.href ? decodeURIComponent(tile.href) : "";
-    const inText = text.includes("Made with Open Game Master") && text.includes(OGM_SITE);
+    const inText = text.includes("Made with Traditional Game Master") && text.includes(OGM_SITE);
     // Mastodon's link is built for the player's server from the same caption.
     const mastodon = tile.kind === "mastodon" && decodeURIComponent(mastodonHref("mastodon.social", caption)).includes(CREDIT_LINE);
     assert.ok(inText || tile.withCaption || mastodon, `${tile.id} carries the credit (${text.slice(0, 80)})`);
   }
-  assert.ok(decodeURIComponent(href("reddit")).includes("Made with Open Game Master"));
-  assert.ok(decodeURIComponent(href("telegram")).includes("Made with Open Game Master"));
+  assert.ok(decodeURIComponent(href("reddit")).includes("Made with Traditional Game Master"));
+  assert.ok(decodeURIComponent(href("telegram")).includes("Made with Traditional Game Master"));
   const files = socialTargets({ caption, words, title: "Ilsa", kind: "file" }).map((tile) => tile.id);
   assert.deepEqual(files, ["discord", "whatsapp", "telegram", "email"]);
 });

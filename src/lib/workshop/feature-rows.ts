@@ -69,7 +69,7 @@ function bundledRows(): ServedFeature[] {
       subclass: "",
       source: "bundled",
       // None of them is the SRD's: each ships with the app.
-      document: "Open Game Master",
+      document: "Traditional Game Master",
     };
     out.push(...rowsOf(bundledClassTable(klass.id)?.levels, origin));
     for (const subclass of subclassNamesFor(klass.id)) {

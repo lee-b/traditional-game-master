@@ -91,7 +91,7 @@ export default {
 
       // ---- a setting class's, from the server, with where it is from ----
       const runner = await found("netrunner", (rows) => rows.some((entry) => /\(Netrunner/.test(entry.text)), "a Netrunner's features");
-      check(runner.every((entry) => /Open Game Master/.test(entry.book)), `each says where it is from: ${runner[0].text}`);
+      check(runner.every((entry) => /Traditional Game Master/.test(entry.book)), `each says where it is from: ${runner[0].text}`);
 
       // ---- the table's own, added by its chip ----
       const own = await found("ember step", (rows) => rows.some((entry) => entry.text.includes(feature)), "the other subclass's feature");

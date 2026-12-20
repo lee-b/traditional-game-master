@@ -128,7 +128,7 @@ function AuthScreen({ onAuthed }: { onAuthed: (user: SessionUser) => void }) {
             <img src="/assets/ui/d20-mark.svg" alt="" className="auth-mark" />
             <div>
               <h1 className="gold-title text-balance font-display text-3xl tracking-wide sm:text-4xl">
-                Open Game Master
+                Traditional Game Master
               </h1>
               <p className="mt-2 text-pretty font-serif text-sm leading-6 text-stone-400">
                 {t("Gather your party. An AI Game Master runs the table; the dice are honest and the story is yours.")}

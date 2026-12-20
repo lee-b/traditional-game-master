@@ -1,4 +1,4 @@
-// Translated French names for Open Game Master's own content and non-SRD 5.1
+// Translated French names for Traditional Game Master's own content and non-SRD 5.1
 // entries (setting-pack classes, subraces, backgrounds, and traits), kept
 // separate from the official French SRD 5.1 overlay in ./names-fr.ts.
 

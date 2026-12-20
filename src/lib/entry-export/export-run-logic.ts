@@ -50,7 +50,7 @@ export function runExport(format: ExportFormat, entries: ExportEntry[], context:
   }
   if (!cleared.length) return result;
   const book = context.title;
-  const source = context.title || "Open Game Master";
+  const source = context.title || "Traditional Game Master";
   const note = (name: string, what: string[]) => {
     if (what.length) result.lost.push({ name, what });
   };
@@ -89,7 +89,7 @@ export function runExport(format: ExportFormat, entries: ExportEntry[], context:
       for (const { entry, clearance } of cleared) {
         const written = fantasyStatblock(creatureOf(entry.name, entry.monster!.stats, lore(entry)), source, clearance);
         note(entry.name, written.lost);
-        const comments = [`${entry.name}, exported from Open Game Master.`, ...(clearance.ai ? ["Contains AI-drafted content."] : [])];
+        const comments = [`${entry.name}, exported from Traditional Game Master.`, ...(clearance.ai ? ["Contains AI-drafted content."] : [])];
         result.files.push({ name: `${fileStem(entry.name)}.yaml`, text: toYaml(written.value as Parameters<typeof toYaml>[0], comments) });
       }
       break;

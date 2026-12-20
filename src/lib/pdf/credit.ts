@@ -6,7 +6,7 @@
 import { PDFString, rgb, type PDFDocument, type PDFFont } from "pdf-lib";
 import { CREDIT_LINE, OGM_SITE } from "@/lib/share/caption-logic";
 
-export const PDF_CREDIT_TEXT = "Made with Open Game Master · opengamemaster.com";
+export const PDF_CREDIT_TEXT = "Made with Traditional Game Master · opengamemaster.com";
 
 export function addPdfCredit(doc: PDFDocument, font: PDFFont, options: { size?: number; y?: number } = {}): void {
   const size = options.size ?? 7;
@@ -19,8 +19,8 @@ export function addPdfCredit(doc: PDFDocument, font: PDFFont, options: { size?: 
   } catch {
     text = CREDIT_LINE;
   }
-  doc.setCreator("Open Game Master");
-  doc.setProducer("Open Game Master");
+  doc.setCreator("Traditional Game Master");
+  doc.setProducer("Traditional Game Master");
   for (const page of doc.getPages()) {
     const { width } = page.getSize();
     const textWidth = font.widthOfTextAtSize(text, size);

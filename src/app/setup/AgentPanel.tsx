@@ -97,7 +97,7 @@ export function AgentPanel({ draft, update }: { draft: Draft; update: Update }) 
 
   const chosen = statuses.find((status) => status.id === draft.agent.id) ?? null;
   const unavailable = statuses.every((status) => status.availability !== "ok");
-  // Open Game Master does not support, test or recommend a program that
+  // Traditional Game Master does not support, test or recommend a program that
   // cannot play the full rules, so the guided setup never offers one unasked.
   const listed = statuses.filter((status) => !status.reducedTools || addReduced || status.id === draft.agent.id);
   const unlisted = statuses.filter((status) => !listed.includes(status));
@@ -165,7 +165,7 @@ export function AgentPanel({ draft, update }: { draft: Draft; update: Update }) 
             <p role="alert" className="su-note flex gap-2">
               <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               <span>
-                {t("{name} cannot play the full rules: it holds fewer tools than the table's full set, so it plays on a reduced tool set and rules. Open Game Master does not support or test this, and fights and other rules may not run properly. For real play, choose another program.", { name: chosen.label })}
+                {t("{name} cannot play the full rules: it holds fewer tools than the table's full set, so it plays on a reduced tool set and rules. Traditional Game Master does not support or test this, and fights and other rules may not run properly. For real play, choose another program.", { name: chosen.label })}
               </span>
             </p>
           ) : null}

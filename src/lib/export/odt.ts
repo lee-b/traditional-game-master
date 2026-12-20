@@ -120,7 +120,7 @@ function buildContentXml(doc: StoryDocument): string {
       )
       .join("") +
     // The quiet credit every export carries (docs/sharing.md), a real link.
-    `<text:p text:style-name="Standard">${escapeXml(labels.madeWith)} <text:a xlink:type="simple" xlink:href="${OGM_SITE}">Open Game Master</text:a></text:p>`;
+    `<text:p text:style-name="Standard">${escapeXml(labels.madeWith)} <text:a xlink:type="simple" xlink:href="${OGM_SITE}">Traditional Game Master</text:a></text:p>`;
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <office:document-content ${OFFICE_NS} office:version="1.3">
@@ -201,9 +201,9 @@ function buildMetaXml(doc: StoryDocument): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <office:document-meta ${OFFICE_NS} office:version="1.3">
   <office:meta>
-    <meta:generator>Open Game Master</meta:generator>
+    <meta:generator>Traditional Game Master</meta:generator>
     <dc:title>${escapeXml(doc.scopeLabel ? `${doc.title}: ${doc.scopeLabel}` : doc.title)}</dc:title>
-    <dc:creator>Open Game Master</dc:creator>
+    <dc:creator>Traditional Game Master</dc:creator>
     <meta:creation-date>${escapeXml(doc.meta.exportedAt)}</meta:creation-date>
     <dc:date>${escapeXml(doc.meta.exportedAt)}</dc:date>
   </office:meta>

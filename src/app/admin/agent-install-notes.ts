@@ -9,7 +9,7 @@ import type { Translate } from "@/app/admin/model-blanks";
 // so the card still reads "Not installed" and they cannot see why.
 export function desktopAppNote(t: Translate, name: string): string {
   return t(
-    "Have {name} in a desktop app? That copy doesn't count: Open Game Master runs the command-line program, installed with this command. It signs in with the same account.",
+    "Have {name} in a desktop app? That copy doesn't count: Traditional Game Master runs the command-line program, installed with this command. It signs in with the same account.",
     { name },
   );
 }

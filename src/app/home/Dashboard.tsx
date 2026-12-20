@@ -237,7 +237,7 @@ export function Dashboard({ user, onLogout }: { user: SessionUser; onLogout: () 
           <header className="ts-header animate-fade-up">
             <AppBrand className="ts-brand">
               <D20Mark className="ts-brand-book" />
-              <span className="ts-wordmark">Open Game Master</span>
+              <span className="ts-wordmark">Traditional Game Master</span>
             </AppBrand>
             <div className="ts-cluster">
               <CommunityIcons />

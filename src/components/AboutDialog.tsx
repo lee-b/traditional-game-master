@@ -66,7 +66,7 @@ function reportText(about: About): string {
   const { build, update } = about;
   const inApp = shellHost() ? "yes" : "no";
   return [
-    `Open Game Master ${build.label}`,
+    `Traditional Game Master ${build.label}`,
     `Commit: ${build.commit || "unknown"}${build.dirty ? " (with uncommitted changes)" : ""}`,
     `Built: ${build.builtAt || "unknown"}`,
     `Latest release: ${"latest" in update ? update.latest.version : update.state === "off" ? "not checked" : "could not check"}`,
@@ -195,10 +195,10 @@ export function AboutDialog({ open, onOpenChange, isAdmin = false }: { open: boo
       ) : (
         <div className="reveal space-y-4">
           <div>
-            <p className="gold-title font-display text-xl tracking-wide">Open Game Master</p>
+            <p className="gold-title font-display text-xl tracking-wide">Traditional Game Master</p>
             <p className="mt-0.5 text-sm text-stone-300">
               {reader("Version")} <span className="font-code text-amber-100">{build.version}</span>
-              {about.serverName && about.serverName !== "Open Game Master" ? <span className="text-stone-500">{t(" on {server}", { server: about.serverName })}</span> : null}
+              {about.serverName && about.serverName !== "Traditional Game Master" ? <span className="text-stone-500">{t(" on {server}", { server: about.serverName })}</span> : null}
             </p>
           </div>
 

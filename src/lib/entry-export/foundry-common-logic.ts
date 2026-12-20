@@ -45,7 +45,7 @@ export function descriptionHtml(text: string, clearance: Clearance & { ok: true 
   if (clearance.notice) body.push(`<p><em>${escape(clearance.notice)}</em></p>`);
   if (clearance.ai) body.push(`<p><em>${escape(AI_LINE)}</em></p>`);
   if (lost.length) {
-    body.push(`<section class="secret"><p><strong>Not carried over from Open Game Master:</strong></p><ul>${lost.map((line) => `<li>${escape(line)}</li>`).join("")}</ul></section>`);
+    body.push(`<section class="secret"><p><strong>Not carried over from Traditional Game Master:</strong></p><ul>${lost.map((line) => `<li>${escape(line)}</li>`).join("")}</ul></section>`);
   }
   return body.join("");
 }
@@ -132,7 +132,7 @@ export function sourceOf(clearance: Clearance & { ok: true }, book: string): Jso
   return {
     book,
     page: "",
-    custom: clearance.provenance?.source ?? "Open Game Master",
+    custom: clearance.provenance?.source ?? "Traditional Game Master",
     license: clearance.licence === "own" ? "" : clearance.licence.toUpperCase(),
     rules: "2014",
   };

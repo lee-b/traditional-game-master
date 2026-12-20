@@ -625,7 +625,7 @@ export const codexAdapter: HarnessAdapter = {
     }
     if (ignored.length > 0) {
       notes.push(
-        `This Codex ignores ${ignored.length === 1 ? "a setting" : "settings"} the lockdown relies on (${ignored.map((key) => `\`${key}\``).join(", ")}). Update Open Game Master, or hold Codex at a version it supports.`,
+        `This Codex ignores ${ignored.length === 1 ? "a setting" : "settings"} the lockdown relies on (${ignored.map((key) => `\`${key}\``).join(", ")}). Update Traditional Game Master, or hold Codex at a version it supports.`,
       );
     }
     return {

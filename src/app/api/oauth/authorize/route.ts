@@ -12,7 +12,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 function plainPage(message: string): Response {
-  return new Response(`Open Game Master could not start this sign-in.\n\n${message}\n`, {
+  return new Response(`Traditional Game Master could not start this sign-in.\n\n${message}\n`, {
     status: 400,
     headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
   });

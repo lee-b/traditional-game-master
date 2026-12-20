@@ -32,7 +32,7 @@ export function LostPage({
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col p-4 sm:p-6">
       <AppBrand className="app-brand self-start">
         <D20Mark className="app-brand-book" />
-        <span className="app-wordmark">Open Game Master</span>
+        <span className="app-wordmark">Traditional Game Master</span>
       </AppBrand>
       <div className="flex flex-1 items-center justify-center py-10">
         <h1 className="sr-only">{title}</h1>

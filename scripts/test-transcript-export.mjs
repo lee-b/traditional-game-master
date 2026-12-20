@@ -310,7 +310,7 @@ await test("every format writes a file with the credit, and Markdown keeps the t
   const doc = await collectExport({ campaignId: id, reader: reader(playerA), scope: { kind: "campaign" }, sections: everything });
   const md = renderStoryMarkdown(doc);
   assert.ok(md.startsWith("# "));
-  assert.ok(md.includes("[Open Game Master]("));
+  assert.ok(md.includes("[Traditional Game Master]("));
   assert.ok(!/^#{1,6} The rope/m.test(md));
   const docx = await JSZip.loadAsync(await renderStoryDocx(doc));
   assert.ok((await docx.file("word/document.xml").async("string")).includes("Old Tamsin"));

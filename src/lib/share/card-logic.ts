@@ -17,7 +17,7 @@ export const CARD_SHAPES: CardShape[] = ["post", "story", "wide"];
 
 // The quiet credit every card carries, bottom right. The link itself rides
 // in the caption, where it can be pressed (caption-logic.ts).
-export const CARD_CREDIT = "Made with Open Game Master";
+export const CARD_CREDIT = "Made with Traditional Game Master";
 
 export type CardFace = "display" | "serif" | "ui";
 export type CardFont = { face: CardFace; size: number; weight?: number; italic?: boolean };

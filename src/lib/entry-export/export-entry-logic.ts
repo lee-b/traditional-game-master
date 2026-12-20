@@ -98,7 +98,7 @@ function noticeOf(name: string, provenance: Provenance | null, licence: Licence)
     case "cc-by-4.0":
       return fromSrd(provenance)
         ? SRD_ATTRIBUTION
-        : `${name}${credit ? `, ${credit},` : ""} is licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/) and may have been changed in Open Game Master.`;
+        : `${name}${credit ? `, ${credit},` : ""} is licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/) and may have been changed in Traditional Game Master.`;
     case "ogl-1.0a":
       return `${name}${credit ? `, ${credit},` : ""} is Open Game Content under the Open Game License 1.0a: share it with the licence's full text and its Section 15 notices.`;
     case "orc":

@@ -5,7 +5,7 @@
 import { asciiSlugOf, textKey } from "@/lib/language/text-logic";
 
 export const OGM_SITE = "https://opengamemaster.com";
-export const CREDIT_WORDS = "Made with Open Game Master";
+export const CREDIT_WORDS = "Made with Traditional Game Master";
 // The credit every post's text ends with, the link last so a platform turns
 // it into a link (and previews it).
 export const CREDIT_LINE = `${CREDIT_WORDS} ${OGM_SITE}`;

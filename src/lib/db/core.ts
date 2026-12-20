@@ -155,7 +155,7 @@ function readyDatabase(db: SqliteDatabase, key: string) {
   const revision = schemaRevisionOf(db);
   if (revision > SCHEMA_REVISION) {
     throw new Error(
-      `${dbPath} was saved by a newer version of Open Game Master (database revision ${revision}; ` +
+      `${dbPath} was saved by a newer version of Traditional Game Master (database revision ${revision}; ` +
         `this version reads up to ${SCHEMA_REVISION}). Update the app or server to open it; nothing in it was changed.`,
     );
   }

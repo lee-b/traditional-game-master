@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Open Game Master",
+    name: "Traditional Game Master",
     short_name: "Open GM",
     description: "Multiplayer D&D 5e campaigns with an AI Game Master.",
     start_url: "/",
