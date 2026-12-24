@@ -3,7 +3,7 @@
 // failure is published with its reason instead of vanishing. Runs against a
 // stand-in speech server on a loopback port.
 import assert from "node:assert/strict";
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
 import os from "node:os";
@@ -202,6 +202,10 @@ await test("a preview clip is named for the server, the model and the voice", ()
   assert.notEqual(a, voicePreviewName("af_heart", { v1: "http://b/v1", model: "kokoro" }));
   assert.notEqual(a, voicePreviewName("af_heart", { v1: "http://a/v1", model: "other" }));
   assert.match(voicePreviewName("../../etc/passwd", { v1: "http://a/v1", model: "kokoro" }), /^[0-9a-f]{32}\.mp3$/);
+  // A clip the pre-issue-89 build wrote under the voice it was asked for,
+  // holding the voice it really sent, must not be served as that voice.
+  const retired = `${createHash("sha256").update("http://a/v1\nkokoro\naf_heart").digest("hex").slice(0, 32)}.mp3`;
+  assert.notEqual(a, retired);
   assert.equal(isPreviewableVoice("af_heart(30)+af_bella(70)"), true);
   assert.equal(isPreviewableVoice(""), false);
   assert.equal(isPreviewableVoice("a\nb"), false);
