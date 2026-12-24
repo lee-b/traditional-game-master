@@ -1275,6 +1275,7 @@
     "lib/auth.ts#str-eq": [["key",1,"URL scheme and HTTP Authorization scheme (protocol)"]],
     "lib/auth.ts#str-startsWith": [["key",1,"URL scheme and HTTP Authorization scheme (protocol)"]],
     "lib/auth.ts#toLowerCase": [["key",1,"HTTP header"]],
+    "lib/tts-join.ts#str-eq": [["key",4,"the chunk tags of a WAV file (RIFF, WAVE, fmt, data)"]],
     "lib/backend-fetch.ts#re-word": [["english-source",1,"Node's own English socket error message"],["key",8,"Node error codes"]],
     "lib/backend-fetch.ts#str-list": [["key",1,"Node error codes"]],
     "lib/backend-host.ts#re-affix": [["key",2,"host names and address prefixes"]],

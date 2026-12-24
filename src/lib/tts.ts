@@ -7,6 +7,7 @@ import path from "node:path";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { publishMediaStatus } from "@/lib/dm/images";
 import { enqueueMediaJob } from "@/lib/media-queue";
+import { joinSpeechClips, liveSpeechBytes } from "@/lib/tts-join";
 import { describeSpeechFailure, resolveSpeechVoice, speechVoice, synthesizeSpeech, ttsBackend, withNarrationModel, type TtsBackend } from "@/lib/tts-backend";
 import type { Speaker, SpokenLine } from "@/lib/dm/speech";
 import { closeLiveNarration, openLiveNarration, pushLiveNarration, renderSpeech } from "@/lib/tts-render";
@@ -170,9 +171,9 @@ export function enqueueNarrationAudio(
           lines,
           language: settings.tableLanguage,
         });
-        clips = await renderSpeech(speechRequests(plan), backend, (audio) => {
+        clips = await renderSpeech(speechRequests(plan), backend, (audio, index) => {
           const first = !live.chunks.length;
-          pushLiveNarration(live, audio);
+          pushLiveNarration(live, liveSpeechBytes(audio, index));
           if (first) {
             // The first words exist: the table may start listening now.
             // "live" tells a client that fetches its audio whole (the apps,
@@ -197,10 +198,12 @@ export function enqueueNarrationAudio(
         paid,
         units: speech.length,
       });
-      // MP3 is plain MPEG frames; the clips concatenate and play cleanly.
+      // One stream from the clips, by whatever the server really sent:
+      // MPEG frames run together, WAVs need one corrected header or a
+      // player stops at the end of the first clip (src/lib/tts-join.ts).
       const file = narrationAudioPath(campaignId, messageId);
       mkdirSync(path.dirname(file), { recursive: true });
-      writeFileSync(file, Buffer.concat(clips));
+      writeFileSync(file, joinSpeechClips(clips).audio);
       closeLiveNarration(messageId, live, "done");
       narrationLists.delete(campaignId);
       publishPersisted(campaignId, "tts_ready", { messageId, url });
@@ -297,6 +300,16 @@ export function isPreviewableVoice(voice: string): boolean {
 // The clip is named for the server, model and voice together, so a clip from
 // one server is never played as the sample of another's voice, and a custom
 // voice string never becomes a file name.
+//
+// PREVIEW_RUN is bumped when a fixed bug means a clip already on disk is no
+// longer what its name says. A preview is kept until the file is deleted,
+// and nothing about the name tells the build that wrote it: a server whose
+// previews were rendered before issue 89 was fixed kept answering "af_bella"
+// with the clip that build had written under that name — the narrator's
+// voice, because the voice really sent was the remapped one. Bumping the
+// run retires every such clip at once; they cost one render each to replace.
+const PREVIEW_RUN = "2";
+
 export function voicePreviewName(
   requested: string,
   backend: Pick<TtsBackend, "v1" | "model"> & Partial<Pick<TtsBackend, "provider" | "defaultVoice">>,
@@ -304,8 +317,8 @@ export function voicePreviewName(
 ): string {
   const voice = speechVoice(requested, backend);
   const key = text === PREVIEW_LINE
-    ? `${backend.v1}\n${backend.model}\n${voice}`
-    : `${backend.v1}\n${backend.model}\n${voice}\n${text}`;
+    ? `${PREVIEW_RUN}\n${backend.v1}\n${backend.model}\n${voice}`
+    : `${PREVIEW_RUN}\n${backend.v1}\n${backend.model}\n${voice}\n${text}`;
   return `${createHash("sha256").update(key).digest("hex").slice(0, 32)}.mp3`;
 }
 
