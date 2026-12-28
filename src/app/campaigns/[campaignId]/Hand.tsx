@@ -1202,6 +1202,10 @@ function HandInner({
       ref={sectionRef}
       className="hand"
       data-tour="battle-hand"
+      // A press in the Hand is not a press on the map: without this the pips
+      // and the label (not buttons) gave the board the keyboard, and its
+      // gold focus line ran across the Hand's own controls.
+      data-no-pan=""
       data-tutorial={showTutorial ? "true" : undefined}
       // The strip a phone folds the Hand to, and whether it is this hero's
       // turn on it (hand.css).
