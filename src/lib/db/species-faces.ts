@@ -38,6 +38,6 @@ export function speciesFace(viewer: FaceViewer, homebrewId: string, look: Charac
   if (!sees) {
     return fallback;
   }
-  const picture = speciesPictureFor(readSpeciesPictures(species.data.pictures), look.gender);
+  const picture = speciesPictureFor(readSpeciesPictures(species.data.pictures), look.sex);
   return picture ? variantUrl(picture, width) : fallback;
 }

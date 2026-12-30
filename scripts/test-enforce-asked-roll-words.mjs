@@ -671,7 +671,7 @@ await test("the party lying in wait: each character's Stealth is on their sheet 
 await test("a companion who joins a fight under way rolls initiative on their own sheet, for the table, and the roll names nobody", async () => {
   const { world } = await table([fighter("Aria")], [{ name: "Goblin" }]);
   // The newcomer's d20.
-  const joined = await rolled(world, [9], () => world.invoke("add_companion", { name: "Mira", class: "rogue", gender: "Female", personality: "Quiet.", kind: "party" }));
+  const joined = await rolled(world, [9], () => world.invoke("add_companion", { name: "Mira", class: "rogue", sex: "Female", personality: "Quiet.", kind: "party" }));
   assert.deepEqual(kinds(joined.made), ["initiative"]);
   const mira = world.sheets().find((sheet) => sheet.name === "Mira");
   holds(joined.made[0], { ...ownInitiative(mira), turn: joined.out.turnId });
@@ -1026,10 +1026,10 @@ const EVEN = { drive: 0, diligence: 0, boldness: 0, warmth: 0, empathy: 0, compo
 // its own.
 async function pactTable({ aria = {}, borin = {}, corin = {}, companions = ["Mira", "Corin"] } = {}) {
   const world = await openWorld({ gameSettings: { companions: "full" } });
-  const lead = world.addHero({ name: "Aria", gender: "Female", ...aria });
+  const lead = world.addHero({ name: "Aria", sex: "Female", ...aria });
   const other = world.addUser("player");
-  const second = world.addHero({ user: other, name: "Borin", gender: "Male", ...borin });
-  const cast = { Mira: { class: "paladin", alignment: "LG", gender: "Female" }, Corin: { class: "rogue", gender: "Male", ...corin } };
+  const second = world.addHero({ user: other, name: "Borin", sex: "Male", ...borin });
+  const cast = { Mira: { class: "paladin", alignment: "LG", sex: "Female" }, Corin: { class: "rogue", sex: "Male", ...corin } };
   const row = (name) => listNpcs(world.campaignId).find((npc) => npc.name === name);
   for (const name of companions) {
     const added = await world.invoke("add_companion", { name, personality: "Quiet.", kind: "party", ...cast[name] });
@@ -1228,9 +1228,9 @@ await test("a pact's sabotage: a theft at the night watch, a false trail and the
 await test("a companion who keeps their unease in: the Deception that hides it names the companion in front, by their id, and is a storyteller's secret on no sheet and no turn", async () => {
   // A table a person runs, two players, and a composed companion.
   const world = await openWorld({ gameSettings: { dmMode: "human", companions: "full" } });
-  const aria = world.addHero({ user: world.addUser("player"), name: "Aria", gender: "Female" });
-  world.addHero({ user: world.addUser("player"), name: "Borin", gender: "Male" });
-  const added = await world.invoke("add_companion", { name: "Mira", class: "paladin", gender: "Female", alignment: "LG", personality: "Stern.", kind: "party" });
+  const aria = world.addHero({ user: world.addUser("player"), name: "Aria", sex: "Female" });
+  world.addHero({ user: world.addUser("player"), name: "Borin", sex: "Male" });
+  const added = await world.invoke("add_companion", { name: "Mira", class: "paladin", sex: "Female", alignment: "LG", personality: "Stern.", kind: "party" });
   assert.equal(added.ok, true, added.error);
   const companion = world.sheets().find((sheet) => sheet.name === "Mira");
   const row = listNpcs(world.campaignId).find((npc) => npc.companionSheetId === companion.id);

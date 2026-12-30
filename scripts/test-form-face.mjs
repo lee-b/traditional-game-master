@@ -35,7 +35,7 @@ async function butcherTable() {
   const world = await openWorld({ campaign: { theme: "horror" }, gameSettings: { genre: "horror" } });
   const wizard = world.addHero(caster("wizard", "int", ["Polymorph", "Bless"], [], 7));
   const fighter = world.addHero({ class: "fighter", level: 7, maxHp: 60 });
-  await world.beginFight([{ monster: "ogre", name: "The Butcher", race: "human", gender: "male" }], { heroFaces: { [wizard.id]: 20 } });
+  await world.beginFight([{ monster: "ogre", name: "The Butcher", race: "human", sex: "male" }], { heroFaces: { [wizard.id]: 20 } });
   await dropMap(world);
   castOnOwnTurn(world);
   const butcher = world.enemies()[0];
@@ -111,7 +111,7 @@ await test("a form wins over a reveal and a disguise, and each returns when the 
 
 await test("a form wins over a Cast portrait, which returns with the creature's own form", () => {
   // The fields a screen is handed for a Cast villain the table knows.
-  const anne = { name: "Sister Anne", type: "beast", cr: 2, slug: "ogre", race: "elf", gender: "female", face: PORTRAIT };
+  const anne = { name: "Sister Anne", type: "beast", cr: 2, slug: "ogre", race: "elf", sex: "female", face: PORTRAIT };
   assert.equal(enemyFace(anne, "horror"), PORTRAIT);
   assert.match(enemyFace({ ...anne, form: "Goat" }, "horror"), /\/monster\/goat\.webp$/);
   assert.match(enemyFace({ ...anne, form: "Goat", revealed: true }, "horror"), /\/monster\/goat\.webp$/);
@@ -119,7 +119,7 @@ await test("a form wins over a Cast portrait, which returns with the creature's 
 
 await test("a form nobody has painted draws its creature type, never the creature it was", () => {
   // A beast the form table does not list, as Wild Shape may name one.
-  const strider = enemyFace({ name: "The Butcher", type: "beast", cr: 2, slug: "ogre", race: "human", gender: "male", revealed: true, form: "Marsh Strider" }, "horror");
+  const strider = enemyFace({ name: "The Butcher", type: "beast", cr: 2, slug: "ogre", race: "human", sex: "male", revealed: true, form: "Marsh Strider" }, "horror");
   assert.doesNotMatch(strider, /ogre|character-race/);
   assert.equal(strider, monsterPlaceholder("beast", { genre: "horror", seed: "The Butcher" }));
   assert.equal(sheetFormFace({ name: "Wren Hale", wildShape: { form: "Marsh Strider" } }, "horror"), monsterPlaceholder("beast", { genre: "horror", seed: "Wren Hale" }));
@@ -213,7 +213,7 @@ await test("an enemy turned to mist draws the cloud, a vampire its own red one, 
   assert.match(open.face(vampire.id), /\/monster\/vampire\.webp$/);
   assert.match(open.face(ogre.id), /\/monster\/ogre\.webp$/);
 
-  const hidden = await fight([{ monster: "vampire", name: "The Old Family", race: "human", gender: "male" }]);
+  const hidden = await fight([{ monster: "vampire", name: "The Old Family", race: "human", sex: "male" }]);
   const [family] = hidden.enemies;
   assert.doesNotMatch(hidden.face(family.id), /vampire/);
   await hidden.mist(family.id);

@@ -9,6 +9,7 @@
 // of addLaterColumns. A change older code would misread also bumps
 // SCHEMA_REVISION in core.ts.
 import { createAgentTables } from "@/lib/db/schema/agent-tables";
+import { columnRenamer } from "@/lib/db/schema/columns";
 import { addCampaignColumns } from "@/lib/db/schema/campaign-columns";
 import { addLaterColumns } from "@/lib/db/schema/later-columns";
 import { createPlaceTables } from "@/lib/db/schema/place-tables";
@@ -21,6 +22,10 @@ import type { SqliteDatabase } from "@/lib/db/driver";
 export function ensureSchema(db: SqliteDatabase) {
   createTableTables(db);
   createStoryTables(db);
+  const renameColumns = columnRenamer(db);
+  renameColumns("character_sheets", [["gender", "sex"]]);
+  renameColumns("npcs", [["gender", "sex"]]);
+  renameColumns("encounter_enemies", [["gender", "sex"]]);
   addCampaignColumns(db);
   createPlaceTables(db);
   addPlayColumns(db);

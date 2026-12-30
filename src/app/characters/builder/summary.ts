@@ -31,7 +31,7 @@ export type SummaryInput = {
   subclass?: string;
   level: number;
   // Asked on the class step, above the cards it changes, so its row says it.
-  gender?: string;
+  sex?: string;
   abilities: AbilityScores | null;
   casts: boolean;
   cantrips: string[];
@@ -94,7 +94,7 @@ export function summaryRows(t: (key: string, vars?: Record<string, string | numb
           ? [t("{klass}, level {level}", { klass: input.klass, level: input.level }), ...(input.subclass ? [input.subclass] : [])]
           : [t("No class chosen")]),
         // Said only once chosen: it is optional, and owes nothing unset.
-        ...(input.gender ? [t("Gender: {gender}", { gender: t(input.gender) })] : []),
+        ...(input.sex ? [t("Sex: {sex}", { sex: t(input.sex) })] : []),
       ],
       owed: owedPicks(t, input.owed.calling),
     },

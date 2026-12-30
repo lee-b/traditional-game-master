@@ -471,7 +471,7 @@ await import("../src/lib/i18n/de-catalog.ts");
 await import("../src/lib/i18n/zh-catalog.ts");
 const { trainingLanguageLabel, speciesTraitName } = await import("../src/lib/content/names.ts");
 const { skillLabel } = await import("../src/lib/srd/skill-labels.ts");
-const { genderLabel } = await import("../src/lib/gender.ts");
+const { sexLabel } = await import("../src/lib/sex.ts");
 
 test("only Chinese reads the builder's new names; the other languages keep theirs", () => {
   const built = builder.build({ race: "high_elf", class: "bard", background: "entertainer", scores: UNSCORED });
@@ -500,7 +500,7 @@ test("only Chinese reads the builder's new names; the other languages keep their
     assert.equal(rows.get("hit-die").working, "Bard", locale);
     assert.equal(trainingLanguageLabel("Elvish", locale), "Elvish", locale);
     assert.equal(trainingLanguageLabel("deep speech", locale), "deep speech", locale);
-    assert.equal(genderLabel("Female", locale), locale === "fr" ? "Féminin" : "Female", locale);
+    assert.equal(sexLabel("Female", locale), locale === "fr" ? "Féminin" : "Female", locale);
     if (locale !== "fr") assert.equal(speciesTraitName("dragonborn", "Natural Armor", locale), "Natural Armor", locale);
   }
   assert.equal(skillLabel("stealth", "es"), "Stealth", "Spanish has no skills table and keeps the English name");

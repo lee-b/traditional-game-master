@@ -162,8 +162,8 @@ await test("a companion the table's GM put on a workshop's Party roster joins fr
   assert.equal(seated("Maelis", table).libraryCharacterId, maelis.id);
   // A second roster companion, named by the GM's call: the written sheet, not
   // a stranger built from the class sent.
-  const tamsin = characters.createCharacter(gm.id, 1, built("Tamsin", { gender: "Female" }), "companion", roster);
-  const added = await table.invoke("add_companion", { name: "Tamsin", class: "wizard", gender: "Female", personality: "Quiet and watchful.", kind: "party" });
+  const tamsin = characters.createCharacter(gm.id, 1, built("Tamsin", { sex: "Female" }), "companion", roster);
+  const added = await table.invoke("add_companion", { name: "Tamsin", class: "wizard", sex: "Female", personality: "Quiet and watchful.", kind: "party" });
   assert.equal(added.ok, true, added.error ?? added.result?.error);
   assert.equal(added.result.fromRoster, true, JSON.stringify(added.result));
   assert.equal(seated("Tamsin", table).libraryCharacterId, tamsin.id);
@@ -176,14 +176,14 @@ await test("a companion the table's GM put on a workshop's Party roster joins fr
   const refused = await call(CREATE, "POST", other.owner, { libraryCharacterId: hollin.id }, {}, other);
   assert.equal(refused.status, 404, "a companion on no roster was brought in");
   // Nor does add_companion bind the other workshop's companion by name.
-  const strayAdded = await other.invoke("add_companion", { name: "Corwen", class: "wizard", gender: "Male", personality: "Dry wit.", kind: "party" });
+  const strayAdded = await other.invoke("add_companion", { name: "Corwen", class: "wizard", sex: "Male", personality: "Dry wit.", kind: "party" });
   assert.equal(strayAdded.ok, true, strayAdded.error ?? strayAdded.result?.error);
   assert.notEqual(strayAdded.result.fromRoster, true, "add_companion bound another workshop's roster companion");
   assert.equal(seated("Corwen", other).libraryCharacterId ?? null, null);
   // A guest ally is no one's library entry, even one named like a roster
   // companion of a workshop the table draws from.
   characters.createCharacter(gm.id, 1, built("Wren"), "companion", roster);
-  const guest = await table.invoke("add_companion", { name: "Wren", class: "wizard", gender: "Female", personality: "Bright.", kind: "guest" });
+  const guest = await table.invoke("add_companion", { name: "Wren", class: "wizard", sex: "Female", personality: "Bright.", kind: "guest" });
   assert.equal(guest.ok, true, guest.error ?? guest.result?.error);
   assert.notEqual(guest.result.fromRoster, true, "a guest ally was bound to a roster entry");
   assert.equal(seated("Wren", table).libraryCharacterId ?? null, null);
@@ -197,7 +197,7 @@ const voice = "Dry wit, hums sea shanties, never sits with her back to a door.";
 const { sheet: isolde } = finalizeNewCompanion(
   gmTable.campaign(),
   1,
-  createSheetSchema.parse(built("Isolde", { gender: "Female", backstory: "" })),
+  createSheetSchema.parse(built("Isolde", { sex: "Female", backstory: "" })),
   "party",
   voice,
 );
@@ -210,7 +210,7 @@ await test("a companion the GM wrote in is kept with Save to my characters, voic
   const entry = characters.getCharacter(kept.json.characterId);
   assert.equal(entry.userId, gmTable.owner.id);
   assert.equal(entry.role, "companion");
-  assert.equal(entry.sheet.gender, "Female");
+  assert.equal(entry.sheet.sex, "Female");
   assert.equal(entry.sheet.backstory, voice, "brought to a new table, she is played from the same voice");
   assert.equal(gmTable.sheet(isolde.id).libraryCharacterId, entry.id);
 });

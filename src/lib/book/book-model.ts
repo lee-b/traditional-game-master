@@ -44,7 +44,7 @@ export type BookNpc = {
   name: string;
   role: string;
   race: string;
-  gender: string;
+  sex: string;
   attitude: string;
   trait: string;
   personality: string;

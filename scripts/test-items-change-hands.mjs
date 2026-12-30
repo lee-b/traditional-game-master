@@ -1127,7 +1127,7 @@ await test("A coin move sent in the same reply as a purchase for the same charac
 
 {
   const npcs = await import("../src/lib/db/npcs.ts");
-  await world.invoke("set_npc", { name: "Bram Quill", gender: "Male", location: "the forge" });
+  await world.invoke("set_npc", { name: "Bram Quill", sex: "Male", location: "the forge" });
   const BLOCK = "roher Stahlblock";
   const withBlock = () => {
     fresh();

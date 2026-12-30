@@ -71,10 +71,10 @@ test("a hero's possessive is not a name of the mentor named after her, and names
   // name of hers, and every line after "Ilvane's light..." was the dead
   // woman's.
   const table = [
-    { kind: "npc", id: "n1", name: "Marla Ashcombe", gender: "Female" },
+    { kind: "npc", id: "n1", name: "Marla Ashcombe", sex: "Female" },
     { kind: "npc", id: "n2", name: "Hesta Ashcombe" },
     { kind: "npc", id: "", name: "Ilvane's mentor Maerin (deceased)" },
-    { kind: "pc", id: "c1", name: "Ilvane Merrow", gender: "Female" },
+    { kind: "pc", id: "c1", name: "Ilvane Merrow", sex: "Female" },
     { kind: "pc", id: "c2", name: "Pip Tansy" },
   ];
   const who = (text) => attributeSpeech(text, table).flatMap((segment) => (segment.kind === "speech" ? [`${segment.speaker.name}: ${segment.text}`] : []));
@@ -192,8 +192,8 @@ test("a line the tag splits in two stays one speaker's, a reply does not", () =>
 // opens on the name, on "he" or on the verb.
 test("a line after its speaker's tag in the same paragraph stays theirs", () => {
   const table = [
-    { kind: "npc", id: "t", name: "Tobin", gender: "Male" },
-    { kind: "npc", id: "m", name: "Marla", gender: "Female" },
+    { kind: "npc", id: "t", name: "Tobin", sex: "Male" },
+    { kind: "npc", id: "m", name: "Marla", sex: "Female" },
   ];
   const lines = (text) =>
     attributeSpeech(text, table)
@@ -400,10 +400,10 @@ test("pronouns are followed back only at an English table", () => {
   assert.deepEqual(said('Marla looks up. She smiles. "Sit."', cast), ["Marla: Sit."]);
 });
 
-test("who 'she' can mean comes from the gender field", () => {
+test("who 'she' can mean comes from the sex field", () => {
   const table = [
-    { kind: "npc", id: "n1", name: "Marla", gender: "Female" },
-    { kind: "npc", id: "n2", name: "Old Pike", gender: "Male" },
+    { kind: "npc", id: "n1", name: "Marla", sex: "Female" },
+    { kind: "npc", id: "n2", name: "Old Pike", sex: "Male" },
   ];
   assert.deepEqual(said('"Hold still," he says. Marla kneels by the fire.', table), []);
   assert.deepEqual(said('Marla nods to Old Pike. She waits. "Fine."', table), ["Marla: Fine."], "only Marla is a she");
@@ -428,12 +428,12 @@ test("stored lines draw the same segments, survive a rewrite of other lines, and
   const kept = speech.mergeLines(lines, speech.linesOf(attributeSpeech(edited, cast)));
   assert.deepEqual(speech.segmentsOf(edited, kept).filter((segment) => segment.kind === "speech").map((segment) => segment.text), ["Hold the gate,", "Never,"]);
   assert.deepEqual(speech.normalizeSpokenLines([{ line: "Hi", speaker: { kind: "pc", id: "s1", name: "Kara" } }, { line: "x", speaker: { kind: "narrator", name: "N" } }, "junk"]), [{ line: "Hi", speaker: { kind: "pc", id: "s1", name: "Kara" } }]);
-  assert.equal(speech.storedSpeaker({ kind: "npc", id: "n1", name: "Marla", aliases: ["M"], gender: "Female" }).gender, undefined, "a stored line keeps who, not how they were found");
+  assert.equal(speech.storedSpeaker({ kind: "npc", id: "n1", name: "Marla", aliases: ["M"], sex: "Female" }).sex, undefined, "a stored line keeps who, not how they were found");
 });
 
 test("a line split by a short tag is one card with the tag inside it (issue #917)", () => {
   // As the transcript draws a message: the stored lines, then the cards.
-  const people = [{ ...cast[0], gender: "Female" }, cast[1]];
+  const people = [{ ...cast[0], sex: "Female" }, cast[1]];
   const cardsFor = (text) =>
     speechCards.cardsOf(speech.segmentsOf(text, speech.linesOf(attributeSpeech(text, people)))).map((card) =>
       card.kind === "speech" ? `${card.speaker.name}: ${card.parts.map((part) => (part.kind === "tag" ? `[${part.text}]` : part.text)).join(" ")}` : `prose: ${card.text.trim()}`,
@@ -462,7 +462,7 @@ test("a line split by a short tag is one card with the tag inside it (issue #917
 // spoke before it. The words around a line that tie it to someone the table
 // does not list say so, with who the paragraph does name.
 test("a line the prose gives to someone unlisted is a stranger's, with who its paragraph names", () => {
-  const people = [{ kind: "npc", id: "t1", name: "Tobin", gender: "male" }, ...cast];
+  const people = [{ kind: "npc", id: "t1", name: "Tobin", sex: "male" }, ...cast];
   const strangers = (text) => [...speech.unlistedSpeakerLines(text, people, { englishPronouns: true })].map(([line, named]) => [line, [...named].sort()]);
   const scene = 'Tobin stands beside you. "They\'re coming," he whispers.\n\nThe lead cultist raises a hand, his voice a low, guttural growl. "The heir. Give us the fragment, and you may live."';
   assert.deepEqual(strangers(scene), [["The heir. Give us the fragment, and you may live.", []]], "the cultist's line names nobody listed; Tobin's own line is no stranger's");
@@ -512,7 +512,7 @@ test("a name the sentence introduces is who it is about, and an object it names 
 // on ", dit". A comma outside English quotes moves the same way; a comma
 // inside them, the usual English, leaves the cards as they were.
 test("a comma after the closing quote ends the words, not the prose", () => {
-  const table = [{ kind: "npc", id: "m", name: "Marla", gender: "Female" }];
+  const table = [{ kind: "npc", id: "m", name: "Marla", sex: "Female" }];
   const cards = (text) => speechCards.cardsOf(speech.segmentsOf(text, speech.linesOf(attributeSpeech(text, table)))).map((card) => card.kind === "prose" ? `prose: ${card.text}` : card.parts.map((part) => `${part.kind}: ${part.text}`).join(" | "));
   assert.deepEqual(cards("« Tenez la porte », dit Marla. Le vent se lève."), ["words: « Tenez la porte » | tag: , dit Marla.", "prose:  Le vent se lève."]);
   assert.deepEqual(cards("« Tenez la porte », dit Marla, « et vite. »"), ["words: « Tenez la porte » | tag: , dit Marla, | words: « et vite. »"]);
@@ -524,7 +524,7 @@ test("a comma after the closing quote ends the words, not the prose", () => {
 // it ran on: a card, a loose "says Quarion, and she draws...", and a second
 // card for the same speaker.
 test("a card holds whole sentences, with the quotation marks that tell the words from the narration", () => {
-  const people = [{ kind: "npc", id: "m", name: "Marla", gender: "Female" }, { kind: "npc", id: "p", name: "Old Pike" }, { kind: "pc", id: "q", name: "Quarion", gender: "Female" }];
+  const people = [{ kind: "npc", id: "m", name: "Marla", sex: "Female" }, { kind: "npc", id: "p", name: "Old Pike" }, { kind: "pc", id: "q", name: "Quarion", sex: "Female" }];
   const cards = (text) =>
     speechCards.cardsOf(speech.segmentsOf(text, speech.linesOf(attributeSpeech(text, people, { common: new Set(["the"]), englishPronouns: true })))).map((card) =>
       card.kind === "prose" ? card.text.trim() : [card.speaker.name, ...card.parts.map((part) => part.text)],

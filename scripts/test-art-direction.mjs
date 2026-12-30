@@ -161,7 +161,7 @@ try {
   // ---- faces (issue 1237) ----
 
   const FACE = { portraitStyle: "setting face words" };
-  const LOOK = { gender: "Male", race: "human", className: "sorcerer", background: "hermit", appearance: "a shaved head", backstory: "" };
+  const LOOK = { sex: "Male", race: "human", className: "sorcerer", background: "hermit", appearance: "a shaved head", backstory: "" };
 
   await test("a face follows the setting until the table picks a look, then the look leads and the world follows", () => {
     assert.deepEqual(portraitDirection(art("setting"), FACE), { style: FACE.portraitStyle, picked: false, typed: false });
@@ -199,7 +199,7 @@ try {
     assert.match(styled, /\. Male human sorcerer\. hermit background\. a shaved head\. Plain dark background$/);
     assert.doesNotMatch(styled, /digital painting/);
     assert.match(characterPortraitPrompt(LOOK, "high fantasy"), /^high fantasy\. Character portrait.*Detailed digital painting/);
-    const npc = npcPortraitPrompt({ gender: "Female", role: "Guard", trait: "a broken nose", personality: "gruff" }, "ink wash", { picked: true });
+    const npc = npcPortraitPrompt({ sex: "Female", role: "Guard", trait: "a broken nose", personality: "gruff" }, "ink wash", { picked: true });
     assert.match(npc, /^ink wash\. Character portrait, head and shoulders, centered, looking at viewer\. Female Guard\. a broken nose\. gruff\. Plain dark background$/);
   });
 
@@ -298,7 +298,7 @@ try {
   }
 
   await test("the table's typed scene style paints its NPCs' faces too, ahead of the setting's (issue 1237)", async () => {
-    const npc = { id: "npc-1237", gender: "Female", race: "", role: "guard", trait: "a broken nose", personality: "gruff" };
+    const npc = { id: "npc-1237", sex: "Female", race: "", role: "guard", trait: "a broken nose", personality: "gruff" };
     const prompt = await paintedFor(() => queueNpcPortrait(getCampaignById(created.id), npc));
     assert.ok(prompt.includes(`Draw: grainy film photograph, ${horror.portraitStyle}. Character portrait`), prompt);
     assert.doesNotMatch(prompt, /digital painting|Tabletop RPG/);
@@ -309,7 +309,7 @@ try {
       id: "lib-1237",
       userId: lead.id,
       name: "Ash",
-      sheet: { race: "human", class: "sorcerer", background: "hermit", gender: "Male", appearance: "a shaved head", backstory: "" },
+      sheet: { race: "human", class: "sorcerer", background: "hermit", sex: "Male", appearance: "a shaved head", backstory: "" },
     };
     const seated = await paintedFor(() => queueLibraryPortrait(hero, getCampaignById(created.id)));
     assert.ok(seated.includes(`Draw: grainy film photograph, ${horror.portraitStyle}. Character portrait`), seated);

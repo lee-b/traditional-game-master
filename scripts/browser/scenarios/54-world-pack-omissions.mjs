@@ -62,7 +62,14 @@ export default {
       const report = page.locator(`${root}[data-testid="pack-omissions"]`).locator("visible=true").first();
       const kind = (key) => report.locator(`[data-omission="${key}"]`);
       await eventually(async () => (await kind("atlas").count()) > 0, { timeoutMs: 30_000, label: "the list of what the pack leaves out" });
-      const said = async (key) => (await kind(key).count() ? kind(key).innerText() : "");
+      // A long list closes its details (a count over six stays folded), so
+      // open every entry before reading what it names.
+      const said = async (key) => {
+        if (!(await kind(key).count())) return "";
+        const summary = kind(key).locator("summary");
+        if (await summary.count()) await summary.first().evaluate((element) => element.parentElement && (element.parentElement.open = true));
+        return kind(key).innerText();
+      };
       check((await said("not-pulled")).includes(`Faction: ${factionName}`), `the native faction is named as not in the draft: ${JSON.stringify((await said("not-pulled")).slice(0, 200))}`);
       const expected = {
         atlas: `Saltmarch from the cliffs ${stamp}`,

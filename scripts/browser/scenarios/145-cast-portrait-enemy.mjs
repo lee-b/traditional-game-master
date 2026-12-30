@@ -1,6 +1,6 @@
 // A Cast member who fights wears the portrait the Cast painted for them. A GM
 // plans a villain ahead in the Cast, with a stat block and a painted face. In
-// the fight she was an enemy row that borrowed the Cast's race and gender and
+// the fight she was an enemy row that borrowed the Cast's race and sex and
 // nothing else, so the painting never showed: Sister Anne fought behind the
 // plate any elf woman draws. Now the person running the fight sees her
 // portrait from the first round; a player's seat is sent no face of a person
@@ -12,7 +12,7 @@
 import { check, eventually, hydrated, newContext, settle, signIn, untilStill } from "../lib.mjs";
 
 const WOLF = '[src*="/monster/werewolf.webp"]';
-// What her race and gender pick with no portrait: every seat's face of her
+// What her race and sex pick with no portrait: every seat's face of her
 // before this change.
 const PLATE = '[src*="/character-race/elf-feminine.webp"]';
 

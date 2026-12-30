@@ -1054,7 +1054,7 @@ await test("A question to a companion and one out of character are read on the t
   const talkWorld = await openWorld({ gameSettings: { ttsEnabled: false } });
   talk.pointAt(talkWorld);
   const arin = hero(talkWorld, "Arin Tay");
-  const joined = await talkWorld.invoke("add_companion", { name: "Maren", class: "fighter", race: "human", level: 1, kind: "party", gender: "Female", personality: "Careful." });
+  const joined = await talkWorld.invoke("add_companion", { name: "Maren", class: "fighter", race: "human", level: 1, kind: "party", sex: "Female", personality: "Careful." });
   assert.ok(joined.ok, joined.error);
   talkWorld.say("dm", "A book and a shield lie on the table.");
   const play = async (line, text) => {

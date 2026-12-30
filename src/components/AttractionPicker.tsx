@@ -17,11 +17,10 @@ const CHIP =
 const CHOICE_LABELS_FR: Record<string, string> = {
   Women: "Femmes",
   Men: "Hommes",
-  "Nonbinary people": "Personnes non binaires",
 };
 
 // "Drawn to" (issue 501): who a character or an NPC could fall for, as
-// chips beside their gender and a short note. One tap picks or drops a
+// chips beside their sex and a short note. One tap picks or drops a
 // chip; nothing picked means unspecified. A real group with a visible label,
 // each chip a pressed-or-not button at the kit's 40px, so it reads and works
 // the same by keyboard, by finger and to a screen reader.
@@ -54,19 +53,19 @@ export function AttractionPicker({
       </span>
       <span className="flex flex-wrap gap-1.5">
         {ATTRACTION_CHOICES.map((choice) => {
-          const on = value.genders.includes(choice.gender);
+          const on = value.sexes.includes(choice.sex);
           return (
             <button
-              key={choice.gender}
+              key={choice.sex}
               type="button"
               aria-pressed={on}
               onClick={() =>
                 onChange({
                   ...value,
-                  genders: on
-                    ? value.genders.filter((gender) => gender !== choice.gender)
-                    : ATTRACTION_CHOICES.map((entry) => entry.gender).filter(
-                        (gender) => gender === choice.gender || value.genders.includes(gender),
+                  sexes: on
+                    ? value.sexes.filter((sex) => sex !== choice.sex)
+                    : ATTRACTION_CHOICES.map((entry) => entry.sex).filter(
+                        (sex) => sex === choice.sex || value.sexes.includes(sex),
                       ),
                 })
               }
@@ -90,7 +89,7 @@ export function AttractionPicker({
           <button
             type="button"
             aria-pressed={open}
-            onClick={() => onChange({ genders: value.genders, note: value.note, ...(open ? {} : { open: true }) })}
+            onClick={() => onChange({ sexes: value.sexes, note: value.note, ...(open ? {} : { open: true }) })}
             className={CHIP}
             data-open-relationship
           >

@@ -48,7 +48,7 @@ export async function GET(
         portraitUrl: sheet.portrait?.url ?? "",
         race: sheet.race,
         class: sheet.class,
-        gender: sheet.gender ?? "",
+        sex: sheet.sex ?? "",
         userId: sheet.userId,
         player: departure.username,
         // The numbers and the gear; the notes stay their player's.
@@ -70,7 +70,7 @@ export async function GET(
           portraitUrl: "",
           race: "",
           class: "",
-          gender: "",
+          sex: "",
           userId: departure.userId,
           player: departure.username,
           mayRejoin: false,

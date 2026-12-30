@@ -26,7 +26,7 @@ import { AbilitiesStep } from "./steps/AbilitiesStep";
 import { AncestryStep } from "./steps/AncestryStep";
 import { BackgroundPanel } from "./steps/BackgroundPanel";
 import { CallingStep } from "./steps/CallingStep";
-import { ContentNotices, GenderField, LevelField } from "./steps/CallingSetup";
+import { ContentNotices, SexField, LevelField } from "./steps/CallingSetup";
 import { ToolGrantPanels } from "./steps/ClassChoices";
 import { FinishStep, type BuilderRole } from "./steps/FinishStep";
 import { IdentityStep } from "./steps/IdentityStep";
@@ -521,9 +521,9 @@ function CharacterBuilderForm({
   // Takes the player to the block that holds the missing pick: scrolls the
   // active step to it, lights it for a moment and puts focus on its first
   // control (issue #117).
-  // "gender" is never owed, but the Hero step and the summary go to it as
-  // they go to a pick (GenderField's anchor).
-  function locate(target: BlockerTarget | "gender") {
+  // "sex" is never owed, but the Hero step and the summary go to it as
+  // they go to a pick (SexField's anchor).
+  function locate(target: BlockerTarget | "sex") {
     const found = document.querySelector<HTMLElement>(
       `[data-builder-root="${rootId}"] [data-active] [data-builder-target="${target}"]`,
     );
@@ -667,8 +667,8 @@ function CharacterBuilderForm({
   const stillOwed = Object.values(owed).reduce((sum, blocks) => sum + owedPicks(t, blocks).length, 0);
   // A change from the read-back: to the pick's step, then to its block once
   // the step is showing.
-  function changePick(target: BlockerTarget | "gender") {
-    const index = STEP_ORDER.indexOf(target === "gender" ? "calling" : STEP_OF_TARGET[target]);
+  function changePick(target: BlockerTarget | "sex") {
+    const index = STEP_ORDER.indexOf(target === "sex" ? "calling" : STEP_OF_TARGET[target]);
     if (index >= 0) {
       setStep(index);
     }
@@ -684,7 +684,7 @@ function CharacterBuilderForm({
     klass: derived.multiclass ? classSplitWords(derived.classList, (id) => contentName("classes", classes.find((entry) => entry.id === id)?.name ?? id, locale)) : klass ? contentName("classes", klass.name, locale) : undefined,
     subclass: state.subclass ? subclassName(klass?.id ?? "", state.subclass, locale) : undefined,
     level: derived.effectiveLevel,
-    gender: state.gender || undefined,
+    sex: state.sex || undefined,
     abilities: derived.shownAbilities,
     casts,
     cantrips: state.cantrips.map(name => contentName("spells", name, locale)),
@@ -713,7 +713,7 @@ function CharacterBuilderForm({
           {owedLine(owed.calling)}
           <CallingStep
             notices={<ContentNotices pack={pack} packInstalled={packInstalled} />}
-            genderField={<GenderField state={state} className="mt-4" />}
+            sexField={<SexField state={state} className="mt-4" />}
             levelField={<LevelField state={state} fixedLevel={fixedLevel} levelNote={levelNote} className="mt-3" />}
             state={state}
             derived={derived}
@@ -852,7 +852,7 @@ function CharacterBuilderForm({
             onUploadPortrait={() => setCropping(true)}
             alignmentGroups={pickers.alignmentGroups}
             alignmentInfo={pickers.alignmentInfo}
-            onEditGender={() => changePick("gender")}
+            onEditSex={() => changePick("sex")}
           />
         </>
       ),
@@ -1058,7 +1058,7 @@ function CharacterBuilderForm({
         race={race}
         races={races}
         raceGroups={pickers.raceGroups}
-        gender={state.gender}
+        sex={state.sex}
       />
       </div>
       </div>

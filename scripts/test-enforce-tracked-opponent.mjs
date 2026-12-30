@@ -25,8 +25,8 @@ const { resolveMonster } = await import("../src/lib/bestiary/index.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 
 const pip = world.addHero({ name: "Pip Tansy", class: "rogue", level: 3, abilities: { dex: 16, wis: 12 } });
-await world.invoke("set_npc", { name: "Marla Ashcombe", attitude: "indifferent", gender: "Female", trait: "an apothecary who counts every coin" });
-await world.invoke("set_npc", { name: "Sergeant Holt", attitude: "indifferent", gender: "Male" });
+await world.invoke("set_npc", { name: "Marla Ashcombe", attitude: "indifferent", sex: "Female", trait: "an apothecary who counts every coin" });
+await world.invoke("set_npc", { name: "Sergeant Holt", attitude: "indifferent", sex: "Male" });
 getDatabase().prepare(`UPDATE npcs SET role = 'guard' WHERE campaign_id = ? AND name = 'Sergeant Holt'`).run(world.campaignId);
 
 const commoner = resolveMonster("commoner", world.campaign().gameSettings).stats;

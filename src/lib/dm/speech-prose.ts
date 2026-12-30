@@ -6,11 +6,11 @@
 // sentence ends, known names and where they stand. The one exception is
 // English, whose pronouns ("she", "he", "her") are followed back to the
 // person they mean (Reading.pronouns): languages that drop the subject
-// pronoun (Italian, Spanish, Portuguese) or have no gendered one (Finnish,
+// pronoun (Italian, Spanish, Portuguese) or have no sexed one (Finnish,
 // Hungarian, Indonesian) give that reading nothing to hold on to.
 
 import type { Speaker } from "@/lib/dm/speech";
-import type { GenderMark } from "@/lib/gender";
+import type { SexMark } from "@/lib/sex";
 import { namesPattern, splitWords, textKey, words } from "@/lib/language/text-logic";
 import { QUOTE, QUOTE_OPEN, quotedText } from "@/lib/dm/quote-logic";
 
@@ -210,13 +210,13 @@ function englishPronounCounts(text: string, reading: Reading): { f: number; m: n
 }
 
 // What a stretch of prose about one person calls them, when it is clear.
-export function genderOf(text: string, reading: Reading): GenderMark {
+export function sexOf(text: string, reading: Reading): SexMark {
   const { f, m } = englishPronounCounts(text, reading);
   return f > 0 && f >= 2 * m ? "f" : m > 0 && m >= 2 * f ? "m" : "";
 }
 
 // Every way a stretch calls the people it is about.
-export function gendersIn(text: string, reading: Reading): GenderMark[] {
+export function sexesIn(text: string, reading: Reading): SexMark[] {
   const { f, m } = englishPronounCounts(text, reading);
   return [...(f ? ["f" as const] : []), ...(m ? ["m" as const] : [])];
 }
@@ -248,7 +248,7 @@ export function sentencesOf(text: string): Sentence[] {
 export const LEAD = /^[\s"“”'‘’«»„*_(\[—–,:;-]+/u;
 
 export type Subject =
-  | { kind: "name"; speaker: Speaker; text: string; end: number; gender?: GenderMark }
+  | { kind: "name"; speaker: Speaker; text: string; end: number; sex?: SexMark }
   | { kind: "pronoun"; text: string; end: number }
   | { kind: "other" }
   | { kind: "none" };
@@ -268,13 +268,13 @@ const ENGLISH_PERSON = /\b(?:person|youth|child|elf|half-elf|dwarf|halfling|gnom
 
 // The words that introduce a name, where a stretch of prose opens on them:
 // how long they run and what they call the person.
-function introducedAt(text: string): { length: number; gender: GenderMark; person: boolean } | null {
+function introducedAt(text: string): { length: number; sex: SexMark; person: boolean } | null {
   const found = ENGLISH_INTRODUCES.exec(text);
   if (!found) {
     return null;
   }
-  const gender = ENGLISH_MAN.test(found[1]) ? "m" : ENGLISH_WOMAN.test(found[1]) ? "f" : "";
-  return { length: found[0].length, gender, person: gender !== "" || ENGLISH_PERSON.test(found[1]) };
+  const sex = ENGLISH_MAN.test(found[1]) ? "m" : ENGLISH_WOMAN.test(found[1]) ? "f" : "";
+  return { length: found[0].length, sex, person: sex !== "" || ENGLISH_PERSON.test(found[1]) };
 }
 
 // The people a passage introduces by name, outside its quotes: "a broad,
@@ -352,7 +352,7 @@ export function subjectOf(sentence: string, reading: Reading, atStart = true): S
       const rest = body.slice(lead.length + (intro?.length ?? 0));
       const found = intro ? nameAt(rest, reading, false) : null;
       if (intro && found && !/^['’]s(?!\p{L})/u.test(rest.slice(found.end))) {
-        return { kind: "name", speaker: found.speaker, text: rest, end: found.end, ...(intro.gender ? { gender: intro.gender } : {}) };
+        return { kind: "name", speaker: found.speaker, text: rest, end: found.end, ...(intro.sex ? { sex: intro.sex } : {}) };
       }
     }
     return null;

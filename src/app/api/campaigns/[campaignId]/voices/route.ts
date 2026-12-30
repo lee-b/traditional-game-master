@@ -29,7 +29,7 @@ function rosterFor(context: MemberContext): RosterEntry[] {
   return roster.filter((entry) => entry.kind !== "npc" || known.has(entry.key));
 }
 
-function visibleRoster(context: MemberContext): Array<Omit<RosterEntry, "gender" | "aliases" | "ownerUserId"> & { mine: boolean }> {
+function visibleRoster(context: MemberContext): Array<Omit<RosterEntry, "sex" | "aliases" | "ownerUserId"> & { mine: boolean }> {
   const all = runsTheTable(context);
   return rosterFor(context)
     .filter((entry) => all || entry.ownerUserId === context.user.id)

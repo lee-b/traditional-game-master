@@ -205,7 +205,7 @@ export default function HeroReadyPage({ params }: { params: Promise<{ characterI
               />
             ) : (
               <CharacterPortrait
-                look={{ race: character.race, class: character.class, gender: character.sheet.gender }}
+                look={{ race: character.race, class: character.class, sex: character.sheet.sex }}
                 alt={t("{name}, placeholder portrait", { name: character.name })}
                 size="size-28 sm:size-32"
                 rounded="rounded-xl"

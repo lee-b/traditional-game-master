@@ -9,7 +9,7 @@ export const pcStylesSchema = z.array(z.object({
   id: styleId,
   races: sheetIds.optional(),
   classes: sheetIds.optional(),
-  genders: z.array(z.enum(["", "Female", "Male", "Nonbinary"])).min(1).max(4).optional(),
+  sexes: z.array(z.enum(["", "Female", "Male"])).min(1).max(3).optional(),
 }).strict()).min(1).max(64).refine((rows) => new Set(rows.map((row) => row.id)).size === rows.length,
   "Each style in a board view needs its own id.");
 
@@ -30,7 +30,7 @@ export function fittingStyles(styles: z.infer<typeof pcStylesSchema>, sheet: Cha
   return styles.filter((entry) =>
     (!entry.races || entry.races.includes(sheet.race)) &&
     (!entry.classes || entry.classes.includes(sheet.class)) &&
-    (!entry.genders || entry.genders.includes(sheet.gender))
+    (!entry.sexes || entry.sexes.includes(sheet.sex))
   ).map(({ id }) => id);
 }
 

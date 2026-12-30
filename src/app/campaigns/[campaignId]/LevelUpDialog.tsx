@@ -1140,10 +1140,10 @@ export function LevelUpDialog({
                         name: sheet.name,
                         level: targetLevel,
                         className: capitalized(classLabelOf(sheet.class)),
-                        portraitUrl: sheet.portrait?.url || characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender }),
+                        portraitUrl: sheet.portrait?.url || characterPlaceholder({ race: sheet.race, class: sheet.class, sex: sheet.sex }),
                         campaignName: where?.campaignName,
                       }),
-                      sources: { portrait: sheet.portrait?.url || characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender }) },
+                      sources: { portrait: sheet.portrait?.url || characterPlaceholder({ race: sheet.race, class: sheet.class, sex: sheet.sex }) },
                       campaignId: where?.campaignId ?? campaignId,
                     })
                   }

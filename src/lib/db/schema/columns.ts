@@ -12,3 +12,17 @@ export function columnAdder(db: SqliteDatabase) {
     }
   };
 }
+
+// The sex field was named "gender" until the rename: older databases carry the
+// column under the old name, renamed in place, guarded so a database opened
+// twice or created fresh does not stumble.
+export function columnRenamer(db: SqliteDatabase) {
+  return (table: string, renames: Array<[from: string, to: string]>) => {
+    const existing = db.prepare(`PRAGMA table_info(${table})`).all() as Array<{ name: string }>;
+    for (const [from, to] of renames) {
+      if (existing.some((column) => column.name === from) && !existing.some((column) => column.name === to)) {
+        db.exec(`ALTER TABLE ${table} RENAME COLUMN ${from} TO ${to}`);
+      }
+    }
+  };
+}

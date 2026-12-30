@@ -563,7 +563,7 @@ export function PartyPanel({
                 // the tracker do, beside the line that names it below.
                 url={sheetFormFace(sheet, companionGenre) ?? sheet.portrait?.url}
                 fallback={packArt.characterUrl({ race: sheet.race, class: sheet.class })}
-                look={{ race: sheet.race, class: sheet.class, gender: sheet.gender }}
+                look={{ race: sheet.race, class: sheet.class, sex: sheet.sex }}
                 alt={sheet.name}
                 size="size-12"
                 className="party-card-portrait border-amber-500/30 shadow-glow-gold"

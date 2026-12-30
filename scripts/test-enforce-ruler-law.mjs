@@ -60,11 +60,11 @@ function kingdomUnder(campaignId, place, name, ruler = null) {
 // has heard of: a strong one and a weak one.
 async function table({ values, gameSettings = {} } = {}) {
   const world = await openWorld({ gameSettings: { companions: "full", ...gameSettings } });
-  const pc = world.addHero({ name: "Kael", gender: "Male" });
+  const pc = world.addHero({ name: "Kael", sex: "Male" });
   const added = await world.invoke("add_companion", {
     name: "Seren",
     class: "paladin",
-    gender: "Female",
+    sex: "Female",
     alignment: "LG",
     personality: "Stern and devout.",
     kind: "party",

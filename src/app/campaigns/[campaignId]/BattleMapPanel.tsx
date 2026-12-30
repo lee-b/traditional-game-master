@@ -71,6 +71,7 @@ import { offSide, sideWords } from "@/app/campaigns/[campaignId]/SideBadge";
 import { playingSheet } from "@/lib/battlemap/hand-table";
 import type { PlayerMapView } from "@/lib/battlemap/view";
 import { boardHudGates } from "@/lib/battlemap/hand-hud";
+import { storedSex } from "@/lib/actor-sex-logic";
 import { effectiveMaxHp } from "@/lib/dm/condition-logic";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import { TurnHoldNote, turnHeldLine, useTurnHeld } from "@/app/campaigns/[campaignId]/TurnHoldNote";
@@ -263,7 +264,7 @@ export function BattleMapPanel({
   const faces = useMemo(() => {
     const byRef = new Map<string, string>();
     for (const sheet of sheets) {
-      byRef.set(sheet.id, sheetFormFace(sheet, genre) ?? characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender }));
+      byRef.set(sheet.id, sheetFormFace(sheet, genre) ?? characterPlaceholder({ race: sheet.race, class: sheet.class, sex: sheet.sex }));
     }
     for (const enemy of encounter?.enemies ?? []) {
       byRef.set(enemy.id, enemyFace(enemy, genre));
@@ -334,7 +335,7 @@ export function BattleMapPanel({
   // the view drew each figure, so the plate and the action ring sit on it.
   const looks = useMemo(() => {
     const byRef = new Map<string, BoardLook>();
-    for (const sheet of sheets) byRef.set(sheet.id, { character: { race: sheet.race, class: sheet.class, gender: sheet.gender } });
+    for (const sheet of sheets) byRef.set(sheet.id, { character: { race: sheet.race, class: sheet.class, sex: storedSex(sheet.sex) } });
     for (const enemy of encounter?.enemies ?? []) byRef.set(enemy.id, { creature: { type: enemy.type, slug: enemy.slug ?? "", cr: enemy.cr } });
     return byRef;
   }, [sheets, encounter?.enemies]);

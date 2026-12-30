@@ -69,7 +69,7 @@ await test("Turn 00940b: the telling of a roll already made, written beside the 
   const greeting = 'The scholar takes in the torchlight and her shoulders come down a fraction. "My name is Vesh," she says. "I was Maerin\'s apprentice."';
   model.script([
     reply({ text: setUp, calls: [call("request_roll", { kind: "skill_check", skill: "sleight_of_hand", characterId: pip.id, dc: 10, by: "none", reason: "Pip picks the used door's lock quietly" })] }),
-    reply({ text: lockGives, calls: [call("npc_reaction", { name: "Vesh", gender: "Female", trait: "a scholar trapped below the lake", modifier: 1 })] }),
+    reply({ text: lockGives, calls: [call("npc_reaction", { name: "Vesh", sex: "Female", trait: "a scholar trapped below the lake", modifier: 1 })] }),
     reply({ text: greeting }),
   ]);
   model.claims([]);

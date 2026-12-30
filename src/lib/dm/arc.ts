@@ -134,7 +134,7 @@ function worldContext(campaignId: string): string {
       (sheet) =>
         // With their pronouns: a plan called a hero "her" whose sheet says
         // he is a man, and the GM read the plan every turn.
-        `- ${heroLine({ name: sheet.name, gender: sheet.gender ?? "" })}: level ${sheet.level} ${raceWords(sheet)} ${callingWords(sheet)}, background ${backgroundWords(sheet) || "unknown"}, ${sheet.spellcasting ? "casts spells" : "casts nothing at all"}${sheet.backstory ? `\n  backstory: ${sheet.backstory}` : ""}${sheet.hopes ? `\n  their player hopes the story holds: ${sheet.hopes}` : ""}`,
+        `- ${heroLine({ name: sheet.name, sex: sheet.sex ?? "" })}: level ${sheet.level} ${raceWords(sheet)} ${callingWords(sheet)}, background ${backgroundWords(sheet) || "unknown"}, ${sheet.spellcasting ? "casts spells" : "casts nothing at all"}${sheet.backstory ? `\n  backstory: ${sheet.backstory}` : ""}${sheet.hopes ? `\n  their player hopes the story holds: ${sheet.hopes}` : ""}`,
     )
     .join("\n");
   return [
@@ -276,7 +276,7 @@ export function partyCompositionContext(campaignId: string): string {
 function partyCapabilityContext(campaignId: string): string {
   const lines = listSheets(campaignId).map(
     (sheet) =>
-      `- ${heroLine({ name: sheet.name, gender: sheet.gender ?? "" })}: level ${sheet.level} ${buildWords(sheet)}${sheet.isCompanion ? " (AI companion)" : ""}, ${sheet.spellcasting ? "casts spells" : "casts nothing at all"}.`,
+      `- ${heroLine({ name: sheet.name, sex: sheet.sex ?? "" })}: level ${sheet.level} ${buildWords(sheet)}${sheet.isCompanion ? " (AI companion)" : ""}, ${sheet.spellcasting ? "casts spells" : "casts nothing at all"}.`,
   );
   if (!lines.length) {
     return "";

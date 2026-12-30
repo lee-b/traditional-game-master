@@ -272,7 +272,7 @@ export function addCampaignColumns(db: SqliteDatabase) {
     // Free text off the builder's identity step. Only ever read by the
     // portrait prompt and the placeholder resolver (src/lib/placeholders.ts);
     // no rule depends on it. Sheets from before the column read as "".
-    ["gender", `TEXT NOT NULL DEFAULT ''`],
+    ["sex", `TEXT NOT NULL DEFAULT ''`],
     // Player-authored backstory, visible to the whole party and the DM.
     ["backstory", `TEXT NOT NULL DEFAULT ''`],
     // The picks a feat or a subclass grant left to the player (Linguist's
@@ -349,7 +349,7 @@ export function addCampaignColumns(db: SqliteDatabase) {
     // The sheet stays the owner's: this moves the play, never user_id.
     ["played_by", `TEXT`],
     // Who the character is drawn to (src/lib/attraction.ts, issue 501):
-    // {genders, note}, '' = unspecified. Identity, set in the builder.
+    // {sexes, note}, '' = unspecified. Identity, set in the builder.
     ["attraction_json", `TEXT NOT NULL DEFAULT ''`],
     // 1 = the owner opened this character to romantic advances from NPCs
     // at this table (issue 501). Consent is per table, so it never syncs to

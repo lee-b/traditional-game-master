@@ -223,10 +223,10 @@ export function addPlayColumns(db: SqliteDatabase) {
     ["npc_id", `TEXT NOT NULL DEFAULT ''`],
     ["carried_from", `TEXT NOT NULL DEFAULT ''`],
     // Who a nameless foe is as start_encounter told it (an SRD race id and a
-    // gender, '' for unspecified), so an elf bandit draws the elf bandit
+    // sex, '' for unspecified), so an elf bandit draws the elf bandit
     // plate (src/lib/placeholders.ts). A Cast NPC's own record wins.
     ["race", `TEXT NOT NULL DEFAULT ''`],
-    ["gender", `TEXT NOT NULL DEFAULT ''`],
+    ["sex", `TEXT NOT NULL DEFAULT ''`],
     // 1 once the table has seen what a disguised creature really is (The
     // Good Doctor is a werewolf): its token draws the creature it fights as
     // from then on (reveal_enemy, src/lib/dm/reveal-tools.ts).
@@ -541,13 +541,13 @@ export function addPlayColumns(db: SqliteDatabase) {
     // portrait exists (src/lib/placeholders.ts) and is shown on the cast
     // list; no rule reads it.
     ["role", `TEXT NOT NULL DEFAULT ''`],
-    // One of the builder's genders or '' (src/lib/gender.ts): what the voice
+    // One of the builder's sexes or '' (src/lib/sex.ts): what the voice
     // cast and the speech reader's pronouns read, never their prose.
-    ["gender", `TEXT NOT NULL DEFAULT ''`],
+    ["sex", `TEXT NOT NULL DEFAULT ''`],
     // An SRD race id or '' (src/lib/npc-race.ts): which race's face they
     // draw before a portrait exists. No rule reads it.
     ["race", `TEXT NOT NULL DEFAULT ''`],
-    // Who they are drawn to (src/lib/attraction.ts, issue 501): {genders,
+    // Who they are drawn to (src/lib/attraction.ts, issue 501): {sexes,
     // note}, '' = undecided. The DM's set_npc writes it once.
     ["attraction_json", `TEXT NOT NULL DEFAULT ''`],
     // The lasting AI companion this row is the person behind (#503 Phase

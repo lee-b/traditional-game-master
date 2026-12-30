@@ -90,7 +90,7 @@ export function libraryLook(character: LibraryCharacter, campaignId?: string): C
   const sheet = character.sheet;
   const authors = () => [...(campaignId ? tableAuthors(campaignId) : []), character.userId];
   return {
-    gender: sheet.gender ?? "",
+    sex: sheet.sex ?? "",
     race: homebrewLabel(character.userId, sheet.race, "race", campaignId) ?? serverSpeciesName(sheet.race) ?? idWords(sheet.race),
     speciesLooks: speciesLooksOf(sheet.race, authors),
     ancestry: dragonOf(sheet.racialChoices?.ancestry),
@@ -115,7 +115,7 @@ export type CompanionPortraitSource = {
 };
 
 // A companion as a face: the same fields a player's character is painted
-// from (issue 569: the gender used to be left out). Its appearance is
+// from (issue 569: the sex used to be left out). Its appearance is
 // painted whole, as a hero's is: the builder takes 500 characters and shows
 // no shorter limit, and a cut at 300 lost what was written last, a staff or
 // a scar, with nothing to say so (issue 1233). With neither an appearance
@@ -124,7 +124,7 @@ export function companionLook(sheet: CharacterSheet, source: CompanionPortraitSo
   const backstory = source.backstory?.trim() ?? "";
   const appearance = source.appearance?.trim() || sheet.appearance?.trim() || (backstory ? "" : source.personality.slice(0, 160));
   return {
-    gender: sheet.gender ?? "",
+    sex: sheet.sex ?? "",
     race: sheet.raceLabel ?? idWords(sheet.race),
     speciesLooks: speciesLooksOf(sheet.race, () => (sheet.campaignId ? tableAuthors(sheet.campaignId) : [])),
     ancestry: dragonOf(source.ancestry, sheet.features),
@@ -241,7 +241,7 @@ export function queueNpcPortrait(
     // distinguishing trait and their personality in words, which is all a
     // face needs. The name is deliberately absent: a render prompt is not
     // improved by a proper noun the model has never seen.
-    gender: string;
+    sex: string;
     // The stored race id (src/lib/npc-race.ts), "" when unrecorded.
     race: string;
     // The stored role: a catalog id or the author's own words.
@@ -256,7 +256,7 @@ export function queueNpcPortrait(
     enqueueMediaJob(`npc portrait ${npc.id}`, async () => {
       try {
         const { trait, role, look } = await toEnglishForImage(campaign, { trait: npc.trait, role: npcRoleLabel(npc.role), look: lookToRewrite(direction) });
-        const prompt = npcPortraitPrompt({ gender: npc.gender, race: raceWords(npc.race), role, trait, personality: npc.personality }, lookFrom(direction, look), direction);
+        const prompt = npcPortraitPrompt({ sex: npc.sex, race: raceWords(npc.race), role, trait, personality: npc.personality }, lookFrom(direction, look), direction);
         const settings = configuredDefaultStorySettings();
         const image = await generateStoryImage(settings, {
           prompt,

@@ -319,7 +319,7 @@ await test("A turn: the draft, the passage and the next prompt.", async () => {
 });
 
 await test("The draft's speakers never carry the words, and the seat that follows them has its card as the line streams.", async () => {
-  npcs.upsertNpc({ campaignId: world.campaignId, name: "Marla", gender: "Female" });
+  npcs.upsertNpc({ campaignId: world.campaignId, name: "Marla", sex: "Female" });
   const TURN = 'Marla leans in. [Reedspeech: "Nobody crosses before moonrise."] She lets go of the rope.\n\n[Attic: "Go home."] says Marla. The bell rings twice over the water.';
   model.claims([]);
   model.script([reply({ text: TURN })]);

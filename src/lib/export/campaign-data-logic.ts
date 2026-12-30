@@ -49,7 +49,7 @@ export type HeroData = {
   level: number;
   background: string;
   alignment: string;
-  gender: string;
+  sex: string;
   // Their picture as a data URL (PNG, JPEG or WebP); null with none of their
   // own.
   portrait: string | null;
@@ -107,7 +107,7 @@ export type PersonData = {
   // the record, a player's by what the table saw (a death in a fight, or a
   // person the story named as dead from the start).
   status: "alive" | "dead";
-  gender: string;
+  sex: string;
   race: string;
   // As a hero's.
   portrait: string | null;

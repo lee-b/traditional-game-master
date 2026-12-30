@@ -46,7 +46,7 @@ export async function runStorySetup(campaignId: string) {
     // With their pronouns and their backstory: given neither, the seed of a
     // full campaign made a woman of the colleague a hero's backstory calls
     // "he", and every plan after it kept her (2026-12-26).
-    .map((sheet) => `- ${heroLine({ name: sheet.name, gender: sheet.gender ?? "" })}: level ${sheet.level} ${raceWords(sheet)} ${callingWords(sheet)}, background ${backgroundWords(sheet) || "unknown"}${sheet.backstory ? `; backstory, to be kept as written: ${sheet.backstory.replace(/\s+/g, " ").trim().slice(0, 400)}` : ""}${sheet.hopes ? `; their player hopes the story holds: ${sheet.hopes}` : ""}`)
+    .map((sheet) => `- ${heroLine({ name: sheet.name, sex: sheet.sex ?? "" })}: level ${sheet.level} ${raceWords(sheet)} ${callingWords(sheet)}, background ${backgroundWords(sheet) || "unknown"}${sheet.backstory ? `; backstory, to be kept as written: ${sheet.backstory.replace(/\s+/g, " ").trim().slice(0, 400)}` : ""}${sheet.hopes ? `; their player hopes the story holds: ${sheet.hopes}` : ""}`)
     .join("\n");
 
   const worldHints = [

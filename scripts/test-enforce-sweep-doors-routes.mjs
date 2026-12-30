@@ -219,7 +219,7 @@ for (const [path, said] of refusals) {
   const leaks = [...said].filter((sentence) => TOOL_WORD.test(sentence));
   const run = () => assert.deepEqual(leaks, [], `${path} answered a player in the model's tool words`);
   if (KNOWN_WORDS[path]) {
-    await gap(`words:${path}`, { rule: "A refusal a player reads is in plain words: no tool name (CONTRIBUTING.md, \"Plain words on screen\").", ...KNOWN_WORDS[path] }, run);
+    await gap(`words:${path}`, { rule: "A refusal a player reads is in plain words: no tool name (AGENTS.md, plain words on screen).", ...KNOWN_WORDS[path] }, run);
   } else {
     await test(`route ${path}: no refusal names a GM tool`, run);
   }

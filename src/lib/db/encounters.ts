@@ -19,9 +19,9 @@ import { noteCreatureIncapacity, noteFallUnconscious } from "@/lib/db/incapacity
 import { publishPersisted } from "@/lib/events";
 import { isKnockedOut } from "@/lib/dm/knockout";
 import { proneAsItFalls } from "@/lib/dm/mt-srd-unconscious";
-import { storedGender, type Gender } from "@/lib/gender";
+import { storedSex, type Sex } from "@/lib/sex";
 import { isConditionNamed } from "@/lib/srd/feature-names";
-import { pickedGender } from "@/lib/actor-sex-logic";
+import { pickedSex } from "@/lib/actor-sex-logic";
 import { drainedBlock } from "@/lib/srd/creature-drain-logic";
 import { keepNew, keepRow } from "@/lib/db/turn-rows";
 import { isCompanyJob, type CompanyJob } from "@/lib/worldforge/company";
@@ -187,11 +187,11 @@ export type EncounterEnemy = {
   // for a creature that arrived fresh.
   carriedFrom?: string;
   // Who a nameless foe is: a race id (src/lib/npc-race.ts) as
-  // start_encounter told it, and a gender as told or picked when it arrived
+  // start_encounter told it, and a sex as told or picked when it arrived
   // (insertEnemy). Its flat face and a 3D view's model read them through
   // src/lib/actor-sex-logic.ts foeLook; a Cast NPC's are the Cast's.
   race?: string;
-  gender?: Gender;
+  sex?: Sex;
   // The table has seen what this creature really is (reveal_enemy,
   // src/lib/dm/reveal-tools.ts): in a genre that draws a disguised monster
   // as a person, its token is the creature it fights as from here on. Kept
@@ -286,7 +286,7 @@ type EnemyRow = {
   npc_id?: string | null;
   carried_from?: string | null;
   race?: string | null;
-  gender?: string | null;
+  sex?: string | null;
   revealed?: number | null;
   rides_enemy_id?: string | null;
   led_by_enemy_id?: string | null;
@@ -414,7 +414,7 @@ function mapEnemy(row: EnemyRow): EncounterEnemy {
     ...(row.npc_id ? { npcId: row.npc_id } : {}),
     ...(row.carried_from ? { carriedFrom: row.carried_from } : {}),
     ...(row.race ? { race: row.race } : {}),
-    ...(storedGender(row.gender) ? { gender: storedGender(row.gender) } : {}),
+    ...(storedSex(row.sex) ? { sex: storedSex(row.sex) } : {}),
     ...(row.revealed ? { revealed: true as const } : {}),
     ...(row.rides_enemy_id ? { ridesEnemyId: row.rides_enemy_id, ...pairSizeOf(row.rides_enemy_id) } : {}),
     ...(row.led_by_enemy_id === SLOT_OWED ? { slotOwed: true as const } : row.led_by_enemy_id ? { ledBy: row.led_by_enemy_id } : {}),
@@ -766,10 +766,10 @@ export function insertEnemy(input: {
   npcId?: string;
   // Who a nameless foe is, for its face and a 3D view's model
   // (src/lib/actor-sex-logic.ts); "" or absent for unspecified. A nameless
-  // foe told no gender takes a pick from its own id here, once, and keeps
+  // foe told no sex takes a pick from its own id here, once, and keeps
   // it; a Cast NPC's look is the Cast's, read live, so theirs stays "".
   race?: string;
-  gender?: Gender;
+  sex?: Sex;
   // Already seen for what it is in an earlier fight (reveal_enemy).
   revealed?: boolean;
   // A creature come back from an earlier fight as it left them
@@ -798,7 +798,7 @@ export function insertEnemy(input: {
       `INSERT INTO encounter_enemies (
         id, encounter_id, campaign_id, slug, display_name, max_hp, current_hp,
         ac, initiative, status, cr, xp, stat_json, conditions_json, condition_meta_json,
-        npc_id, carried_from, race, gender, revealed, created_at, updated_at
+        npc_id, carried_from, race, sex, revealed, created_at, updated_at
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'alive', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .run(
@@ -819,7 +819,7 @@ export function insertEnemy(input: {
       input.npcId ?? "",
       arrives?.carriedFrom ?? "",
       input.race ?? "",
-      input.gender || (input.npcId ? "" : pickedGender(id)),
+      input.sex || (input.npcId ? "" : pickedSex(id)),
       input.revealed ? 1 : 0,
       now,
       now,
@@ -1065,11 +1065,11 @@ export function patchEnemyConditions(
 // A fresh initiative count, for a DM's reset of the order.
 // Who a foe is, laid back from a saved fight set-up (src/lib/workshop/
 // fight-setup.ts): a field left undefined stays as the row has it.
-export function setEnemyLook(enemyId: string, look: { gender?: Gender; race?: string }) {
+export function setEnemyLook(enemyId: string, look: { sex?: Sex; race?: string }) {
   keepRow("encounter_enemies", enemyId);
   getDatabase()
-    .prepare(`UPDATE encounter_enemies SET gender = COALESCE(?, gender), race = COALESCE(?, race), updated_at = ? WHERE id = ?`)
-    .run(look.gender ?? null, look.race ?? null, nowIso(), enemyId);
+    .prepare(`UPDATE encounter_enemies SET sex = COALESCE(?, sex), race = COALESCE(?, race), updated_at = ? WHERE id = ?`)
+    .run(look.sex ?? null, look.race ?? null, nowIso(), enemyId);
 }
 
 // Whether a creature's nerve has broken in this fight (src/lib/dm/morale.ts).

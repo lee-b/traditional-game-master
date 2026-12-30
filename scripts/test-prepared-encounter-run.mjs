@@ -174,7 +174,7 @@ await test("a prepared fight that names somebody who has joined the party since 
   const joinedWorld = await openWorld({ gameSettings: { dmMode: "ai", companions: "full" } });
   joinedWorld.addHero({ class: "fighter", level: 5, name: "Sword" });
   joinedWorld.addHero({ class: "cleric", level: 5, name: "Shield" });
-  const added = await joinedWorld.invoke("add_companion", { name: "Corwin Hale", class: "fighter", gender: "Male", personality: "Earnest.", kind: "guest" });
+  const added = await joinedWorld.invoke("add_companion", { name: "Corwin Hale", class: "fighter", sex: "Male", personality: "Earnest.", kind: "guest" });
   assert.ok(added.ok, added.error);
   const prepare = (name, enemies, overrides = []) => {
     const made = insertEncounterTemplate({

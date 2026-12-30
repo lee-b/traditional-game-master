@@ -198,11 +198,11 @@ const glassWaste = (more = {}) =>
   assert.match(storySoFarBlock(campaign.id), /People of the plan the story has named, [^\n]*\n- Mother Quill: "Quill folds her hands\. "I will walk with you/);
   const now = () => getCampaignById(campaign.id);
 
-  const ibbeth = handleSetNpc(now(), JSON.stringify({ name: "Captain Ibbeth", attitude: "hostile", gender: "Female", trait: "A former garrison captain" }));
+  const ibbeth = handleSetNpc(now(), JSON.stringify({ name: "Captain Ibbeth", attitude: "hostile", sex: "Female", trait: "A former garrison captain" }));
   assert.equal(ibbeth.ok, true, "never refused: a GM may note a villain the party only heard of");
   assert.match(ibbeth.note, /The plan keeps them for act 3: until then the party hears of them, or sees them from afar, and no more\./);
   assert.doesNotMatch(handleSetNpc(now(), JSON.stringify({ name: "Captain Ibbeth", trait: "A former captain" })).note, /The plan keeps them/, "said once");
-  assert.doesNotMatch(handleSetNpc(now(), JSON.stringify({ name: "Hessa Thorn", gender: "Female" })).note, /The plan keeps them/);
+  assert.doesNotMatch(handleSetNpc(now(), JSON.stringify({ name: "Hessa Thorn", sex: "Female" })).note, /The plan keeps them/);
   assert.equal(npcRosterForPrompt(campaign.id).find((npc) => npc.name === "Captain Ibbeth").met, false);
   upsertNpc({ campaignId: campaign.id, name: "Captain Ibbeth", attitude: "hostile" });
   assert.ok(getNpcByName(campaign.id, "Captain Ibbeth"));

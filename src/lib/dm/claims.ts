@@ -333,7 +333,7 @@ const SKILL_IDS = SRD_SKILLS.map((skill) => skill.id);
 // the message is written: src/lib/dm/speech-lines.ts). The plan's cast is
 // listed because the narrator brings them on stage by name, as GAME STATE
 // names them, without always calling set_npc first: Captain Mira's lines
-// went to nobody (issue 1027). Aliases and the gender field ride along for
+// went to nobody (issue 1027). Aliases and the sex field ride along for
 // the reading of person-written text.
 export function speakerRoster(
   campaignId: string,
@@ -346,12 +346,12 @@ export function speakerRoster(
   // A companion's own row stands behind its sheet, which speaks for them.
   const npcs = listCastNpcs(campaignId).filter((npc) => !npc.archived);
   for (const npc of npcs) {
-    roster.set(npc.id, { kind: "npc", id: npc.id, name: npc.name, aliases: npc.aliases, gender: npc.gender });
+    roster.set(npc.id, { kind: "npc", id: npc.id, name: npc.name, aliases: npc.aliases, sex: npc.sex });
   }
   const taken = new Set(npcs.map((npc) => textKey(npc.name)));
   for (const sheet of sheets) {
     if (!sheet.summon && !taken.has(textKey(sheet.name))) {
-      roster.set(sheet.id, { kind: "pc", id: sheet.id, name: sheet.name, gender: sheet.gender });
+      roster.set(sheet.id, { kind: "pc", id: sheet.id, name: sheet.name, sex: sheet.sex });
     }
   }
   for (const [ref, display] of creatures) {

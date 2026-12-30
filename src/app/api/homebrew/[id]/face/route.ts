@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { speciesFace } from "@/lib/db/species-faces";
-import { genderOfLook, SPECIES_LOOKS } from "@/lib/homebrew/species-pictures-logic";
+import { sexOfLook, SPECIES_LOOKS } from "@/lib/homebrew/species-pictures-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -37,7 +37,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     return Response.json({ error: "Ask for a look (feminine, masculine or neutral), a class, a genre and a width of 256 or 1024." }, { status: 400 });
   }
   const { look, w, ...rest } = parsed.data;
-  const target = speciesFace({ userId: user.id }, id, { ...rest, gender: genderOfLook(look) }, w === "1024" ? 1024 : 256);
+  const target = speciesFace({ userId: user.id }, id, { ...rest, sex: sexOfLook(look) }, w === "1024" ? 1024 : 256);
   // A minute: a picture the author replaces reaches the table soon, without
   // a request per token per render.
   return new Response(null, { status: 302, headers: { Location: target, "Cache-Control": "private, max-age=60" } });

@@ -291,7 +291,7 @@ export function adventureBookOf(bundle: WorkshopBundle, extras: BookExtras): Adv
       name: npc.name,
       role: npc.role,
       race: titleCase(npc.race ?? ""),
-      gender: npc.gender ?? "",
+      sex: npc.sex ?? "",
       attitude: npc.attitude,
       trait: npc.trait,
       personality: npc.personality,

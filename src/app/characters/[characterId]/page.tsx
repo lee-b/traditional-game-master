@@ -321,7 +321,7 @@ export default function CharacterDetailPage({
   // old button carried as its tooltip.
   const shareCard = () => {
     // A character with no portrait shows the plate the page shows for them.
-    const portraitUrl = sheet.portrait?.url || characterPlaceholder({ race: character.race, class: character.class, gender: sheet.gender });
+    const portraitUrl = sheet.portrait?.url || characterPlaceholder({ race: character.race, class: character.class, sex: sheet.sex });
     share({
       kind: "card",
       label: character.name,
@@ -469,7 +469,7 @@ export default function CharacterDetailPage({
               </span>
             ) : (
               <CharacterPortrait
-                look={{ race: character.race, class: character.class, gender: sheet.gender }}
+                look={{ race: character.race, class: character.class, sex: sheet.sex }}
                 alt={character.name}
                 size="size-20 sm:size-24"
                 rounded="rounded-xl"

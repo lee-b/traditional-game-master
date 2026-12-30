@@ -728,8 +728,8 @@ await test("the GM's spend for a player on physical dice (take_rest with a spend
 
 await test("whether someone of the story agrees (romance_advance): the d20 is \"Ivo: whether they agree\", a sentence of this part with them in front by the name the story gives them and no id; the GM's own roll behind the screen, on no sheet, on the call's turn", async () => {
   const world = await openWorld();
-  const vex = world.addHero({ name: "Vex", gender: "Female" });
-  const set = await world.invoke("set_npc", { name: "Ivo", gender: "Male", location: "Highmoor", drawnTo: ["women"] });
+  const vex = world.addHero({ name: "Vex", sex: "Female" });
+  const set = await world.invoke("set_npc", { name: "Ivo", sex: "Male", location: "Highmoor", drawnTo: ["women"] });
   assert.equal(set.ok, true, set.error);
   npcs.patchNpcAgency(npcs.getNpcByName(world.campaignId, "Ivo").id, { personality: { drive: 0, diligence: 0, boldness: 0, warmth: 0, empathy: 0, composure: 0 } });
   const bond = relationships.ensureRelationship({ campaignId: world.campaignId, characterId: vex.id, characterName: vex.name, subjectKind: "npc", subjectName: "Ivo" });
@@ -754,7 +754,7 @@ await test("whether someone of the story agrees (romance_advance): the d20 is \"
 await test("a stranger's reaction (npc_reaction, bare and with a modifier): the 2d6 are \"Reaction roll for Mira\", a sentence of this part that names them by the name the call gave and no id; the GM's roll for the table, on no sheet, on the call's turn", async () => {
   const world = await openWorld();
   world.addHero({ name: "Vex" });
-  const bare = await rolled(world, [3, 4], () => world.invoke("npc_reaction", { name: "Mira", gender: "Female" }));
+  const bare = await rolled(world, [3, 4], () => world.invoke("npc_reaction", { name: "Mira", sex: "Female" }));
   assert.equal(bare.made.length, 1);
   holds(bare.made[0], {
     before: "Reaction roll for Mira",
@@ -765,7 +765,7 @@ await test("a stranger's reaction (npc_reaction, bare and with a modifier): the 
     german: "Reaktionswurf für Mira",
   });
   assert.equal(bare.made[0].expression, "2d6");
-  const wary = await rolled(world, [3, 4], () => world.invoke("npc_reaction", { name: "Old Tam", gender: "Male", modifier: -2 }));
+  const wary = await rolled(world, [3, 4], () => world.invoke("npc_reaction", { name: "Old Tam", sex: "Male", modifier: -2 }));
   assert.equal(wary.made.length, 1);
   holds(wary.made[0], {
     before: "Reaction roll for Old Tam",

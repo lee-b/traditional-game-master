@@ -301,7 +301,7 @@ const SYNCED = {
   subclass: "champion",
   background: "soldier",
   alignment: "N",
-  gender: "",
+  sex: "",
   appearance: "",
   abilities: { str: 16, dex: 12, con: 14, int: 13, wis: 10, cha: 8 },
   maxHp: 38,
@@ -357,7 +357,7 @@ function builderEdit(level, klass) {
     // of War's tool, as one sent by its full name always was.
     subclass: klass.id === SYNCED.class ? "echo-knight" : "",
     alignment: SYNCED.alignment,
-    gender: "",
+    sex: "",
     appearance: "",
     acOverride: SYNCED.ac,
     portrait: SYNCED.portrait,

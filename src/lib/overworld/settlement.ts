@@ -390,7 +390,7 @@ export function generateSettlement(input: {
       trait: pick(random, TRAITS[role] ?? TRAITS.farmer),
       location: name,
       role,
-      gender: "",
+      sex: "",
       personality: null,
       goals: {},
       relations: [],

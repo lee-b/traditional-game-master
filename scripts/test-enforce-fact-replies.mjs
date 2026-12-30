@@ -34,8 +34,8 @@ async function play({ companion = false, name = companion ? "Ivo" : "Lina", subj
     const hero = world.addHero({ name: "Arin", level: 1 });
     if (addHuman) world.addHero({ name, level: 1 });
     const result = await world.invoke(companion ? "add_companion" : "set_npc", companion
-      ? { name, class: "fighter", race: "human", level: 1, kind: "party", gender: "Male", personality: "Vorsichtig." }
-      : { name, gender: "Female", description: "Eine wachsame Dorfbewohnerin." });
+      ? { name, class: "fighter", race: "human", level: 1, kind: "party", sex: "Male", personality: "Vorsichtig." }
+      : { name, sex: "Female", description: "Eine wachsame Dorfbewohnerin." });
     assert.ok(result.ok, result.error);
     world.say("dm", "Ihr sprecht am Ufer miteinander.");
     if (setup) {

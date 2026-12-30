@@ -28,7 +28,7 @@ const { allocateSeq, updateGameSettings } = await import("../src/lib/db/campaign
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
 const { spokenLine } = await import("../src/lib/dm/speech.ts");
 const hero = world.addHero({ name: "Arin", abilities: { str: 14, cha: 16 } });
-await world.invoke("set_npc", { name: "Lina", gender: "Female" });
+await world.invoke("set_npc", { name: "Lina", sex: "Female" });
 
 const post = (sheet, content) =>
   insertCampaignMessage({ campaignId: world.campaignId, seq: allocateSeq(world.campaignId), authorType: "player", userId: sheet.userId, characterId: sheet.id, content });
@@ -117,7 +117,7 @@ await test("Two players who only spoke roll no deed, and one player's deed is th
 });
 
 await test("A companion told aloud to do it is the GM's to play, and one asked aloud for a spell casts it", async () => {
-  const joined = await world.invoke("add_companion", { name: "Rowan", class: "wizard", race: "human", gender: "Unknown", level: 1, personality: "Careful.", kind: "party" });
+  const joined = await world.invoke("add_companion", { name: "Rowan", class: "wizard", race: "human", sex: "Unknown", level: 1, personality: "Careful.", kind: "party" });
   assert.equal(joined.ok, true, joined.error);
   const rowan = world.sheet(joined.result.characterId);
   world.patch(rowan.id, { spellcasting: { ...rowan.spellcasting, known: ["Detect Magic"], prepared: ["Detect Magic"], spellbook: ["Detect Magic"], slots: { 1: { max: 2, used: 0 } } } });

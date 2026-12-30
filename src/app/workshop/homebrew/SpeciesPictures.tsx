@@ -22,7 +22,7 @@ import { variantUrl } from "@/lib/image-variant-url";
 // A workshop species' own faces (issue 1375): the three looks every species
 // plate is painted in, each uploaded and cropped square, or painted by the
 // server's image model from what the species says of itself. The builder
-// shows the look that matches a hero's gender, and a hero without a portrait
+// shows the look that matches a hero's sex, and a hero without a portrait
 // of their own wears it on every token and in every list.
 //
 // A picture is kept the moment it is added or taken away, not with Save: a
@@ -193,7 +193,7 @@ export function SpeciesPictures({
     <section className="space-y-2" aria-labelledby="species-pictures-title">
       <SectionHead title={<span id="species-pictures-title">{t("Faces")}</span>} glyph="tab-characters" className="mb-0" />
       <p className="text-xs text-stone-400">
-        {t("The character builder shows the face that matches a hero's gender, and a hero with no portrait of their own wears it on the board and at the table. One face serves every hero of the species.")}
+        {t("The character builder shows the face that matches a hero's sex, and a hero with no portrait of their own wears it on the board and at the table. One face serves every hero of the species.")}
       </p>
       <ul className="stagger-up grid grid-cols-3 gap-2 sm:max-w-md">
         {SPECIES_LOOKS.map((look) => {

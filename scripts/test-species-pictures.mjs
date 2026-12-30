@@ -105,9 +105,9 @@ await test("a hero wears their own look, else the neutral one, else whichever th
 await test("every face of a workshop species' hero goes through its face route; any other race keeps its plate", () => {
   assert.equal(logic.homebrewSpeciesId(`homebrew:${species.id}`), species.id);
   assert.equal(logic.homebrewSpeciesId("hill_dwarf"), null);
-  const url = characterPlaceholder({ race: `homebrew:${species.id}`, class: "wizard", gender: "Female", genre: "high_fantasy" });
+  const url = characterPlaceholder({ race: `homebrew:${species.id}`, class: "wizard", sex: "Female", genre: "high_fantasy" });
   assert.equal(url, `/api/homebrew/${species.id}/face?look=feminine&class=wizard&genre=high_fantasy`);
-  assert.match(characterPlaceholder({ race: "hill_dwarf", gender: "Female" }), /^\/assets\/placeholders\//);
+  assert.match(characterPlaceholder({ race: "hill_dwarf", sex: "Female" }), /^\/assets\/placeholders\//);
 });
 
 await test("the builder's species card shows the species' own face, and a species without one keeps the plate", () => {
@@ -143,9 +143,9 @@ await test("the face route answers with the species' picture for the look, or th
 });
 
 await test("a home tile reads the face itself, for the members of the campaign it is drawn for", () => {
-  assert.equal(speciesFace({ campaignId: table.id }, species.id, { gender: "Female" }), `${feminine}?w=256&v=2`);
+  assert.equal(speciesFace({ campaignId: table.id }, species.id, { sex: "Female" }), `${feminine}?w=256&v=2`);
   const elsewhere = createCampaign(stranger.id, { title: "Elsewhere", ...settings });
-  assert.match(speciesFace({ campaignId: elsewhere.id }, species.id, { gender: "Female" }), /^\/assets\/placeholders\//);
+  assert.match(speciesFace({ campaignId: elsewhere.id }, species.id, { sex: "Female" }), /^\/assets\/placeholders\//);
 });
 
 await test("a face is set and taken away by its own route; only the author's own uploads are taken", async () => {
@@ -201,7 +201,7 @@ await test("a species' face is painted from its people, its size and its looks, 
 });
 
 await test("a hero built at the GM's table on the GM's species is painted as one of that people", () => {
-  const sheet = { race: `homebrew:${species.id}`, class: "wizard", background: "sage", gender: "Female", appearance: "A scar across one eye", backstory: "" };
+  const sheet = { race: `homebrew:${species.id}`, class: "wizard", background: "sage", sex: "Female", appearance: "A scar across one eye", backstory: "" };
   const character = { id: randomUUID(), userId: player.id, name: "Ilsa", sheet };
   const atTable = libraryLook(character, table.id);
   assert.equal(atTable.race, "Vhal'Thir", "the GM's species by name, not a blank");
@@ -237,7 +237,7 @@ await test("a species' faces travel inline, land as the importer's own files, an
 
 await test("a recruiter of a workshop species keeps their whole race on a pact's card", () => {
   const race = `homebrew:${species.id}`;
-  assert.equal(approachArgs(JSON.stringify({ pactId: "p1", look: { race, gender: "Male", class: "fighter" } })).look.race, race);
+  assert.equal(approachArgs(JSON.stringify({ pactId: "p1", look: { race, sex: "Male", class: "fighter" } })).look.race, race);
 });
 
 // ---- the PDF importer ----

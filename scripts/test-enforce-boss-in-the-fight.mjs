@@ -61,7 +61,7 @@ function ai(name, args) {
 }
 
 function setNpc(name, args = {}) {
-  const out = handleSetNpc(world.campaign(), JSON.stringify({ name, attitude: "hostile", location: "The Rot Lair", gender: "Female", ...args }));
+  const out = handleSetNpc(world.campaign(), JSON.stringify({ name, attitude: "hostile", location: "The Rot Lair", sex: "Female", ...args }));
   assert.equal(out.ok, true, out.error);
 }
 

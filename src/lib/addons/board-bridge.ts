@@ -6,7 +6,6 @@ import type { TokenIntent } from "@/lib/battlemap/intent";
 import type { PlayerMapView } from "@/lib/battlemap/view-types";
 import { partKnown } from "@/lib/battlemap/part-state";
 import type { ViewPart } from "@/lib/battlemap/view-parts";
-import type { Gender } from "@/lib/gender";
 import { storedSex, type Sex } from "@/lib/actor-sex-logic";
 import type { Ruler } from "@/lib/battlemap/board-move";
 import type { SceneryPlacement } from "@/lib/battlemap/render/renderer.js";
@@ -57,9 +56,9 @@ export type BoardSnapshotToken = {
   // stat block and challenge rating, or a character's lineage and class.
   // Null when it is neither (a prop, a bystander the DM put down by hand).
   creature: { type: string; slug: string; cr: number } | null;
-  character: { race: string; class: string; gender?: Gender } | null;
+  character: { race: string; class: string; sex?: Sex } | null;
   pcStyle?: string;
-  // An enemy's or an NPC's Female or Male, the same gender its flat face
+  // An enemy's or an NPC's Female or Male, the same sex its flat face
   // reads (src/lib/actor-sex-logic.ts); absent otherwise and from older hosts.
   sex?: Sex;
   // Auras around it, by reach in feet and what they do.

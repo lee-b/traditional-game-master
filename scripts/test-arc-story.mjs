@@ -94,14 +94,14 @@ function played(acts) {
 }
 
 const HEROES = [
-  { name: "Grusha Ashtusk", gender: "Female", build: "level 3 half orc barbarian", backstory: "Grusha walked out of the high fens after a drowned tide took her clan's winter camp.", companion: false },
-  { name: "Ilvane Merrow", gender: "Female", build: "level 3 high elf wizard", backstory: "Ilvane left a lakeside academy after a colleague drowned in a dry room. His last letter is still in her book.", companion: false },
-  { name: "Pip Tansy", gender: "Male", build: "level 3 lightfoot halfling rogue", backstory: "Pip ran errands for lake smugglers until a whole boat of them vanished in calm water.", companion: false },
+  { name: "Grusha Ashtusk", sex: "Female", build: "level 3 half orc barbarian", backstory: "Grusha walked out of the high fens after a drowned tide took her clan's winter camp.", companion: false },
+  { name: "Ilvane Merrow", sex: "Female", build: "level 3 high elf wizard", backstory: "Ilvane left a lakeside academy after a colleague drowned in a dry room. His last letter is still in her book.", companion: false },
+  { name: "Pip Tansy", sex: "Male", build: "level 3 lightfoot halfling rogue", backstory: "Pip ran errands for lake smugglers until a whole boat of them vanished in calm water.", companion: false },
 ];
-const person = (name, more = {}) => ({ name, aliases: [], gender: "", note: "", attitude: "indifferent", location: "", dead: false, withParty: false, captive: false, ...more });
-const VESH = person("Vesh", { gender: "Female", note: "A young scholar trapped in a dry side-chamber of the drowned quarter for months", withParty: true, location: "Harrowmere waterfront" });
-const CORL = person("Ferryman Corl", { gender: "Male", note: "A weathered old ferryman who has rowed this lake for forty years", location: "The Drowned Chapel" });
-const BESSKARA = person("Alderman Besskara", { gender: "Female", note: "A greedy elder; her family built the ferry house", attitude: "hostile" });
+const person = (name, more = {}) => ({ name, aliases: [], sex: "", note: "", attitude: "indifferent", location: "", dead: false, withParty: false, captive: false, ...more });
+const VESH = person("Vesh", { sex: "Female", note: "A young scholar trapped in a dry side-chamber of the drowned quarter for months", withParty: true, location: "Harrowmere waterfront" });
+const CORL = person("Ferryman Corl", { sex: "Male", note: "A weathered old ferryman who has rowed this lake for forty years", location: "The Drowned Chapel" });
+const BESSKARA = person("Alderman Besskara", { sex: "Female", note: "A greedy elder; her family built the ferry house", attitude: "hostile" });
 const story = {
   heroes: HEROES,
   people: [VESH, CORL, BESSKARA],
@@ -115,9 +115,9 @@ const story = {
 
 // ---- pure: the block ----------------------------------------------------------------------
 {
-  assert.deepEqual(["Female", "Male", "Nonbinary", "", "free text"].map(pronounsOf), ["she/her", "he/him", "they/them", "", ""]);
-  assert.equal(heroLine({ name: "Pip Tansy", gender: "Male" }), "Pip Tansy (he/him)");
-  assert.equal(heroLine({ name: "Bram", gender: "" }), "Bram", "nothing is guessed for a sheet that says nothing");
+  assert.deepEqual(["Female", "Male", "Nonbinary", "", "free text"].map(pronounsOf), ["she/her", "he/him", "", "", ""]);
+  assert.equal(heroLine({ name: "Pip Tansy", sex: "Male" }), "Pip Tansy (he/him)");
+  assert.equal(heroLine({ name: "Bram", sex: "" }), "Bram", "nothing is guessed for a sheet that says nothing");
 
   const block = renderStorySoFar(story, played(3));
   assert.match(block, /^THE STORY SO FAR, as the table played it\. This is what is true now, and it outranks the plan/);
@@ -150,7 +150,7 @@ const story = {
 
 // ---- pure: a plan that knows nobody the table has met (F5) ---------------------------------
 {
-  const hobb = person("Hobb Sedge", { gender: "Male", note: "A weathered ferryman who rows the evening crossing" });
+  const hobb = person("Hobb Sedge", { sex: "Male", note: "A weathered ferryman who rows the evening crossing" });
   const mira = person("Mira", { note: "Hobb's niece, lost to the lake" });
   // The regenerated plan of the run: new names in the same roles.
   const strangers = text({ cast: [{ name: "Ferryman Aldous", role: "Ferryman and reluctant guide", agenda: "Protect his daughter Marin" }], subArcs: [{ name: "The Fisherman's Daughter", goal: "Find young Marin" }] });
@@ -285,9 +285,9 @@ function table(title, arc, settings = {}) {
   const campaign = createCampaign(lead.id, { title, description: "Harrowmere is a fishing town on a cold black lake.", theme: "an eerie lakeside mystery", maxPlayers: 4, startingLevel: 1, difficulty: "normal", gameSettings: { ttsEnabled: false, campaignLength: "short", ...settings } });
   updateStorySettings(campaign.id, { textProvider: "custom", customBaseUrl: `http://127.0.0.1:${server.address().port}/v1`, customModel: "fake", imageGenerationEnabled: false, autoImages: false });
   setCampaignStatus(campaign.id, "active");
-  const seat = (name, gender, backstory, owner) =>
+  const seat = (name, sex, backstory, owner) =>
     createSheet(campaign.id, owner, 1, createSheetSchema.parse({
-      name, gender, backstory, race: "human", class: "rogue", abilities: { str: 10, dex: 14, con: 12, int: 12, wis: 10, cha: 10 }, maxHp: 9, ac: 13,
+      name, sex, backstory, race: "human", class: "rogue", abilities: { str: 10, dex: 14, con: 12, int: 12, wis: 10, cha: 10 }, maxHp: 9, ac: 13,
       hitDice: { die: "d8", total: 1, spent: 0 },
       proficiencies: { saves: ["dex", "int"], skills: ["stealth"], languages: ["common"], tools: [], armor: [], weapons: [] },
     }));
@@ -314,9 +314,9 @@ try {
   // ---- the run's ending: the sequel is written from it, and asked again when it undoes it ----
   {
     const game = table("The ending stands", played(3));
-    const vesh = upsertNpc({ campaignId: game.id, name: "Vesh", gender: "Female", trait: "A young scholar trapped in a dry side-chamber for months", location: "Harrowmere waterfront" });
+    const vesh = upsertNpc({ campaignId: game.id, name: "Vesh", sex: "Female", trait: "A young scholar trapped in a dry side-chamber for months", location: "Harrowmere waterfront" });
     setNpcState(vesh.id, { ...vesh.state, withParty: true });
-    upsertNpc({ campaignId: game.id, name: "Alderman Besskara", gender: "Female", attitude: "hostile", trait: "A greedy elder" });
+    upsertNpc({ campaignId: game.id, name: "Alderman Besskara", sex: "Female", attitude: "hostile", trait: "A greedy elder" });
     const fight = createEncounter(game.id, "The flooded gallery", "fight");
     const stats = { ac: 13, maxHp: 58, dexMod: 1, speed: "30 ft.", attacks: [{ name: "Slam", toHit: 4, damage: "2d6+3", type: "bludgeoning" }], traits: [], resist: "", immune: "", vulnerable: "", conditionImmune: "", cr: 3, xp: 700 };
     patchEnemyHp(insertEnemy({ encounterId: fight.id, campaignId: game.id, slug: "custom", displayName: "The Wardenless", initiative: 10, stats }).id, 0, "dead");
@@ -356,12 +356,12 @@ try {
   // ---- the next act is written from what was told, not from the plan's own line ------------
   {
     const game = table("Act two", played(1));
-    upsertNpc({ campaignId: game.id, name: "Corl", gender: "Male", trait: "A weathered old ferryman who has rowed this lake for forty years" });
+    upsertNpc({ campaignId: game.id, name: "Corl", sex: "Male", trait: "A weathered old ferryman who has rowed this lake for forty years" });
     closeChapter(game.id, "The Tallyman's Ledger", "Corl rowed the party out over the old chapel and back, and said he would not row them out again.");
     // A table that held him twice before the server learned that a name with
     // a title beside it is the same person: the rows stay two (nothing merges
     // unasked), and the planner is still told of one ferryman.
-    const twin = upsertNpc({ campaignId: game.id, name: "Old Hobbard", gender: "Male", trait: "Rows the evening crossing" });
+    const twin = upsertNpc({ campaignId: game.id, name: "Old Hobbard", sex: "Male", trait: "Rows the evening crossing" });
     getDatabase().prepare("UPDATE npcs SET name = 'Ferryman Corl' WHERE id = ?").run(twin.id);
     assert.equal(listNpcs(game.id).filter((npc) => /Corl/.test(npc.name)).length, 2, "two rows on record");
     const ferrymen = storySoFar(game.id).people.filter((person) => /Corl/.test(person.name));
@@ -381,7 +381,7 @@ try {
   // ---- a plan asked for after play began (F5) ------------------------------------------------
   {
     const game = table("Regenerated", null);
-    upsertNpc({ campaignId: game.id, name: "Hobb Sedge", gender: "Male", trait: "A weathered ferryman who rows the evening crossing", location: "The stone pier at Harrowmere" });
+    upsertNpc({ campaignId: game.id, name: "Hobb Sedge", sex: "Male", trait: "A weathered ferryman who rows the evening crossing", location: "The stone pier at Harrowmere" });
     tell(game.id, ["The evening ferry groans against the stone pier. Hobb Sedge ships his oars and asks the strangers to find his niece Mira before the bell rings again."]);
     const strangers = { ...plan, cast: [{ name: "Ferryman Aldous", role: "Ferryman and reluctant guide", agenda: "Protect his daughter Marin" }] };
     const kept = { ...plan, cast: [{ name: "Hobb Sedge", role: "ferryman", agenda: "Find his niece Mira" }] };

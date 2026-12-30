@@ -75,5 +75,8 @@ public/generated-audio
 # local audit handoff
 /docs/app-usability-audit-2026-10-16.md
 
+# local agent guidance, never committed
+/AGENTS.override.md
+
 # Disposable theme fixtures, browser profiles, screenshots and reports
 /.theme-preview/

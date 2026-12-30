@@ -183,11 +183,11 @@ test("a name that is a tracked NPC's but for its accents is that NPC: the call l
   const set = handleSetNpc(table, JSON.stringify({ name: "Emile", attitude: "friendly" }));
   assert.equal(set.error, undefined, String(set.error));
   assert.equal(set.npc, "Émile");
-  const reaction = handleNpcReaction(table, {}, JSON.stringify({ name: "Senora Ibanez", gender: "Female" }));
+  const reaction = handleNpcReaction(table, {}, JSON.stringify({ name: "Senora Ibanez", sex: "Female" }));
   assert.equal(reaction.error, undefined, String(reaction.error));
   assert.deepEqual(listNpcs(table.id).map((npc) => `${npc.name} (${npc.attitude})`).sort(), ["Señora Ibáñez (friendly)", "Émile (friendly)"]);
   assert.equal(handleSetNpc(table, JSON.stringify({ name: "ÉMILE" })).npc, "Émile", "case alone is still the same name");
-  assert.equal(handleSetNpc(table, JSON.stringify({ name: "Emile the baker", gender: "Male" })).npc, "Emile the baker", "someone else, told apart by more than an accent");
+  assert.equal(handleSetNpc(table, JSON.stringify({ name: "Emile the baker", sex: "Male" })).npc, "Emile the baker", "someone else, told apart by more than an accent");
   assert.deepEqual(listNpcs(table.id).map((npc) => `${npc.name} (${npc.attitude})`).sort(), ["Emile the baker (indifferent)", "Señora Ibáñez (friendly)", "Émile (friendly)"]);
   // A tool that only looks a name up finds them the same way.
   assert.equal(getNpcByName(table.id, "Senora Ibanez")?.name, "Señora Ibáñez");

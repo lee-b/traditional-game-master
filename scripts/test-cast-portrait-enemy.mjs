@@ -1,7 +1,7 @@
 // A Cast member who fights wears the portrait the Cast painted for them
 // (src/lib/enemy-face-logic.ts). A GM plans a villain ahead in the Cast, with
 // a stat block and a painted face. In the fight that villain is an enemy row
-// that borrowed the Cast's race and gender and nothing else, so the painting
+// that borrowed the Cast's race and sex and nothing else, so the painting
 // never showed: Sister Anne, painted days before, fought behind the plate any
 // elf woman draws. The fight's view now carries her portrait, read from her
 // Cast record as the view is built, to the seats that may see it: the person
@@ -36,7 +36,7 @@ function castMember(fields) {
 
 // Planned ahead: a stat block to fight with and a face, before the table has
 // met her or heard her name.
-const anne = castMember({ name: "Sister Anne", statBlock: "werewolf", race: "elf", gender: "Female" });
+const anne = castMember({ name: "Sister Anne", statBlock: "werewolf", race: "elf", sex: "Female" });
 setNpcPortrait(anne.id, PAINTED);
 
 world.addHero({ class: "fighter", level: 8, proficiencies: TRAINED });
@@ -70,7 +70,7 @@ await test("the person running the fight sees the portrait painted in the Cast",
 await test("a table that has not met her or heard her name is sent no face of hers", () => {
   assert.equal(castForSeat(world.campaignId, false).some((member) => member.id === anne.id), false, "the Cast keeps her from the players' seats");
   assert.doesNotMatch(JSON.stringify(activePublicEncounter(world.campaignId)), /uploads\/sister-anne/, "nowhere in what the table is sent");
-  assert.match(drawn(tableSees(sister.id)), /\/character-race\/elf-feminine\.webp$/, "the players draw the plate her race and gender pick, as before");
+  assert.match(drawn(tableSees(sister.id)), /\/character-race\/elf-feminine\.webp$/, "the players draw the plate her race and sex pick, as before");
 });
 
 // What she fights as is the same kind of secret as her face. The view sent
@@ -184,7 +184,7 @@ await test("an enemy who is nobody in the Cast draws what it drew before", () =>
 // no stat block, so the villain it registered and then fielded under their
 // name was a stranger to their own Cast record.
 const MALK = "/uploads/brother-malk.webp";
-const malk = upsertNpc({ campaignId: world.campaignId, name: "Brother Malk", attitude: "hostile", race: "dwarf", gender: "Male" });
+const malk = upsertNpc({ campaignId: world.campaignId, name: "Brother Malk", attitude: "hostile", race: "dwarf", sex: "Male" });
 const added = async (enemies) => {
   const before = new Set(world.enemies().map((enemy) => enemy.id));
   const out = await world.invoke("add_enemies", { enemies });
@@ -232,7 +232,7 @@ await test("a group under a shared name, and a person put away, are nobody in th
 await test("a Cast member who takes the field with no face is sent to the painter, once", async () => {
   const campaign = world.campaign();
   assert.equal(campaign.settings.imageGenerationEnabled && campaign.settings.autoImages, true, "the table's defaults: pictures on, drawn unasked");
-  const witch = upsertNpc({ campaignId: world.campaignId, name: "Mother Hesp", trait: "milk-white eyes", race: "human", gender: "Female" });
+  const witch = upsertNpc({ campaignId: world.campaignId, name: "Mother Hesp", trait: "milk-white eyes", race: "human", sex: "Female" });
   const [hesp] = await added([{ monster: "cultist", name: "Mother Hesp" }]);
   assert.equal(hesp.npcId, witch.id);
   const fielded = world.enemies();
@@ -248,7 +248,7 @@ await test("a Cast member who takes the field with no face is sent to the painte
   paintFightingCast(campaign, fielded, painter);
   paintFightingCast(campaign, fielded, painter);
   assert.equal(sent.length, 1, "queued once, however often she is fielded before it lands");
-  assert.deepEqual({ id: sent[0].id, gender: sent[0].gender, race: sent[0].race, trait: sent[0].trait }, { id: witch.id, gender: "Female", race: "human", trait: "milk-white eyes" });
+  assert.deepEqual({ id: sent[0].id, sex: sent[0].sex, race: sent[0].race, trait: sent[0].trait }, { id: witch.id, sex: "Female", race: "human", trait: "milk-white eyes" });
   assert.equal(fightPortraitWanted(campaign.settings, null), false, "nobody in the Cast");
   assert.equal(fightPortraitWanted(campaign.settings, { portraitUrl: MALK }), false, "already painted");
 });

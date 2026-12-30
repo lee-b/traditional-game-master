@@ -57,7 +57,7 @@ type FaceRow = {
   name: string;
   race: string;
   class: string;
-  gender: string | null;
+  sex: string | null;
   portrait_json: string | null;
 };
 
@@ -72,7 +72,7 @@ export function partyFacesByCampaign(campaignIds: string[], genreById: Map<strin
   const marks = campaignIds.map(() => "?").join(", ");
   const rows = getDatabase()
     .prepare(
-      `SELECT campaign_id, name, race, class, gender, portrait_json FROM character_sheets
+      `SELECT campaign_id, name, race, class, sex, portrait_json FROM character_sheets
        WHERE campaign_id IN (${marks}) AND (is_companion IS NULL OR is_companion = 0) AND NOT ${awaySheet()}
        ORDER BY created_at ASC`,
     )
@@ -83,7 +83,7 @@ export function partyFacesByCampaign(campaignIds: string[], genreById: Map<strin
       continue;
     }
     const portrait = parseJson<{ url?: string } | null>(row.portrait_json, null);
-    const look = { race: row.race, class: row.class, gender: row.gender, genre: genreById.get(row.campaign_id) ?? null };
+    const look = { race: row.race, class: row.class, sex: row.sex, genre: genreById.get(row.campaign_id) ?? null };
     // A workshop species' face is read here, not through its face route:
     // the apps' home draws only stored pictures and plates (issue 1375).
     const brewed = homebrewSpeciesId(row.race);

@@ -57,7 +57,7 @@ type LibraryCharacter = {
   updatedAt: string;
   portraitStatus?: "queued" | "generating" | "failed" | null;
   campaigns?: CharacterAssignment[];
-  sheet?: { portrait?: { url: string } | null; gender?: string; classes?: Array<{ id: string; level: number; subclass?: string }> };
+  sheet?: { portrait?: { url: string } | null; sex?: string; classes?: Array<{ id: string; level: number; subclass?: string }> };
 };
 
 function portraitPending(character: LibraryCharacter) {

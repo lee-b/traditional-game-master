@@ -215,7 +215,7 @@ await test("A creature the model lists as a person is only a creature; a villain
     record("npc", "Crowned Ogre", "model", { role: "Met in the cave", statBlock: "Crowned Ogre" }),
     record("npc", "Diable ail\u00e9 noir", "model", { personality: "Cruel." }),
     record("npc", "Witch's Shade", "model", { goals: "To be left alone." }),
-    record("npc", "Granny Marsh", "model", { role: "Villain", gender: "female", goals: "The bell." }),
+    record("npc", "Granny Marsh", "model", { role: "Villain", sex: "female", goals: "The bell." }),
     record("npc", "Orsolya Venn", "model", { statBlock: "Witch's Shade" }),
     record("npc", "Owlbear", "model", { role: "Beast in the wood" }),
   ];

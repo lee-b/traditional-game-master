@@ -20,9 +20,9 @@ const { createCompanionUser } = await import("../src/lib/db/users.ts");
 
 const kara = world.addHero({ name: "Kara", class: "fighter", level: 3 });
 // The AI companion of the reporter's table: she speaks for herself.
-const quarion = sheets.createSheet(world.campaignId, createCompanionUser("Quarion").id, 3, { ...world.sheet(kara.id), name: "Quarion", gender: "Female" });
+const quarion = sheets.createSheet(world.campaignId, createCompanionUser("Quarion").id, 3, { ...world.sheet(kara.id), name: "Quarion", sex: "Female" });
 sheets.markSheetAsCompanion(quarion.id, "party", "wry");
-npcs.upsertNpc({ campaignId: world.campaignId, name: "Marla", gender: "Female" });
+npcs.upsertNpc({ campaignId: world.campaignId, name: "Marla", sex: "Female" });
 
 const said = (lines) => lines.map((entry) => `${entry.speaker.name}: ${entry.line}`);
 

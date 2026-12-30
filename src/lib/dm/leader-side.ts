@@ -33,8 +33,8 @@ function tableKind(enemy: EncounterEnemy, cast: CastLookup, genre: string | null
     return null;
   }
   const npc = cast.byId(enemy.npcId);
-  const { race, gender } = foeLook(enemy, npc);
-  const met = { id: enemy.id, slug: enemy.slug, name: enemy.displayName, cr: enemy.cr, type, race, gender, revealed: enemy.revealed, portrait: castPortraitFor(enemy, npc, false) };
+  const { race, sex } = foeLook(enemy, npc);
+  const met = { id: enemy.id, slug: enemy.slug, name: enemy.displayName, cr: enemy.cr, type, race, sex, revealed: enemy.revealed, portrait: castPortraitFor(enemy, npc, false) };
   return normalizeCreatureType(seatIdentity(met, genre).type);
 }
 

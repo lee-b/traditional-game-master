@@ -5,7 +5,7 @@
 // The resolver is a table of constants rather than a manifest lookup, which is
 // the right call for a render path but means the table can drift from what
 // scripts/generate-placeholders.mjs actually rendered. This walks the whole
-// input space - every race, class, gender, genre, role, scene kind and creature
+// input space - every race, class, sex, genre, role, scene kind and creature
 // type the app can hold, plus all 576 bestiary entries at their real cr - and
 // asserts the answer resolves. A missing plate is a broken image in front of
 // a player, so it fails the build rather than warning. The reverse check
@@ -83,7 +83,7 @@ const SET_DIR = path.join(PUBLIC, "assets", "placeholders");
 // That batch landed on 2026-11-28: 284 plates (2.79 MiB) took the set to
 // 17.05 MiB. 153 of them are generic roles painted once per presentation
 // (ROLE_PRESENTATION_PLATES in src/lib/placeholders.ts), so a role's plate
-// agrees with the gender its foe carries.
+// agrees with the sex its foe carries.
 const BUDGET_TOTAL_BYTES = 17.25 * 1024 * 1024;
 const BUDGET_FILE_BYTES = 48 * 1024;
 const BUDGET_SCENE_FILE_BYTES = 128 * 1024;
@@ -102,8 +102,9 @@ function check(url, label) {
   }
 }
 
-// The sheet's choices (src/lib/gender.ts), plus free text an old sheet may hold.
-const GENDER_INPUTS = ["", "Female", "Male", "Nonbinary", "she/her", "?"];
+// The sheet's choices (src/lib/sex.ts), plus free text an old sheet may
+// hold — "Nonbinary" is a value the choice held before it was dropped.
+const SEX_INPUTS = ["", "Female", "Male", "Nonbinary", "she/her", "?"];
 const GENRES = [
   "high_fantasy", "dark_fantasy", "mystery", "horror",
   "cyberpunk", "steampunk", "post_apocalyptic", "custom", "",
@@ -117,35 +118,35 @@ for (const file of ["cyberpunk", "steampunk", "horror", "mystery", "post-apocaly
   genreClasses.push(...data.classes.map((entry) => entry.id));
 }
 
-// Characters: every race x gender, every class x gender, and the bare
+// Characters: every race x sex, every class x sex, and the bare
 // fallbacks with nothing known at all.
-for (const gender of GENDER_INPUTS) {
+for (const sex of SEX_INPUTS) {
   for (const race of races) {
-    check(R.characterPlaceholder({ race: race.id, gender }), `race ${race.id}/${gender}`);
+    check(R.characterPlaceholder({ race: race.id, sex }), `race ${race.id}/${sex}`);
   }
   // The content pack's classes from other books (Marshal, Mechanist) have
-  // three-gender plates like the genre classes (issue #116).
+  // three-sex plates like the genre classes (issue #116).
   for (const klass of [...srdClasses.map((entry) => entry.id), ...genreClasses, "marshal", "mechanist"]) {
-    check(R.characterPlaceholder({ class: klass, gender }), `class ${klass}/${gender}`);
+    check(R.characterPlaceholder({ class: klass, sex }), `class ${klass}/${sex}`);
   }
   for (const genre of GENRES) {
-    check(R.characterPlaceholder({ genre, gender }), `genre lead ${genre}/${gender}`);
-    check(R.characterPlaceholder({ gender }), `bare ${gender}`);
+    check(R.characterPlaceholder({ genre, sex }), `genre lead ${genre}/${sex}`);
+    check(R.characterPlaceholder({ sex }), `bare ${sex}`);
   }
   // Pack races mapped by id (Tome of Heroes and the rest), so their plates
   // are reachable.
   for (const id of R.raceFamilyIds()) {
-    check(R.characterPlaceholder({ race: id, gender }), `pack race ${id}/${gender}`);
+    check(R.characterPlaceholder({ race: id, sex }), `pack race ${id}/${sex}`);
   }
   // An unknown race or class must still land somewhere real.
-  check(R.characterPlaceholder({ race: "spacefolk", class: "chronomancer", gender }), `unknown/${gender}`);
+  check(R.characterPlaceholder({ race: "spacefolk", class: "chronomancer", sex }), `unknown/${sex}`);
   // Every race in every genre: the wasteland's half-orc is its mutant lead.
   for (const genre of GENRES) {
     for (const race of races) {
-      check(R.characterPlaceholder({ race: race.id, genre, gender }), `race ${race.id}/${genre}/${gender}`);
+      check(R.characterPlaceholder({ race: race.id, genre, sex }), `race ${race.id}/${genre}/${sex}`);
     }
   }
-  const mutant = R.characterPlaceholder({ race: "half_orc", genre: "post_apocalyptic", gender });
+  const mutant = R.characterPlaceholder({ race: "half_orc", genre: "post_apocalyptic", sex });
   if (!mutant.includes("post-apocalyptic-mutant")) {
     failures.push(`a wasteland half-orc drew ${mutant}, not the mutant lead`);
   }
@@ -184,8 +185,8 @@ for (const gender of GENDER_INPUTS) {
     ["high_elf", "wizard", "character-class/wizard-"],
     ["hill_dwarf", "cleric", "character-class/cleric-"],
   ]) {
-    const drawn = R.characterPlaceholder({ race, class: klass, gender });
-    check(drawn, `${race} ${klass}/${gender}`);
+    const drawn = R.characterPlaceholder({ race, class: klass, sex });
+    check(drawn, `${race} ${klass}/${sex}`);
     if (!drawn.includes(plate)) {
       failures.push(`a ${race} ${klass} drew ${drawn}, not ${plate}*`);
     }
@@ -242,7 +243,7 @@ for (const [key, plate] of Object.entries(R.MONSTER_FAMILIES)) {
 // Where a stem lives: under monster/ unless it names its group ("npc/guard").
 const stemPath = (stem) => (stem.includes("/") ? `/${stem}.webp` : `/monster/${stem}.webp`);
 // A role painted per presentation (ROLE_PRESENTATION_PLATES) is expected as
-// the plate for `presentation`; a look that records no gender is neutral.
+// the plate for `presentation`; a look that records no sex is neutral.
 const expectPlate = (label, url, plate, presentation = "neutral") => {
   checked += 1;
   const want = R.ROLE_PRESENTATION_PLATES[plate]?.[presentation] ?? plate;
@@ -367,7 +368,7 @@ for (const genre of ["high_fantasy", "dark_fantasy", "mystery", "horror", "cyber
 // Neighbor a cultist, with no creature behind either).
 for (const [slug, name] of [["swamp-gulper", "The Thing in the Well"], ["custom", "The Thing in the Well"], ["homebrew:abc", "Werewolf"], ["homebrew:abc", "The Wrong Door"], [undefined, "The Thing in the Well"], ["bandit", "Road Vulture"], ["cultist", "Smiling Neighbor"]]) {
   for (const genre of ["horror", "mystery", "cyberpunk", "steampunk", "post_apocalyptic", "high_fantasy"]) {
-    const look = { cr: 3, genre, seed: name, slug, name, race: "human", gender: "Female" };
+    const look = { cr: 3, genre, seed: name, slug, name, race: "human", sex: "Female" };
     if (R.monsterPlaceholder("monstrosity", { ...look, revealed: true }) !== R.monsterPlaceholder("monstrosity", look)) {
       failures.push(`${genre}: revealing ${name} (${slug}) with no painted creature behind it changed its plate`);
     }
@@ -484,29 +485,29 @@ for (const [genre, type, slug, name, cr] of [
   // A token painted per presentation is drawn as one of its three plates.
   const hasToken = Boolean(tokens) && [...Object.keys(tokens.names ?? {}), ...Object.values(tokens.slugs ?? {})]
     .some((token) => token === stem || Object.values(R.ROLE_PRESENTATION_PLATES[token] ?? {}).includes(stem));
-  for (const [race, gender, plate] of [["high_elf", "Female", "elf-feminine"], ["human", "Male", "human-masculine"], ["hill_dwarf", "", "dwarf-neutral"], ["Wood Elf", "Nonbinary", "wood-elf-neutral"]]) {
-    const face = R.monsterPlaceholder(type, { ...look, race, gender });
+  for (const [race, sex, plate] of [["high_elf", "Female", "elf-feminine"], ["human", "Male", "human-masculine"], ["hill_dwarf", "", "dwarf-neutral"], ["Wood Elf", "Nonbinary", "wood-elf-neutral"]]) {
+    const face = R.monsterPlaceholder(type, { ...look, race, sex });
     if (hasToken) {
       // Art painted for this name in this genre is still the better picture,
-      // in the presentation the gender picks where it is painted per one.
-      if (face !== R.monsterPlaceholder(type, { ...look, gender })) {
+      // in the presentation the sex picks where it is painted per one.
+      if (face !== R.monsterPlaceholder(type, { ...look, sex })) {
         failures.push(`${genre}'s ${name} has a token of its own and lost it to a recorded race: ${face}`);
       }
       continue;
     }
     if (!face.endsWith(`/character-race/${plate}.webp`)) {
-      failures.push(`${genre}'s ${name}, recorded as ${race} ${gender || "(no gender)"}, drew ${face}, not ${plate}`);
+      failures.push(`${genre}'s ${name}, recorded as ${race} ${sex || "(no sex)"}, drew ${face}, not ${plate}`);
     }
     check(face, `${genre} ${name} as ${race}`);
   }
   // No race on record, or none the table knows: as before.
   for (const race of [undefined, null, "", "unknown", "martian"]) {
-    if (R.monsterPlaceholder(type, { ...look, race, gender: "Female" }) !== R.monsterPlaceholder(type, { ...look, gender: "Female" })) {
+    if (R.monsterPlaceholder(type, { ...look, race, sex: "Female" }) !== R.monsterPlaceholder(type, { ...look, sex: "Female" })) {
       failures.push(`${genre}'s ${name} with the race ${JSON.stringify(race)} changed its plate`);
     }
   }
   // The reveal still wins over the face, where there is a creature to show.
-  const shown = R.monsterPlaceholder(type, { ...look, race: "high_elf", gender: "Female", revealed: true });
+  const shown = R.monsterPlaceholder(type, { ...look, race: "high_elf", sex: "Female", revealed: true });
   if (R.MONSTER_FAMILIES[slug] && R.MONSTER_FAMILIES[slug] !== "bandit" && shown.includes("/character-race/")) {
     failures.push(`${genre}'s ${name} kept the elf's face after the reveal: ${shown}`);
   }
@@ -525,7 +526,7 @@ for (const [genre, type, slug, name] of [
   ["horror", "humanoid", "homebrew:abc", "Sister Anne"],
 ]) {
   const look = { cr: 3, genre, seed: name, slug, name };
-  const face = R.monsterPlaceholder(type, { ...look, race: "high_elf", gender: "Female" });
+  const face = R.monsterPlaceholder(type, { ...look, race: "high_elf", sex: "Female" });
   if (face.includes("/character-race/")) {
     failures.push(`${genre}'s ${name} (${slug}) lost its own plate to a recorded race: ${face}`);
   }
@@ -596,21 +597,21 @@ for (const role of R.ENEMY_NPC_VARIANT_ROLES) {
   }
 }
 for (const [label, url, want] of [
-  // From the stat block, with gender standing in for a blank presentation.
-  ["bandit captain, hill dwarf, Female", R.monsterPlaceholder("humanoid", { cr: 2, genre: "high_fantasy", slug: "bandit-captain", name: "Bandit Captain", race: "hill_dwarf", gender: "Female" }), "enemy-npc/bandit-dwarf-feminine"],
-  ["scout, wood elf, Male", R.monsterPlaceholder("humanoid", { cr: 0.5, genre: "dark_fantasy", slug: "scout", name: "Scout", race: "wood_elf", gender: "Male" }), "enemy-npc/archer-elf-masculine"],
+  // From the stat block, with sex standing in for a blank presentation.
+  ["bandit captain, hill dwarf, Female", R.monsterPlaceholder("humanoid", { cr: 2, genre: "high_fantasy", slug: "bandit-captain", name: "Bandit Captain", race: "hill_dwarf", sex: "Female" }), "enemy-npc/bandit-dwarf-feminine"],
+  ["scout, wood elf, Male", R.monsterPlaceholder("humanoid", { cr: 0.5, genre: "dark_fantasy", slug: "scout", name: "Scout", race: "wood_elf", sex: "Male" }), "enemy-npc/archer-elf-masculine"],
   ["knight, half-orc, no presentation", R.monsterPlaceholder("humanoid", { cr: 3, genre: "high_fantasy", slug: "knight", name: "Knight", race: "half-orc" }), "enemy-npc/dark-knight-half-orc-neutral"],
-  ["cult fanatic, presentation beats gender", R.monsterPlaceholder("humanoid", { cr: 2, genre: "high_fantasy", slug: "cult-fanatic", name: "Cult Fanatic", race: "human", presentation: "feminine", gender: "Male" }), "enemy-npc/cultist-human-feminine"],
-  // No race recorded: the role token, exactly as before, whatever the gender.
-  ["bandit, no race", R.monsterPlaceholder("humanoid", { cr: 0.125, genre: "high_fantasy", slug: "bandit", name: "Bandit", gender: "Female" }), "monster/bandit"],
+  ["cult fanatic, presentation beats sex", R.monsterPlaceholder("humanoid", { cr: 2, genre: "high_fantasy", slug: "cult-fanatic", name: "Cult Fanatic", race: "human", presentation: "feminine", sex: "Male" }), "enemy-npc/cultist-human-feminine"],
+  // No race recorded: the role token, exactly as before, whatever the sex.
+  ["bandit, no race", R.monsterPlaceholder("humanoid", { cr: 0.125, genre: "high_fantasy", slug: "bandit", name: "Bandit", sex: "Female" }), "monster/bandit"],
   ["bandit, race Unknown", R.monsterPlaceholder("humanoid", { cr: 0.125, genre: "high_fantasy", slug: "bandit", name: "Bandit", race: "Unknown" }), "monster/bandit"],
   // A race the role was not painted for keeps its own face, never a human one.
-  ["drow bandit", R.monsterPlaceholder("humanoid", { cr: 0.125, genre: "high_fantasy", slug: "bandit", name: "Bandit", race: "drow", gender: "Female" }), "character-race/drow-feminine"],
+  ["drow bandit", R.monsterPlaceholder("humanoid", { cr: 0.125, genre: "high_fantasy", slug: "bandit", name: "Bandit", race: "drow", sex: "Female" }), "character-race/drow-feminine"],
   ["tiefling assassin", R.monsterPlaceholder("humanoid", { cr: 8, genre: "high_fantasy", slug: "assassin", name: "Assassin", race: "tiefling" }), "character-race/tiefling-neutral"],
   // Every role is painted per race now: a hill dwarf assassin and a spy (an
   // assassin by stat block) draw their own race's plate.
-  ["dwarf assassin", R.monsterPlaceholder("humanoid", { cr: 8, genre: "high_fantasy", slug: "assassin", name: "Assassin", race: "hill_dwarf", gender: "Male" }), "enemy-npc/assassin-dwarf-masculine"],
-  ["spy, half-orc, Female", R.monsterPlaceholder("humanoid", { cr: 1, genre: "high_fantasy", slug: "spy", name: "Spy", race: "half-orc", gender: "Female" }), "enemy-npc/assassin-half-orc-feminine"],
+  ["dwarf assassin", R.monsterPlaceholder("humanoid", { cr: 8, genre: "high_fantasy", slug: "assassin", name: "Assassin", race: "hill_dwarf", sex: "Male" }), "enemy-npc/assassin-dwarf-masculine"],
+  ["spy, half-orc, Female", R.monsterPlaceholder("humanoid", { cr: 1, genre: "high_fantasy", slug: "spy", name: "Spy", race: "half-orc", sex: "Female" }), "enemy-npc/assassin-half-orc-feminine"],
   ["tyrant by name, elf, neutral", R.monsterPlaceholder("humanoid", { cr: 10, genre: "high_fantasy", slug: "custom", name: "Tyrant", race: "high_elf", presentation: "neutral" }), "enemy-npc/tyrant-elf-neutral"],
   // An unrecognised race word is not a race we can draw: the role token.
   ["spacefolk bandit", R.monsterPlaceholder("humanoid", { cr: 0.125, genre: "high_fantasy", slug: "bandit", name: "Bandit", race: "spacefolk" }), "monster/bandit"],
@@ -634,7 +635,7 @@ if (R.enemyNpcPlaceholder("merchant", { race: "dwarf" }) !== null) {
 for (const role of ["acolyte", "berserker", "mage", "tribal-warrior", "veteran"]) {
   const name = role.replace(/(^|-)([a-z])/g, (_, dash, letter) => (dash ? " " : "") + letter.toUpperCase());
   expectPlate(`srd role ${role}`, R.monsterPlaceholder("humanoid", { cr: 3, genre: "high_fantasy", slug: role, name }), role);
-  const raced = R.monsterPlaceholder("humanoid", { cr: 3, genre: "high_fantasy", slug: role, name, race: "dwarf", gender: "Female" });
+  const raced = R.monsterPlaceholder("humanoid", { cr: 3, genre: "high_fantasy", slug: role, name, race: "dwarf", sex: "Female" });
   check(raced, `srd role ${role} as a dwarf woman`);
   if (!raced.endsWith("/character-race/dwarf-feminine.webp")) {
     failures.push(`a dwarf woman ${role} drew ${raced}, expected her race's portrait`);
@@ -642,15 +643,15 @@ for (const role of ["acolyte", "berserker", "mage", "tribal-warrior", "veteran"]
 }
 // The roster's plate is one presentation of the role (its guard is a woman,
 // its priest a man); the monster set paints the other two.
-for (const [role, rosterGender] of [["guard", "Female"], ["noble", "Female"], ["priest", "Male"], ["commoner", "Male"]]) {
-  const url = R.monsterPlaceholder("humanoid", { cr: 1, genre: "high_fantasy", slug: role, name: role, gender: rosterGender });
+for (const [role, rosterSex] of [["guard", "Female"], ["noble", "Female"], ["priest", "Male"], ["commoner", "Male"]]) {
+  const url = R.monsterPlaceholder("humanoid", { cr: 1, genre: "high_fantasy", slug: role, name: role, sex: rosterSex });
   check(url, `srd role ${role}`);
   if (!url.endsWith(`/npc/${role}.webp`)) {
-    failures.push(`the SRD ${role} (${rosterGender}) drew ${url}, expected the NPC roster's ${role}`);
+    failures.push(`the SRD ${role} (${rosterSex}) drew ${url}, expected the NPC roster's ${role}`);
   }
 }
 // Every role painted per presentation: its three plates are on disk and are
-// three different files, and a foe draws the one for the gender it carries,
+// three different files, and a foe draws the one for the sex it carries,
 // told or picked (Female, Male) or neither (Nonbinary, none recorded).
 for (const [stem, plates] of Object.entries(R.ROLE_PRESENTATION_PLATES)) {
   const files = ["masculine", "feminine", "neutral"].map((presentation) => plates[presentation]);
@@ -680,21 +681,21 @@ function reachPresented(stem) {
   return { genre: "high_fantasy", slug: role, name: role };
 }
 for (const [stem, plates] of Object.entries(R.ROLE_PRESENTATION_PLATES)) {
-  for (const [gender, presentation] of [["Male", "masculine"], ["Female", "feminine"], ["Nonbinary", "neutral"]]) {
-    const url = R.monsterPlaceholder("humanoid", { cr: 1, ...reachPresented(stem), gender });
+  for (const [sex, presentation] of [["Male", "masculine"], ["Female", "feminine"], ["Nonbinary", "neutral"]]) {
+    const url = R.monsterPlaceholder("humanoid", { cr: 1, ...reachPresented(stem), sex });
     check(url, `${stem} as ${presentation}`);
     if (!url.endsWith(stemPath(plates[presentation]))) {
-      failures.push(`${stem} for a ${gender} foe drew ${url}, expected ${stemPath(plates[presentation])}`);
+      failures.push(`${stem} for a ${sex} foe drew ${url}, expected ${stemPath(plates[presentation])}`);
     }
   }
 }
-for (const [gender, presentation] of [["Male", "masculine"], ["Female", "feminine"], ["Nonbinary", "neutral"], ["", "neutral"]]) {
-  expectPlate(`veteran ${gender || "untold"}`, R.monsterPlaceholder("humanoid", { cr: 3, genre: "high_fantasy", slug: "veteran", name: "Veteran 2", gender }), "veteran", presentation);
-  expectPlate(`guard ${gender || "untold"}`, R.monsterPlaceholder("humanoid", { cr: 0.125, genre: "high_fantasy", slug: "guard", name: "Guard", gender }), "npc/guard", presentation);
-  expectPlate(`constable ${gender || "untold"}`, R.monsterPlaceholder("humanoid", { cr: 0.125, genre: "mystery", slug: "guard", name: "Constable", gender }), "mystery-constable", presentation);
-  expectPlate(`rival investigator ${gender || "untold"}`, R.monsterPlaceholder("humanoid", { cr: 1, genre: "mystery", slug: "spy", name: "Rival Investigator", gender }), "npc/mystery-inspector", presentation);
+for (const [sex, presentation] of [["Male", "masculine"], ["Female", "feminine"], ["Nonbinary", "neutral"], ["", "neutral"]]) {
+  expectPlate(`veteran ${sex || "untold"}`, R.monsterPlaceholder("humanoid", { cr: 3, genre: "high_fantasy", slug: "veteran", name: "Veteran 2", sex }), "veteran", presentation);
+  expectPlate(`guard ${sex || "untold"}`, R.monsterPlaceholder("humanoid", { cr: 0.125, genre: "high_fantasy", slug: "guard", name: "Guard", sex }), "npc/guard", presentation);
+  expectPlate(`constable ${sex || "untold"}`, R.monsterPlaceholder("humanoid", { cr: 0.125, genre: "mystery", slug: "guard", name: "Constable", sex }), "mystery-constable", presentation);
+  expectPlate(`rival investigator ${sex || "untold"}`, R.monsterPlaceholder("humanoid", { cr: 1, genre: "mystery", slug: "spy", name: "Rival Investigator", sex }), "npc/mystery-inspector", presentation);
   // A named person keeps one plate whatever the pick says.
-  expectPlate(`the colonel ${gender || "untold"}`, R.monsterPlaceholder("humanoid", { cr: 3, genre: "mystery", slug: "veteran", name: "The Colonel", gender }), "mystery-colonel");
+  expectPlate(`the colonel ${sex || "untold"}`, R.monsterPlaceholder("humanoid", { cr: 3, genre: "mystery", slug: "veteran", name: "The Colonel", sex }), "mystery-colonel");
 }
 expectPlate("dark-fantasy friar", R.monsterPlaceholder("humanoid", { cr: 0.25, genre: "dark_fantasy", slug: "acolyte", name: "Hollow Friar" }), "acolyte");
 expectPlate("cyberpunk renamed veteran", R.monsterPlaceholder("humanoid", { cr: 3, genre: "cyberpunk", slug: "veteran", name: "Burned-Out Merc" }), "cyberpunk-cyberpsycho");
@@ -846,8 +847,8 @@ for (const genre of Object.keys(R.GENRE_FAMILY_REUSE)) {
     if (!R.metAsAPerson(entry.slug) || SAID_ON_THE_CARD.has(`${genre}/${entry.name}`)) {
       continue;
     }
-    for (const [gender, presentation] of [["Female", "feminine"], ["Male", "masculine"], ["", "neutral"]]) {
-      const url = R.monsterPlaceholder(entry.type, { cr: entry.cr, genre: genreOfSlug(genre), seed: entry.name, slug: entry.slug, name: entry.name, gender });
+    for (const [sex, presentation] of [["Female", "feminine"], ["Male", "masculine"], ["", "neutral"]]) {
+      const url = R.monsterPlaceholder(entry.type, { cr: entry.cr, genre: genreOfSlug(genre), seed: entry.name, slug: entry.slug, name: entry.name, sex });
       check(url, `${genre}/${entry.name} in disguise`);
       const stem = url.slice(url.lastIndexOf("/") + 1, -".webp".length);
       const hasToken = [...Object.keys(tokens?.names ?? {}), ...Object.values(tokens?.slugs ?? {})]

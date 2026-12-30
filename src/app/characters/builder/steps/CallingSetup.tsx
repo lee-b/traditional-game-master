@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { UnofficialPackNotice } from "@/components/UnofficialPackNotice";
 import { Select } from "@/components/ui/Select";
-import { GENDERS, genderLabel, type Gender } from "@/lib/gender";
+import { SEXES, sexLabel, type Sex } from "@/lib/sex";
 import { useLocale, useT } from "@/lib/locale";
 import type { WorldPack } from "@/lib/worlds/types";
 import type { BuilderState } from "../useBuilderState";
@@ -11,7 +11,7 @@ import { Field } from "./shared";
 
 // What the first step says and asks before the class (backlog F4): the
 // setting notices, so the first thing a player sees under a world pack is
-// whose words they are about to choose from, the gender, which every card's
+// whose words they are about to choose from, the sex, which every card's
 // art follows, and the level, which decides what every later step offers
 // (features, subclass, spells, improvements), so it is set before any of
 // them.
@@ -126,28 +126,28 @@ export function LevelField({
   );
 }
 
-// The gender, asked above the class cards because their art follows it, as
+// The sex, asked above the class cards because their art follows it, as
 // the ancestry cards' does after them. Asked with the name on the last step,
 // it left every card before it in a look the player had not chosen. It has
 // no default: a default would be saved to the sheet and steer the GM's
 // pronouns for a choice nobody made. Until it is chosen the cards show a mix
-// of looks (lineage.ts previewGender), and nothing of that mix is saved.
-export function GenderField({ state, className }: { state: BuilderState; className?: string }) {
+// of looks (lineage.ts previewSex), and nothing of that mix is saved.
+export function SexField({ state, className }: { state: BuilderState; className?: string }) {
     const t = useT();
     const locale = useLocale();
     return (
-      <Field label={t("Gender")} className={className} anchor="gender">
+      <Field label={t("Sex")} className={className} anchor="sex">
       <div className="sm:max-w-xs">
-        <Select<Gender>
-          value={state.gender}
-          onChange={state.setGender}
-          label={t("Gender")}
+        <Select<Sex>
+          value={state.sex}
+          onChange={state.setSex}
+          label={t("Sex")}
           className="w-full"
-          options={[{ value: "", label: t("Not chosen") }, ...GENDERS.map((value) => ({ value, label: genderLabel(value, locale) }))]}
+          options={[{ value: "", label: t("Not chosen") }, ...SEXES.map((value) => ({ value, label: sexLabel(value, locale) }))]}
         />
       </div>
       <span className="mt-1 block text-xs text-stone-500">
-        {state.gender
+        {state.sex
           ? t("The cards show your choice, and the GM uses it for pronouns.")
           : t("Optional. The cards show a mix of looks until you choose.")}
       </span>

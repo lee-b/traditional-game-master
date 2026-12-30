@@ -1441,17 +1441,16 @@
                         "maxLength": 60
                       }
                     },
-                    "genders": {
+                    "sexes": {
                       "minItems": 1,
-                      "maxItems": 4,
+                      "maxItems": 3,
                       "type": "array",
                       "items": {
                         "type": "string",
                         "enum": [
                           "",
                           "Female",
-                          "Male",
-                          "Nonbinary"
+                          "Male"
                         ]
                       }
                     }

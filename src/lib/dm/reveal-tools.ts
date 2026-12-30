@@ -33,7 +33,7 @@ const revealEnemyArgsSchema = z.object({
 // Whether the genre draws this enemy as something other than the creature it
 // fights as, so a reveal has a face to change.
 function hasDisguise(campaign: Pick<Campaign, "genre">, enemy: EncounterEnemy): boolean {
-  const look = { cr: enemy.cr, genre: campaign.genre, seed: enemy.displayName, slug: enemy.slug, name: enemy.displayName, race: enemy.race, gender: enemy.gender };
+  const look = { cr: enemy.cr, genre: campaign.genre, seed: enemy.displayName, slug: enemy.slug, name: enemy.displayName, race: enemy.race, sex: enemy.sex };
   return monsterPlaceholder(enemy.stats.type, look) !== monsterPlaceholder(enemy.stats.type, { ...look, revealed: true });
 }
 

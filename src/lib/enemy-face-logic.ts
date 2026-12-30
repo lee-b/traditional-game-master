@@ -4,7 +4,7 @@
 //
 // A GM plans a villain ahead in the Cast, and the Cast paints them a
 // portrait there. In the fight that villain is an enemy row, which borrowed
-// the Cast's race and gender and nothing else, so the painting never showed:
+// the Cast's race and sex and nothing else, so the painting never showed:
 // the doctor the GM had painted fought behind the genre's stand-in. An enemy
 // who is a Cast member now wears that portrait until the table has seen what
 // they really are (reveal_enemy), and the creature from then on.
@@ -62,7 +62,7 @@ export type EnemyFaceFields = {
   cr: number;
   slug?: string;
   race?: string;
-  gender?: string;
+  sex?: string;
   revealed?: boolean | null;
   face?: string;
   form?: string;
@@ -73,7 +73,7 @@ export type EnemyFaceFields = {
 // else the creature once revealed, else the picture the view carries (their
 // Cast portrait, or on a seat that is not sent the stat block the plate the
 // server found with it, src/lib/enemy-identity-logic.ts), else the plate
-// their stat block, name, race and gender pick.
+// their stat block, name, race and sex pick.
 // The reveal is asked before the portrait here as well as on the server, so
 // a view from just before the reveal cannot keep the person's face on a
 // creature the table has already seen.
@@ -105,7 +105,7 @@ function ownFace(enemy: EnemyFaceFields, genre: string | null | undefined): stri
     slug: enemy.slug,
     name: enemy.name,
     race: enemy.race,
-    gender: enemy.gender,
+    sex: enemy.sex,
     revealed: enemy.revealed,
   });
 }

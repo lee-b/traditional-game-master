@@ -23,7 +23,7 @@ export function heroSheet(overrides) {
     subclass: "",
     background: "",
     alignment: "",
-    gender: "",
+    sex: "",
     appearance: "",
     maxHp: 30,
     ac: 13,
@@ -97,8 +97,8 @@ export async function setTable(table) {
   const done = [];
   const run = async (name, args) => done.push({ name, out: await table.engine(name, args) });
   await run("move_party", { name: "Crossroads Inn", layoutDescription: YARD });
-  await run("set_npc", { name: "Tamsin", attitude: "friendly", gender: "Female", trait: "A carter who knows the roads.", location: "Crossroads Inn" });
-  await run("set_npc", { name: "Hilda", attitude: "indifferent", gender: "Female", trait: "The smith at the crossroads; her prices are firm.", location: "Crossroads Inn" });
+  await run("set_npc", { name: "Tamsin", attitude: "friendly", sex: "Female", trait: "A carter who knows the roads.", location: "Crossroads Inn" });
+  await run("set_npc", { name: "Hilda", attitude: "indifferent", sex: "Female", trait: "The smith at the crossroads; her prices are firm.", location: "Crossroads Inn" });
   await run("open_shop", { name: "Hilda's Forge", kind: "smith", size: "town", keeper: "Hilda" });
   // A short shelf of the scenario's own, so the lines about the longsword and
   // the plate meet them in stock: open_shop answers with a shelf's first

@@ -32,10 +32,10 @@ const foe = (name, slug, type, more = {}) => ({ id: "e1", name, slug, type, cr: 
 // What a screen draws from what a seat was sent, and from the whole row.
 const seatDraws = (enemy, genre) => {
   const known = seatIdentity(enemy, genre);
-  return enemyFace({ name: enemy.name, cr: enemy.cr, type: known.type, slug: known.slug, face: known.face, race: enemy.race, gender: enemy.gender, revealed: enemy.revealed }, genre);
+  return enemyFace({ name: enemy.name, cr: enemy.cr, type: known.type, slug: known.slug, face: known.face, race: enemy.race, sex: enemy.sex, revealed: enemy.revealed }, genre);
 };
 const gmDraws = (enemy, genre) =>
-  enemyFace({ name: enemy.name, cr: enemy.cr, type: enemy.type, slug: enemy.slug, face: enemy.portrait, race: enemy.race, gender: enemy.gender, revealed: enemy.revealed }, genre);
+  enemyFace({ name: enemy.name, cr: enemy.cr, type: enemy.type, slug: enemy.slug, face: enemy.portrait, race: enemy.race, sex: enemy.sex, revealed: enemy.revealed }, genre);
 
 test("a creature in disguise is sent as its picture, a humanoid, with no stat block", () => {
   const doctor = seatIdentity(foe("The Good Doctor", "werewolf", "humanoid"), "horror");
@@ -63,7 +63,7 @@ test("a creature in disguise is sent as its picture, a humanoid, with no stat bl
 });
 
 test("a recorded race is a person too, and a Cast portrait is the picture sent", () => {
-  const anne = seatIdentity(foe("Sister Anne", "night-hag", "fiend", { race: "high_elf", gender: "Female" }), "horror");
+  const anne = seatIdentity(foe("Sister Anne", "night-hag", "fiend", { race: "high_elf", sex: "Female" }), "horror");
   assert.match(anne.face, /\/character-race\/elf-feminine\.webp$/);
   assert.equal(anne.type, "humanoid");
   const painted = seatIdentity(foe("Sister Anne", "werewolf", "humanoid", { portrait: "/uploads/anne.webp" }), "high_fantasy");
@@ -130,7 +130,7 @@ test("every shipped creature draws the same picture on a seat that is not sent i
     const entries = JSON.parse(readFileSync(path.join(ROOT, `src/lib/bestiary/${file}.json`), "utf8")).entries;
     for (const entry of entries) {
       for (const genre of GENRES) {
-        for (const look of [{}, { race: "high_elf", gender: "Female" }, { revealed: true }, { name: `${entry.name} 2` }, { name: "Somebody Else" }]) {
+        for (const look of [{}, { race: "high_elf", sex: "Female" }, { revealed: true }, { name: `${entry.name} 2` }, { name: "Somebody Else" }]) {
           const enemy = { ...foe(entry.name, entry.slug, entry.type, { cr: entry.cr }), ...look };
           assert.equal(seatDraws(enemy, genre), gmDraws(enemy, genre), `${file}/${entry.name} as ${JSON.stringify(look)} in ${genre || "no genre"}`);
           if (seatIdentity(enemy, genre).slug) sent += 1;

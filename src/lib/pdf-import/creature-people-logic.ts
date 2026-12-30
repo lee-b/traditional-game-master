@@ -16,7 +16,7 @@ const ONE_OF = "(?:an?|one|two|three|four|five|six|another|each|every|une?|deux|
 
 // A person's own things, which a model has nothing to say of for a creature
 // that is only met.
-const OWN = ["gender", "personality", "goals", "secret", "faction"] as const;
+const OWN = ["sex", "personality", "goals", "secret", "faction"] as const;
 
 // Whether the book tells of this name as one of its creatures. `text` is the
 // book's words, folded.

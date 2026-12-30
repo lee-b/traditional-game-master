@@ -1011,9 +1011,9 @@ const SHOP =
 const SHORE =
   "Ilvane cuts straight to Corl, the old ferryman standing at the shore with his oars unshipped. \"It's awake,\" she says. Corl looks at her and then back at the lake. \"Three. Since the bell stopped. Two before it rang again.\" He pauses. \"All three heard it. Every one.\"";
 const TABLE = new Map([
-  ["corl", { kind: "npc", id: "corl", name: "Corl", gender: "Male" }],
-  ["marla", { kind: "npc", id: "marla", name: "Marla Ashcombe", gender: "Female" }],
-  ["ilvane", { kind: "pc", id: "ilvane", name: "Ilvane Merrow", gender: "Female" }],
+  ["corl", { kind: "npc", id: "corl", name: "Corl", sex: "Male" }],
+  ["marla", { kind: "npc", id: "marla", name: "Marla Ashcombe", sex: "Female" }],
+  ["ilvane", { kind: "pc", id: "ilvane", name: "Ilvane Merrow", sex: "Female" }],
   ["pip", { kind: "pc", id: "pip", name: "Pip Tansy" }],
   ["plan:np2", { kind: "npc", id: "", name: "Ferryman Corl" }],
   ["plan:np5", { kind: "npc", id: "", name: "Ilvane's mentor Maerin (deceased)" }],

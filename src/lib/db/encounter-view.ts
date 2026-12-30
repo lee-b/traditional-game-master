@@ -81,7 +81,7 @@ export type PublicEncounter = {
     name: string;
     hidden: boolean;
     // An "npc" entry the Cast knows: their portrait or the plate their
-    // role, race and gender pick (src/lib/db/npc-faces.ts).
+    // role, race and sex pick (src/lib/db/npc-faces.ts).
     face?: string;
     // DM view only, like the enemy numbers below.
     initiative?: number;
@@ -112,11 +112,11 @@ export type PublicEncounter = {
     // `face` in its place, and from an older server.
     slug?: string;
     // Who a humanoid foe is, for the face (enemyNpcPlaceholder): an SRD
-    // race id and a gender. A Cast NPC's come from their record, so an edit
+    // race id and a sex. A Cast NPC's come from their record, so an edit
     // there shows at once; a nameless foe's from start_encounter. Absent
     // when unrecorded, and nothing a player could not already see.
     race?: string;
-    gender?: string;
+    sex?: string;
     // The table has seen what a disguised creature really is (reveal_enemy):
     // its thumbnail is the creature it fights as, not the genre's person
     // (monsterPlaceholder's `revealed`). Absent while the disguise holds,
@@ -457,13 +457,13 @@ function entryFace(cast: CastLookup, npcId: string, name: string): { face?: stri
 // Who a foe is, for its face: a Cast NPC's own record, read live so an edit
 // there shows in a running fight, else its row's look, the one a 3D board
 // view's model reads too (src/lib/actor-sex-logic.ts).
-function lookOf(cast: CastLookup, enemy: EncounterEnemy, runsTheFight: boolean): { race?: string; gender?: string; revealed?: true; face?: string; form?: string } {
+function lookOf(cast: CastLookup, enemy: EncounterEnemy, runsTheFight: boolean): { race?: string; sex?: string; revealed?: true; face?: string; form?: string } {
   const npc = cast.byId(enemy.npcId);
-  const { race, gender } = foeLook(enemy, npc);
+  const { race, sex } = foeLook(enemy, npc);
   const face = castPortraitFor(enemy, npc, runsTheFight);
   return {
     ...(race ? { race } : {}),
-    ...(gender ? { gender } : {}),
+    ...(sex ? { sex } : {}),
     ...(enemy.revealed ? { revealed: true as const } : {}),
     ...(face ? { face } : {}),
     ...(enemy.stats.polymorphedFrom?.form ? { form: enemy.stats.polymorphedFrom.form } : {}),
@@ -557,7 +557,7 @@ export function publicEncounter(
       // running the fight, and for anyone else only what its card shows.
       const known = showNumbers
         ? { slug: enemy.slug, type, groupKey: enemy.slug, face: look.face }
-        : seatIdentity({ id: enemy.id, slug: enemy.slug, name: enemy.displayName, cr: enemy.cr, type, race: look.race, gender: look.gender, revealed: enemy.revealed, portrait: look.face, form: look.form }, campaign?.genre);
+        : seatIdentity({ id: enemy.id, slug: enemy.slug, name: enemy.displayName, cr: enemy.cr, type, race: look.race, sex: look.sex, revealed: enemy.revealed, portrait: look.face, form: look.form }, campaign?.genre);
       return {
       id: enemy.id,
       hidden: hidden.has(enemy.id),

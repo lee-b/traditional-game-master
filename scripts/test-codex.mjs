@@ -424,7 +424,7 @@ await check("undo puts the recaps back too, and the face stays", () => {
 
 await check("a rename from the Cast or the merge review keeps the face too, once pinned", () => {
   const plain = npcs.upsertNpc({ campaignId, name: "Tobin Reed" });
-  const face = (npc) => npcPlaceholder(npc.role, npc.faceSeed || npc.name, { race: npc.race, gender: npc.gender });
+  const face = (npc) => npcPlaceholder(npc.role, npc.faceSeed || npc.name, { race: npc.race, sex: npc.sex });
   const before = face(npcs.getNpcById(plain.id));
   assert.equal(npcs.getNpcById(plain.id).faceSeed, "", "an existing person draws from their name, as before");
   npcs.renameNpc(plain.id, "Tobias Reed", ["Tobin Reed"]);

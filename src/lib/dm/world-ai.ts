@@ -250,7 +250,7 @@ export async function paintEntry(campaign: Campaign, ref: string, account: { id:
   const npc = entity.shelf === "npc" ? getNpcById(parseRef(ref)?.id ?? "") : null;
   // What they do is left out of a picture painted from the party's words:
   // the codex never tells a player their trade (an assassin's).
-  const who = npc ? npcIdentity({ gender: npc.gender, race: raceWords(npc.race), role: party === null ? npcRoleLabel(npc.role) : "" }) : "";
+  const who = npc ? npcIdentity({ sex: npc.sex, race: raceWords(npc.race), role: party === null ? npcRoleLabel(npc.role) : "" }) : "";
   // Only the words the party may read are painted: an article or a lore
   // body can fence a GM's secret (:::secret), and the picture may be shown
   // to the table, so the secret never reaches the prompt.

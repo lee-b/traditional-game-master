@@ -242,7 +242,7 @@ await test("What a model finds in a chapter many pages long stands after the cha
 });
 
 await test("A person or a room the model names in other words is the one the book has; a family's shared name is nobody's.", () => {
-  const person = (name, more = {}) => ({ name, role: "", race: "", gender: "", attitude: "indifferent", description: "", personality: "", goals: "", secret: "", location: "", faction: "", statBlock: "", ...more });
+  const person = (name, more = {}) => ({ name, role: "", race: "", sex: "", attitude: "indifferent", description: "", personality: "", goals: "", secret: "", location: "", faction: "", statBlock: "", ...more });
   const place = (name) => ({ name, description: "Smells of oil.", partOf: "", connections: [] });
   const draft = twiceTold({
     npcs: [person("Ilse Marrable", { secret: "She lit the lamp." }), person("Tobbin"), person("Joan Harrow"), person("Peter Harrow"), person("Harrow")],

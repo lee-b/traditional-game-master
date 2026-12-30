@@ -14,7 +14,7 @@ const model = await fakeModel();
 model.pointAt(world);
 const hero = world.addHero({ name: "Avery", level: 1 });
 const joined = await world.invoke("add_companion", {
-  name: "Rowan", class: "wizard", race: "human", gender: "Unknown", level: 1,
+  name: "Rowan", class: "wizard", race: "human", sex: "Unknown", level: 1,
   personality: "Careful, explains the costs of a spell.", kind: "party",
 });
 assert.equal(joined.ok, true, joined.error);
@@ -60,7 +60,7 @@ try {
 
   await test("Another companion gets options from their own class and spells, not the wizard's list.", async () => {
     const other = await world.invoke("add_companion", {
-      name: "Ash", class: "cleric", race: "human", gender: "Unknown", level: 1,
+      name: "Ash", class: "cleric", race: "human", sex: "Unknown", level: 1,
       personality: "Keeps track of the party's supplies.", kind: "guest",
     });
     assert.equal(other.ok, true, other.error);

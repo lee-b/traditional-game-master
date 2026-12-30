@@ -79,7 +79,7 @@ function PactOfferCard({
   const t = useT();
   const from = proposal.from;
   const who = from?.name || t("Someone");
-  const face = characterPlaceholder({ race: from?.look.race || "human", class: from?.look.class || "fighter", gender: from?.look.gender || "" });
+  const face = characterPlaceholder({ race: from?.look.race || "human", class: from?.look.class || "fighter", sex: from?.look.sex || "" });
   const characterName = character?.name ?? t("a character");
   const choices = proposal.choices ?? [];
 

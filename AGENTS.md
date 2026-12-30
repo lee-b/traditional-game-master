@@ -10,11 +10,19 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Contributing
 
-Before writing code here, read [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md):
-the conventions the code keeps (pure `*-logic.ts` modules, zod at every
-route, tool errors that say retry or refused, comments that say why), the
-checks to run, and short guides for a new DM tool, route or test suite. The
-sections below cover the areas with rules of their own.
+[.github/CONTRIBUTING.md](.github/CONTRIBUTING.md) carries the checks to run
+and short guides for a new DM tool, route or test suite; pull requests go
+to the origin repo ([Lebbitheplow/open-game-master](https://github.com/Lebbitheplow/open-game-master)),
+one change each, against `main`. Local machines that carry `AGENTS.override.md`
+(gitignored, never committed) apply its fork alignment rules on top of this
+file. The sections below cover the areas with rules of their own.
+
+## Traditional content
+
+Preserve the main traditional races, classes, alignments and religions, and
+keep them actually balanced and playable as far as reasonably possible:
+there must always be, for example, a playable Lawful Good human paladin, or
+a half-elf bard.
 
 ## Claim an issue before you work on it
 

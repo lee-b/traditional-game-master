@@ -457,7 +457,7 @@ await test("a place the story only named is in nobody's copy, and a shop that st
 await test("a table that holds one person twice, by a name and by that name with their title, is told of one person", () => {
   // The run's pair (arc run 2026-12-26, F207), as a campaign played before
   // the fix holds it: two rows, a line under each, a shop kept by the second.
-  const corl = npcs.upsertNpc({ campaignId: id, name: "Corl", gender: "Male", trait: "A weathered old ferryman who has rowed this lake for forty years." });
+  const corl = npcs.upsertNpc({ campaignId: id, name: "Corl", sex: "Male", trait: "A weathered old ferryman who has rowed this lake for forty years." });
   const twin = npcs.upsertNpc({ campaignId: id, name: "Second Row" });
   getDatabase().prepare(`UPDATE npcs SET name = 'Ferryman Corl', created_at = ? WHERE id = ?`).run(new Date(Date.now() + 1000).toISOString(), twin.id);
   npcs.markNpcMet(corl.id);

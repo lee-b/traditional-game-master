@@ -53,7 +53,7 @@ export function paintFightingCast(
     asked().add(npc.id);
     queue(campaign, {
       id: npc.id,
-      gender: npc.gender,
+      sex: npc.sex,
       race: npc.race,
       role: npc.role,
       trait: npc.trait,

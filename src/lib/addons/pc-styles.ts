@@ -43,7 +43,7 @@ export function boardPcStyles(
       // "mine" also follows a borrowed hero, whose look is still its owner's.
       if (token.id === view.myTokenId && token.mine && sheet.userId === userId) {
         const revision = createHash("sha256").update(JSON.stringify([
-          board, view.mapId, token.id, userId, sheet.id, sheet.race, sheet.class, sheet.gender, ids, current,
+          board, view.mapId, token.id, userId, sheet.id, sheet.race, sheet.class, sheet.sex, ids, current,
         ])).digest("hex").slice(0, 32);
         styles.offer = { tokenId: token.id, ids, revision };
       }

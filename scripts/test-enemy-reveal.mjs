@@ -41,7 +41,7 @@ const vulture = world.enemies().find((enemy) => enemy.displayName === "Road Vult
 // these same fields to monsterPlaceholder.
 function faceOf(enemyId) {
   const enemy = activePublicEncounter(world.campaignId).enemies.find((entry) => entry.id === enemyId);
-  return monsterPlaceholder(enemy.type, { cr: enemy.cr, genre, seed: enemy.name, slug: enemy.slug, name: enemy.name, race: enemy.race, gender: enemy.gender, revealed: enemy.revealed });
+  return monsterPlaceholder(enemy.type, { cr: enemy.cr, genre, seed: enemy.name, slug: enemy.slug, name: enemy.name, race: enemy.race, sex: enemy.sex, revealed: enemy.revealed });
 }
 
 await test("a disguised enemy starts in its disguise", () => {

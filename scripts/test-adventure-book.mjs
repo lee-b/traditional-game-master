@@ -79,8 +79,8 @@ const bundle = workshopBundleSchema.parse({
   ],
   locations: [{ name: "The Sea Wall", layoutDescription: "A crumbling wall of black stone, slick with spray.", connections: ["Saltmere"], map: 0, ambience: null, partOf: null }],
   npcs: [
-    { name: "Wenna Hale", attitude: "friendly", trait: "Talks to the gulls.", location: "Saltmere", role: "the old lamplighter", gender: "Female", race: "human", aliases: [], personality: "Stubborn, warm", goals: "Find her apprentice", relations: "", portrait: face.url, statBlock: "" },
-    { name: "The Pale Keeper", attitude: "hostile", trait: "Wears the apprentice's coat.", location: "", role: "the drowned thing", gender: "", race: "", aliases: [], personality: "", goals: "Put the light out for good", relations: "", portrait: "", statBlock: "Pale Keeper" },
+    { name: "Wenna Hale", attitude: "friendly", trait: "Talks to the gulls.", location: "Saltmere", role: "the old lamplighter", sex: "Female", race: "human", aliases: [], personality: "Stubborn, warm", goals: "Find her apprentice", relations: "", portrait: face.url, statBlock: "" },
+    { name: "The Pale Keeper", attitude: "hostile", trait: "Wears the apprentice's coat.", location: "", role: "the drowned thing", sex: "", race: "", aliases: [], personality: "", goals: "Put the light out for good", relations: "", portrait: "", statBlock: "Pale Keeper" },
   ],
   encounters: [{ name: "Drowned on the stair", enemies: [{ monster: "Drowned One", count: 3 }], battlefield: "Narrow wet steps; the sea below.", notes: "They try to drag a lit torch into the water.", map: { map: 0 } }],
   tables: [{ name: "What washes up", entries: [{ min: 1, max: 2, text: "A lamp glass, cracked" }, { min: 3, max: 4, text: "A boot with a foot in it" }, { min: 5, max: 6, text: "Nothing, and the gulls go quiet" }], noReplacement: false }],

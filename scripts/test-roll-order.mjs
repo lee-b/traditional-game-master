@@ -122,7 +122,7 @@ await model.turn(world, "We arrive.", kaia.id, kaia.userId);
 
 await test("The audit's reply: a failed Stealth roll leaves the party where it stood, the quest open, no XP awarded and the guard as he was, and each held call says why.", async () => {
   assert.equal(place(), "Guard Corridor");
-  await world.invoke("set_npc", { name: "Vault Guard", gender: "Male", attitude: "indifferent" });
+  await world.invoke("set_npc", { name: "Vault Guard", sex: "Male", attitude: "indifferent" });
   const sent = [
     stealth(),
     arrive("Inner Vault"),

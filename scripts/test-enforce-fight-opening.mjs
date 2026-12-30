@@ -469,7 +469,7 @@ await test("On a window that holds both sides, a fight's start and end mid-turn 
     const { tableConscienceRules } = await import("../src/lib/dm/prompt.ts");
     const rules = (sheets) => tableConscienceRules(world.campaign(), sheets, true);
     const { listSheets } = await import("../src/lib/db/sheets.ts");
-    const joined = await world.invoke("add_companion", { name: "Wren", class: "fighter", race: "human", level: 1, kind: "party", gender: "Female", personality: "Wary." });
+    const joined = await world.invoke("add_companion", { name: "Wren", class: "fighter", race: "human", level: 1, kind: "party", sex: "Female", personality: "Wary." });
     assert.ok(joined.ok, joined.error);
     const sheets = listSheets(world.campaignId);
     assert.ok(sheets.some((sheet) => sheet.isCompanion), "no companion joined");

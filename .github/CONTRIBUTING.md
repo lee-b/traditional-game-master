@@ -4,11 +4,10 @@ Thank you for helping. Bug fixes, features, content, art, docs and plain
 reports of what went wrong at your table are all welcome.
 
 Most of this project is written with coding agents, and yours is welcome
-too. Point it at this file and at [AGENTS.md](../AGENTS.md) before it starts
-(Claude Code reads AGENTS.md through CLAUDE.md; Codex and most other agents
-read AGENTS.md on their own). You are still the author of what it writes:
-read the diff, run the checks, and make sure the pull request says what the
-code really does.
+too. Point it at [AGENTS.md](../AGENTS.md) before it starts (Claude Code
+reads AGENTS.md through CLAUDE.md; Codex and most other agents read AGENTS.md
+on their own). You are still the author of what it writes: read the diff, run
+the checks, and make sure the pull request says what the code really does.
 
 ## Before you start
 
@@ -16,14 +15,11 @@ code really does.
   pull request and let its description say what changes and why. An issue
   that only repeats a pull request doubles what there is to read, and makes
   it harder to see what still needs work.
-- **Open an issue when it needs someone else**: a question, a decision or an
-  approach to agree before a large change, something that needs discussion,
-  or a bug or idea you are not fixing yourself. Use the bug or feature
-  template. Setup and hosting questions go to
-  [Discussions](https://github.com/Lebbitheplow/open-game-master/discussions/categories/q-a)
-  or [Discord](https://discord.gg/B2tQFr3TYD).
-- **One change per pull request**, against `main`. A pull request built on
-  another one says so at the top. Small pull requests merge sooner: releases
+- **One change per pull request**, against `main`, from the origin repo
+  ([Lebbitheplow/open-game-master](https://github.com/Lebbitheplow/open-game-master));
+  a change proven there carries here with the next alignment pass. A pull
+  request built on another one says so at the top. Small pull requests merge
+  sooner: releases
   are frequent, and a large change collides with every open branch.
 - **The rules are SRD 5.1.** No 5.2 or 2024 rules. Content outside the SRD
   needs a licence that covers it; see [docs/content.md](../docs/content.md)
@@ -206,7 +202,9 @@ PDF export calls `addPdfCredit` so it carries the credit.
 
 ## Pull requests
 
-The [template](pull_request_template.md) asks for these:
+Submitted pull requests are reviewed for alignment with the fork's focus, and
+tried-and-tested ones are welcome; the fork's intent is described in the
+[README](../README.md). The template asks for these:
 
 - **What changes and why**, in plain words, so the pull request stands on
   its own. If it fixes an open issue, link each with its own keyword:

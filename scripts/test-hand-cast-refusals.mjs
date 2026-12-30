@@ -156,7 +156,7 @@ test("an SRD condition still reads through the conditions table", () => {
 const { deriveHand, FRESH_TURN } = await import("../src/lib/battlemap/hand.ts");
 const cleric = {
   id: "s1", campaignId: "c1", userId: "u1", libraryCharacterId: null,
-  name: who, race: "human", class: "cleric", subclass: "", background: "", alignment: "", gender: "",
+  name: who, race: "human", class: "cleric", subclass: "", background: "", alignment: "", sex: "",
   level: 3, xp: 0,
   abilities: { str: 10, dex: 10, con: 14, int: 10, wis: 16, cha: 12 },
   maxHp: 20, currentHp: 20, tempHp: 0, ac: 14, acOverride: false, speed: 30,

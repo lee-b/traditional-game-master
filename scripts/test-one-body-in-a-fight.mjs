@@ -30,7 +30,7 @@ async function table({ npc = true, withParty = true } = {}) {
     }
   }
   const recruit = (name = NAME, kind = "guest") =>
-    world.invoke("add_companion", { name, class: "fighter", gender: "Male", personality: "Earnest watchman.", kind });
+    world.invoke("add_companion", { name, class: "fighter", sex: "Male", personality: "Earnest watchman.", kind });
   // Everyone of that name in the fight: on the board, and in the order.
   const bodies = (name = NAME) => {
     const fight = encounters.getActiveEncounter(world.campaignId);

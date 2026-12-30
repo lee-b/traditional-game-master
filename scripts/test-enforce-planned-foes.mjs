@@ -198,7 +198,7 @@ await test("the story's antagonist has a block from the first scene, and lies as
   assert.equal(plannedFoeStats(ibbeth, 3, "a").type, "humanoid");
   const before = world.campaign().storyArc;
   setStoryArc(world.campaignId, arc);
-  const kept = handleSetNpc(world.campaign(), JSON.stringify({ name: "Keeper Ibbeth", attitude: "friendly", gender: "Female", trait: "Warm and patient" }));
+  const kept = handleSetNpc(world.campaign(), JSON.stringify({ name: "Keeper Ibbeth", attitude: "friendly", sex: "Female", trait: "Warm and patient" }));
   assert.equal(kept.ok, true, kept.error);
   const opponent = contestOpponent(world.campaign(), { monster: "Keeper Ibbeth" });
   assert.ok(creatureCheckMod(opponent.stats, "deception", "cha") >= 4, `rolled +0 in the run (${JSON.stringify(opponent.stats.skills)})`);
@@ -301,7 +301,7 @@ await test("a planned foe beside others is rated with them, and a real monster i
 });
 
 await test("a person of the Cast who is the plan's foe fights as the creature the plan describes", () => {
-  const out = handleSetNpc(world.campaign(), JSON.stringify({ name: "The Wardenless", attitude: "hostile", gender: "Unknown", trait: "A skeletal automaton" }));
+  const out = handleSetNpc(world.campaign(), JSON.stringify({ name: "The Wardenless", attitude: "hostile", sex: "Unknown", trait: "A skeletal automaton" }));
   assert.equal(out.ok, true, out.error);
   const started = ai("start_encounter", { enemies: [{ monster: "The Wardenless" }], summary: "The Wardenless bars the hall" });
   assert.equal(started.ok, true, started.error);

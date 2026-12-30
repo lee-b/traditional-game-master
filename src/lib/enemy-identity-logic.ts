@@ -57,7 +57,7 @@ export function seatIdentity(
     cr: number;
     type: string;
     race?: string;
-    gender?: string;
+    sex?: string;
     revealed?: boolean | null;
     // The Cast portrait this seat may see (castPortraitFor), or none.
     portrait?: string;
@@ -77,7 +77,7 @@ export function seatIdentity(
     slug: enemy.slug,
     name: enemy.name,
     race: enemy.race,
-    gender: enemy.gender,
+    sex: enemy.sex,
   });
   if (!enemy.portrait) {
     // A slug spells its creature's name with hyphens ("giant-rat").
@@ -90,7 +90,7 @@ export function seatIdentity(
     if (
       family &&
       (plate.endsWith(`/monster/${family}.webp`) || plate.includes(`/enemy-npc/${family}-`)) &&
-      monsterPlaceholder(enemy.type, { cr: enemy.cr, genre: genre ?? undefined, seed: enemy.name, slug: family, name: enemy.name, race: enemy.race, gender: enemy.gender }) === plate
+      monsterPlaceholder(enemy.type, { cr: enemy.cr, genre: genre ?? undefined, seed: enemy.name, slug: family, name: enemy.name, race: enemy.race, sex: enemy.sex }) === plate
     ) {
       return { slug: family, type: enemy.type, groupKey: family };
     }

@@ -18,8 +18,8 @@ import { openingName } from "./arc-secrets-logic.ts";
 
 export type StoryHero = {
   name: string;
-  // "Female", "Male", "Nonbinary" or "" (src/lib/gender.ts).
-  gender: string;
+  // "Female", "Male" or "" (src/lib/sex.ts).
+  sex: string;
   // "level 3 half orc barbarian".
   build: string;
   backstory: string;
@@ -30,7 +30,7 @@ export type StoryHero = {
 export type StoryPerson = {
   name: string;
   aliases: readonly string[];
-  gender: string;
+  sex: string;
   // Who they are, in the GM's own words when they were registered.
   note: string;
   attitude: string;
@@ -65,11 +65,11 @@ export type StorySoFar = {
 
 // How a planner is told someone's pronouns, in any table language: the
 // words are the engine's, like a step's kind.
-export function pronounsOf(gender: string): string {
-  return gender === "Female" ? "she/her" : gender === "Male" ? "he/him" : gender === "Nonbinary" ? "they/them" : "";
+export function pronounsOf(sex: string): string {
+  return sex === "Female" ? "she/her" : sex === "Male" ? "he/him" : "";
 }
 
-const named = (name: string, gender: string) => `${name}${pronounsOf(gender) ? ` (${pronounsOf(gender)})` : ""}`;
+const named = (name: string, sex: string) => `${name}${pronounsOf(sex) ? ` (${pronounsOf(sex)})` : ""}`;
 const clip = (text: string, max: number) => {
   const line = text.replace(/\s+/g, " ").trim();
   return line.length > max ? `${line.slice(0, max - 1).trimEnd()}\u2026` : line;
@@ -89,8 +89,8 @@ const CHAPTER_CHARS = 7_000;
 
 // One hero's line for a planner's roster: the pronouns are what a plan gets
 // wrong without them ("Pip ... her criminal instincts").
-export function heroLine(hero: Pick<StoryHero, "name" | "gender">): string {
-  return named(hero.name, hero.gender);
+export function heroLine(hero: Pick<StoryHero, "name" | "sex">): string {
+  return named(hero.name, hero.sex);
 }
 
 function personLine(person: StoryPerson): string {
@@ -102,7 +102,7 @@ function personLine(person: StoryPerson): string {
   ]
     .filter(Boolean)
     .join(", ");
-  return `- ${named(person.name, person.gender)}${standing ? `, ${standing}` : ""}${person.note ? `: ${clip(person.note, NOTE_CHARS)}` : ""}${person.location && !person.dead ? ` | last at ${clip(person.location, 60)}` : ""}`;
+  return `- ${named(person.name, person.sex)}${standing ? `, ${standing}` : ""}${person.note ? `: ${clip(person.note, NOTE_CHARS)}` : ""}${person.location && !person.dead ? ` | last at ${clip(person.location, 60)}` : ""}`;
 }
 
 // The acts already played, beat by beat, with what the table made of each:
@@ -192,7 +192,7 @@ export function renderStorySoFar(story: StorySoFar, arc: StoryArc | null): strin
     "THE STORY SO FAR, as the table played it. This is what is true now, and it outranks the plan: where a line of the arc (a cast member's aim, a planned event, a sketch) disagrees with it, this is what happened.",
     story.heroes.length
       ? `The heroes:\n${story.heroes
-          .map((hero) => `- ${named(hero.name, hero.gender)}: ${hero.build}${hero.companion ? " (a companion the GM plays)" : ""}${hero.backstory ? `. Backstory, known and theirs from the start: ${clip(hero.backstory, BACKSTORY_CHARS)}` : ""}`)
+          .map((hero) => `- ${named(hero.name, hero.sex)}: ${hero.build}${hero.companion ? " (a companion the GM plays)" : ""}${hero.backstory ? `. Backstory, known and theirs from the start: ${clip(hero.backstory, BACKSTORY_CHARS)}` : ""}`)
           .join("\n")}`
       : "",
     people.length ? `People the table has met:\n${people.map(personLine).join("\n")}` : "",

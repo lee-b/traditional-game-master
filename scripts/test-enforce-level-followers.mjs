@@ -146,7 +146,7 @@ await test("A companion makes its own fighting style, invocations and pact boon,
   const world = await openWorld();
   world.addHero({ class: "fighter", level: 1, maxHp: 12 });
   const recruit = async (classId) => {
-    const joined = await world.invoke("add_companion", { gender: "Unknown", name: `The ${classId}`, class: classId, race: "human", level: 1, personality: "Quiet.", kind: "guest" });
+    const joined = await world.invoke("add_companion", { sex: "Unknown", name: `The ${classId}`, class: classId, race: "human", level: 1, personality: "Quiet.", kind: "guest" });
     assert.equal(joined.ok, true, joined.error);
     return joined.result.characterId;
   };

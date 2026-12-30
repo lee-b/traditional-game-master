@@ -20,6 +20,18 @@
 
 </div>
 
+> [!NOTE]
+> This is **a more traditional fork** of
+> [Open Game Master](https://github.com/Lebbitheplow/open-game-master),
+> focused on a classic, ca. 1990's-style tabletop RPG experience aided by AI,
+> with the traditional races, classes, alignments and religions preserved and
+> kept balanced and playable as far as reasonably possible. It follows
+> upstream's releases and carries a stack of corrections on top; the intent is
+> deliberately kept broad and will evolve over time. Contributions are
+> welcome as tried-and-tested pull requests — prove one on the origin repo
+> first and it carries here — and contributions judged unaligned with the
+> fork's focus may be rejected.
+
 **Open Game Master** runs multiplayer (and solo) 5e
 campaigns with an AI Game Master, on your own machine. The narrator is whichever
 AI you already have: **a local model** (llama.cpp, Ollama, LM Studio, vLLM), **an

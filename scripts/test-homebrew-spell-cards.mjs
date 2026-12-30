@@ -37,7 +37,7 @@ function test(name, fn) {
 function sheet(overrides = {}) {
   return {
     id: "s1", campaignId: "c1", userId: "u1", libraryCharacterId: null,
-    name: "Mira", race: "human", class: "cleric", subclass: "", background: "", alignment: "", gender: "",
+    name: "Mira", race: "human", class: "cleric", subclass: "", background: "", alignment: "", sex: "",
     level: 5, xp: 0,
     abilities: { str: 8, dex: 14, con: 14, int: 12, wis: 18, cha: 14 },
     maxHp: 30, currentHp: 30, tempHp: 0, ac: 12, acOverride: false, speed: 30,

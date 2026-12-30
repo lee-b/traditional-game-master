@@ -42,7 +42,7 @@ setStoryArc(world.campaignId, normalizeStoryArc({
 const npc = (name) => npcs.getNpcByName(world.campaignId, name);
 const react = async (name, faces) => {
   world.dice(...faces);
-  const out = await world.invoke("npc_reaction", { name, gender: "Female" });
+  const out = await world.invoke("npc_reaction", { name, sex: "Female" });
   world.clearDice();
   assert.equal(out.ok, true, out.error);
   return out.result;
@@ -68,7 +68,7 @@ await test("the plan's word on how somebody stands is what they start with; with
 await test("registered or simply heard speaking, a planned enemy starts as one; an attitude sent with them is kept", async () => {
   assert.equal(registerSpeakingNpc(world.campaign(), "Sergeant Thessaly").attitude, "hostile");
   npcs.deleteNpc(npc("Sergeant Thessaly").id);
-  const set = await world.invoke("set_npc", { name: "Mother Saltbright", gender: "Female", trait: "salt in her braids" });
+  const set = await world.invoke("set_npc", { name: "Mother Saltbright", sex: "Female", trait: "salt in her braids" });
   assert.equal(set.ok, true, set.error);
   assert.equal(npc("Mother Saltbright").attitude, "hostile", "a later note about her changed how she feels");
 });
@@ -91,14 +91,14 @@ const check = async (name, face, approach = "persuade") => {
 };
 
 await test("one bad refusal leaves an indifferent stranger indifferent, and costs only the one who asked", async () => {
-  await world.invoke("set_npc", { name: "The Rod-Bearer", gender: "Male", attitude: "indifferent" });
+  await world.invoke("set_npc", { name: "The Rod-Bearer", sex: "Male", attitude: "indifferent" });
   const out = await check("The Rod-Bearer", 1);
   assert.equal(out.success, false);
   assert.equal(npc("The Rod-Bearer").attitude, "indifferent", JSON.stringify(out));
 });
 
 await test("a check won over an enemy moves them one step, and no further", async () => {
-  await world.invoke("set_npc", { name: "Corporal Dunn", gender: "Male", attitude: "hostile" });
+  await world.invoke("set_npc", { name: "Corporal Dunn", sex: "Male", attitude: "hostile" });
   const out = await check("Corporal Dunn", 20);
   assert.equal(out.success, true, JSON.stringify(out));
   assert.equal(npc("Corporal Dunn").attitude, "indifferent");

@@ -38,7 +38,7 @@ const notice = (by) => call("check_notice", { sense: "perception", by, difficult
 // Two replies of calls alone, which roll nothing and leave the turn's third
 // reply as the last one whose calls still run.
 const arrive = (name) => reply({ calls: [call("move_party", { name, visionClear: true })] });
-const meet = (name) => reply({ calls: [call("set_npc", { name, gender: "Unknown" })] });
+const meet = (name) => reply({ calls: [call("set_npc", { name, sex: "Unknown" })] });
 
 await test("The turn's last call has no tools, and the third reply is the last whose calls run.", () => {
   assert.equal(MAX_MODEL_CALLS, 4, "the cases below count the calls of a four-call turn");

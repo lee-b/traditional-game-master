@@ -26,7 +26,7 @@ const tobin = world.addHero({ name: "Tobin Brackenhelm", class: "cleric", level:
 const { upsertCurrentLocation } = await import("../src/lib/db/locations.ts");
 const goTo = (name) => upsertCurrentLocation({ campaignId: world.campaignId, name });
 goTo("The ferry house");
-await world.invoke("set_npc", { name: "Alderman Besskara", attitude: "indifferent", gender: "Female", location: "The ferry house" });
+await world.invoke("set_npc", { name: "Alderman Besskara", attitude: "indifferent", sex: "Female", location: "The ferry house" });
 
 const npc = () => getNpcByName(world.campaignId, "Alderman Besskara");
 const rosterLine = () => npcRosterForPrompt(world.campaignId).find((entry) => entry.name === "Alderman Besskara")?.state ?? "";

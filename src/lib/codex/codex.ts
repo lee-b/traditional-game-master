@@ -244,7 +244,7 @@ function personEntry(world: World, npc: Npc, bonds: ReturnType<typeof bondsFor>)
     kind: "person",
     id: npc.id,
     name: npc.name,
-    picture: npc.portraitUrl || npcPlaceholder(npc.role, npcFaceSeed(npc), { race: npc.race, gender: npc.gender }),
+    picture: npc.portraitUrl || npcPlaceholder(npc.role, npcFaceSeed(npc), { race: npc.race, sex: npc.sex }),
     // What they do can be the story's secret (an assassin's trade): the
     // cast a player is sent has no role, and neither has this.
     subtitle: world.viewer.steersStory ? npc.role : "",

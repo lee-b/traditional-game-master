@@ -58,7 +58,7 @@ function npcCard(w: Writer, npc: BookNpc): void {
     w.flow.advance(4);
     portrait(w, npc.portrait);
     w.flow.text([span(npc.name, "displayBold", 12, RED)], 15, { align: "left", keep: 1 });
-    const facts = [npc.race, npc.gender, npc.role].filter(Boolean).join(", ");
+    const facts = [npc.race, npc.sex, npc.role].filter(Boolean).join(", ");
     const attitude = ATTITUDE[npc.attitude] ? w.t(ATTITUDE[npc.attitude], { context: "book.attitude" }) : "";
     const line = [facts, attitude ? w.t("{attitude} to the party", { attitude }) : ""].filter(Boolean).join("; ");
     if (line) w.flow.text([span(line, "italic", 8.8, MUTED)], 11.5, { align: "left", keep: 1 });

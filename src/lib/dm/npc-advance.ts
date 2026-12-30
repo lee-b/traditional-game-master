@@ -73,7 +73,7 @@ export function suitorContext(campaignId: string): SuitorContext {
 export function suitorFrom(
   context: SuitorContext,
   relationship: Relationship,
-  who: Pick<Suitor, "kind" | "name" | "gender" | "attraction" | "warmth" | "present"> & { companionKind?: Suitor["companionKind"] },
+  who: Pick<Suitor, "kind" | "name" | "sex" | "attraction" | "warmth" | "present"> & { companionKind?: Suitor["companionKind"] },
 ): Suitor {
   const key = textKey(who.name);
   const others = context.relationships.filter((entry) => textKey(entry.subjectName) === key && entry.id !== relationship.id);
@@ -102,7 +102,7 @@ export function suitorFrom(
 export function targetFrom(context: SuitorContext, sheet: CharacterSheet, except?: Relationship): AdvanceTarget {
   return {
     name: sheet.name,
-    gender: sheet.gender,
+    sex: sheet.sex,
     attraction: sheet.attraction ?? null,
     open: Boolean(sheet.openToAdvances),
     isCompanion: sheet.isCompanion,
@@ -123,19 +123,19 @@ export function suitorIdentity(campaign: Campaign, subject: Subject, sheets: rea
     return {
       kind: "companion" as const,
       name: companion.name,
-      gender: companion.gender,
+      sex: companion.sex,
       attraction: companionAttraction(companion, row),
       warmth: row?.agency.personality?.warmth ?? 0,
       companionKind: companion.companionKind,
       portraitUrl: companion.portrait?.url ?? "",
-      look: { gender: String(companion.gender ?? ""), race: companion.race, class: companion.class } as Record<string, string>,
+      look: { sex: String(companion.sex ?? ""), race: companion.race, class: companion.class } as Record<string, string>,
     };
   }
   const npc: Npc | null = subject.npc ?? getNpcByName(campaign.id, subject.name);
   return {
     kind: subject.kind,
     name: subject.name,
-    gender: npc?.gender ?? "",
+    sex: npc?.sex ?? "",
     attraction: npc?.attraction ?? null,
     warmth: subject.personality?.warmth ?? 0,
     companionKind: null,
@@ -144,10 +144,10 @@ export function suitorIdentity(campaign: Campaign, subject: Subject, sheets: rea
     // picked from (npcFaceSeed), so a rename keeps it and the old name never
     // reaches a player's device.
     look: {
-      gender: String(npc?.gender ?? ""),
+      sex: String(npc?.sex ?? ""),
       role: npc?.role ?? "",
       race: npc?.race ?? "",
-      ...(npc ? { plate: npcPlaceholder(npc.role, npcFaceSeed(npc), { race: npc.race, gender: npc.gender }) } : {}),
+      ...(npc ? { plate: npcPlaceholder(npc.role, npcFaceSeed(npc), { race: npc.race, sex: npc.sex }) } : {}),
     } as Record<string, string>,
   };
 }

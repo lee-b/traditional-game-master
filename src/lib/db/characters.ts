@@ -16,7 +16,7 @@ import { subclassExtrasFor } from "@/lib/db/subclass-extras";
 import { populateFeaturesForClasses } from "@/lib/srd/features";
 import { holdsFormerSpellName, withCurrentSpellNames } from "@/lib/characters/former-spell-names";
 import { normalizeSpellcasting } from "@/lib/srd/spell-lists";
-import { storedGender } from "@/lib/gender";
+import { storedSex } from "@/lib/sex";
 import { repairedWeight } from "@/lib/content/item-weights";
 import { dedupeName } from "@/lib/workshop/import";
 import { normalizeCampaignKind, type CampaignKind } from "@/lib/workshop/kind";
@@ -104,8 +104,8 @@ function withKeyedFeatChoices(sheet: CreateSheetInput): CreateSheetInput {
   return sheet.featChoices ? { ...sheet, featChoices: keyedFeatChoices(sheet.featChoices) } : sheet;
 }
 
-function withStoredGender(sheet: CreateSheetInput): CreateSheetInput {
-  return { ...sheet, gender: storedGender(sheet.gender) };
+function withStoredSex(sheet: CreateSheetInput): CreateSheetInput {
+  return { ...sheet, sex: storedSex(sheet.sex) };
 }
 
 // A weight the builder or a table copied from a pack built before issue
@@ -129,7 +129,7 @@ function withRepairedWeights(sheet: CreateSheetInput): CreateSheetInput {
 }
 
 function mapCharacter(row: LibraryRow): LibraryCharacter {
-  const sheet = withRepairedWeights(withKeyedFeatChoices(withStoredGender(withSplitCantrips(parseJson(row.sheet_json, {} as CreateSheetInput)))));
+  const sheet = withRepairedWeights(withKeyedFeatChoices(withStoredSex(withSplitCantrips(parseJson(row.sheet_json, {} as CreateSheetInput)))));
   return {
     id: row.id,
     userId: row.user_id,

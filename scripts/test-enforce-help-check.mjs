@@ -201,7 +201,7 @@ await test("A tool check is helped only by one trained with the tool (SRD 5.1, W
 });
 
 await test("Someone who travels with the party helps as a hero does; someone who does not is not found, and the answer says who is.", async () => {
-  await world.invoke("set_npc", { name: "Vesh", attitude: "friendly", gender: "Female" });
+  await world.invoke("set_npc", { name: "Vesh", attitude: "friendly", sex: "Female" });
   const stranger = await rolled("Ilvane searches the pulped shelves. (Investigation, Vesh helping)", ilvane, { skill: "investigation", difficulty: "moderate", advantage: "advantage", advantageSource: "help", advantageReason: "Vesh knows the scriptorium's shelves", reason: "searching the shelves" }, [9]);
   assert.equal(d20s(lastRoll()), 1, "an NPC who is not with the party helped");
   assert.match(stranger.advantageNote, /names no ally who is with Ilvane Merrow/);

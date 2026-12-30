@@ -229,7 +229,7 @@ export function CharacterSheetDialog({
       : `${classShown(sheet.class)}${subclassShown ? ` (${subclassShown === sheet.subclass ? titleCase(sheet.subclass) : subclassShown})` : ""}`;
     const hook = sheet.persona?.trait || sheet.backstory || "";
     // A character with no portrait shows the plate the sheet shows for them.
-    const portraitUrl = sheet.portrait?.url || portraitFallback || characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender });
+    const portraitUrl = sheet.portrait?.url || portraitFallback || characterPlaceholder({ race: sheet.race, class: sheet.class, sex: sheet.sex });
     const spec = sheet.deathSaves?.dead
       ? deathCard({ t, name: sheet.name, level: sheet.level, epitaph: hook, portraitUrl, campaignName: where?.campaignName })
       : characterCard({
@@ -351,7 +351,7 @@ export function CharacterSheetDialog({
                 ) : (
                   <CharacterPortrait
                     fallback={portraitFallback}
-                    look={{ race: sheet.race, class: sheet.class, gender: sheet.gender }}
+                    look={{ race: sheet.race, class: sheet.class, sex: sheet.sex }}
                     alt={sheet.name}
                     size="size-full"
                   />

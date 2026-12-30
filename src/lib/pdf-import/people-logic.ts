@@ -46,10 +46,9 @@ const LINE = new RegExp(`^(?:\\u2022 )?(${NAME})\\s*[,.:]\\s*\\(?(${LAW}) ([\\p{
 const INSIDE = new RegExp(`(${NAME}),? \\((${LAW}) ([\\p{Ll}][\\p{L} -]{2,50}?)\\)`, "gu");
 
 const RACES = /\b(?:half[- ]?elf|half[- ]?orc|half[- ]?ling|(?:wood |high |dark |forest |rock |deep |hill |mountain |lightfoot |stout |copper |red |gold |silver |blue |green |black |white |brass |bronze )?(?:elf|dwarf|gnome|halfling|dragonborn)|human|tiefling|orc|goblin|hobgoblin|bugbear|kobold|goliath|aasimar|genasi|tabaxi|drow|lizardfolk|firbolg|kenku|triton|satyr|centaur)\b/i;
-const GENDER: Array<[string, RegExp]> = [
+const SEX: Array<[string, RegExp]> = [
   ["female", /\b(?:female|she\/her|woman)\b/i],
   ["male", /\b(?:male|he\/him|man)\b/i],
-  ["nonbinary", /\b(?:non-?binary|they\/them)\b/i],
 ];
 
 // The labels a person's notes are kept under, and where each goes.
@@ -74,8 +73,8 @@ function personFrom(name: string, kind: string, about: Block[], page: number): F
   };
   const race = RACES.exec(kind)?.[0];
   if (race) data.race = race.toLowerCase();
-  const gender = GENDER.find(([, pattern]) => pattern.test(kind))?.[0];
-  if (gender) data.gender = gender;
+  const sex = SEX.find(([, pattern]) => pattern.test(kind))?.[0];
+  if (sex) data.sex = sex;
   // What is left of "human veteran" is what they do.
   const work = kind.replace(RACES, "").replace(new RegExp(`(?<!\\p{L})(?:${LAW}|any alignment|unaligned)(?!\\p{L})`, "giu"), "").replace(/\b(?:female|male|non-?binary|medium|small|humanoid)\b|\([^)]*\)|\b(?:he|she|they)\s?\/\s?(?:him|her|them)\b/gi, "").replace(/[\s,.]+/g, " ").trim();
   if (work && work.length <= 40) data.role = work;
@@ -164,7 +163,7 @@ export function findPeople(sections: Section[]): FoundPerson[] {
       if (!isProperName(name)) continue;
       const about = entry.blocks.filter((block) => block.kind !== "table").slice(0, 14);
       if (!about.length) continue;
-      const kind = plain(about[0].text).length <= 70 && (RACES.test(about[0].text) || GENDER.some(([, pattern]) => pattern.test(about[0].text))) ? plain(about[0].text) : "";
+      const kind = plain(about[0].text).length <= 70 && (RACES.test(about[0].text) || SEX.some(([, pattern]) => pattern.test(about[0].text))) ? plain(about[0].text) : "";
       add(personFrom(name, kind.replace(new RegExp(`\\((?:${LAW})\\)`), ""), kind ? about.slice(1) : about, entry.pageStart));
     }
   });

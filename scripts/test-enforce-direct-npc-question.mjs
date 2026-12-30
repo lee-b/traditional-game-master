@@ -37,7 +37,7 @@ async function exercise({input, language="german", rolls=0, prefix, kind="say", 
   const stop = subscribe(world.campaignId,(chunk)=>chunks.push(chunk));
   try {
     const hero = world.addHero({name:"Arin",level:1});
-    const result = await world.invoke("add_companion",{name,class:"fighter",race:"human",level:1,kind:"party",gender:"Female",personality:"Vorsichtig."});
+    const result = await world.invoke("add_companion",{name,class:"fighter",race:"human",level:1,kind:"party",sex:"Female",personality:"Vorsichtig."});
     assert.ok(result.ok,result.error);
     const companion=listSheets(world.campaignId).find(s=>s.name===name);
     assert.ok(companion);
@@ -85,7 +85,7 @@ async function groupOpinion(input, language, { malformed = false } = {}) {
     const hero = world.addHero({ name: "Arin", level: 1 });
     const party = [];
     for (const name of ["Mira", "Ivo"]) {
-      const result = await world.invoke("add_companion", { name, class: "fighter", race: "human", level: 1, kind: "party", gender: "Female", personality: name === "Mira" ? "Vorsichtig und nüchtern." : "Neugierig und pragmatisch." });
+      const result = await world.invoke("add_companion", { name, class: "fighter", race: "human", level: 1, kind: "party", sex: "Female", personality: name === "Mira" ? "Vorsichtig und nüchtern." : "Neugierig und pragmatisch." });
       assert.ok(result.ok, result.error);
       party.push(listSheets(world.campaignId).find((sheet) => sheet.name === name));
     }
@@ -128,8 +128,8 @@ async function keepsTurn(input, { language = "english", npc = false } = {}) {
   try {
     const hero = world.addHero({ name: "Arin", level: 1 });
     const result = npc
-      ? await world.invoke("set_npc", { name: "Hilda", gender: "Female", description: "A trader at the market." })
-      : await world.invoke("add_companion", { name: "Maren", class: "cleric", race: "human", level: 1, kind: "party", gender: "Female", personality: "Careful." });
+      ? await world.invoke("set_npc", { name: "Hilda", sex: "Female", description: "A trader at the market." })
+      : await world.invoke("add_companion", { name: "Maren", class: "cleric", race: "human", level: 1, kind: "party", sex: "Female", personality: "Careful." });
     assert.ok(result.ok, result.error);
     world.say("dm", "The market is busy.");
     model.pointAt(world);

@@ -47,14 +47,14 @@ await test("Somebody who has given their name goes by it, with what they were ca
   tell('The rod-bearer lowers the rod. "My name is Cael. Cael Ordry," he says. "I counted you twice."', [
     { line: "My name is Cael. Cael Ordry,", speaker: { kind: "npc", id: bearer.id, name: bearer.name } },
   ]);
-  const set = await ai.invoke("set_npc", { name: "Cael Ordry", trait: "Former garrison surveyor", gender: "Male" });
+  const set = await ai.invoke("set_npc", { name: "Cael Ordry", trait: "Former garrison surveyor", sex: "Male" });
   assert.equal(set.ok, true, set.error);
   assert.deepEqual(listNpcs(world.campaignId).map((npc) => [npc.id, npc.name, npc.aliases]), [[bearer.id, "Cael Ordry", ["The Rod-Bearer"]]]);
   assert.equal(getNpcByName(world.campaignId, "the rod-bearer")?.id, bearer.id);
   assert.equal(listActiveFacts(world.campaignId).find((fact) => /counts things/.test(fact.fact)).subject, "cael ordry", "what is known of him goes along");
   // Somebody he only speaks of is somebody else.
   tell('"I am looking for Tamsin Roe," he says.', [{ line: "I am looking for Tamsin Roe,", speaker: { kind: "npc", id: bearer.id, name: "Cael Ordry" } }]);
-  await ai.invoke("set_npc", { name: "Tamsin Roe", trait: "a glazier", gender: "Female" });
+  await ai.invoke("set_npc", { name: "Tamsin Roe", trait: "a glazier", sex: "Female" });
   assert.equal(listNpcs(world.campaignId).length, 2);
 });
 

@@ -35,7 +35,7 @@ async function until(done, ms = 3000) {
 }
 
 const kara = world.addHero({ name: "Kara", class: "fighter", level: 3 });
-const marla = npcs.upsertNpc({ campaignId: world.campaignId, name: "Marla Venn", gender: "Female" });
+const marla = npcs.upsertNpc({ campaignId: world.campaignId, name: "Marla Venn", sex: "Female" });
 const said = (message) => message.speech.map((entry) => `${entry.speaker.name}: ${entry.line}`);
 
 const model = await fakeModel();
@@ -101,7 +101,7 @@ await test("The structural reading never gives a model's line to a party charact
 
 await test("An NPC the same reply registers speaks their first line under their new row.", async () => {
   model.script([
-    reply({ text: "Bruno apre la porta. «Benvenuti alla forgia.»", calls: [call("set_npc", { name: "Bruno", gender: "Male" })] }),
+    reply({ text: "Bruno apre la porta. «Benvenuti alla forgia.»", calls: [call("set_npc", { name: "Bruno", sex: "Male" })] }),
     reply({ text: "Il fuoco crepita." }),
   ]);
   model.claims([[{ kind: "speaker", ref: "new:Bruno", quote: "Benvenuti alla forgia" }]]);
@@ -265,7 +265,7 @@ await test("A line stored under a person its passage never names is nobody's aga
   // under the dead mentor whose planned name began with the hero's.
   const hero = later.addHero({ name: "Ilvane Merrow", class: "wizard", level: 3 });
   const maerin = { kind: "npc", id: "gone-row", name: "Ilvane's mentor Maerin (deceased)" };
-  const corl = npcs.upsertNpc({ campaignId: later.campaignId, name: "Corl", gender: "Male" });
+  const corl = npcs.upsertNpc({ campaignId: later.campaignId, name: "Corl", sex: "Male" });
   const seq = async () => (await import("../src/lib/db/campaigns.ts")).allocateSeq(later.campaignId);
   const ward = messages.insertCampaignMessage({
     campaignId: later.campaignId,
@@ -303,7 +303,7 @@ await test("A planned person the table already tracks under a shorter name is th
   const table = await openWorld({ gameSettings: { ttsEnabled: false } });
   model.pointAt(table);
   const hero = table.addHero({ name: "Pip Tansy", class: "rogue", level: 3 });
-  const hobb = npcs.upsertNpc({ campaignId: table.campaignId, name: "Hobb", gender: "Male", trait: "A weathered old ferryman who has rowed this lake for forty years." });
+  const hobb = npcs.upsertNpc({ campaignId: table.campaignId, name: "Hobb", sex: "Male", trait: "A weathered old ferryman who has rowed this lake for forty years." });
   setStoryArc(
     table.campaignId,
     normalizeStoryArc({
@@ -332,7 +332,7 @@ await test("A planned person the table already tracks under a shorter name is th
   assert.deepEqual([row.id, row.location, row.aliases, Boolean(row.arcCastId)], [hobb.id, "the wharf", ["Ferryman Hobb"], true]);
   assert.equal(row.agency.goals.ambition, "Row his dead son back across.", "the plan's agenda is his");
   // Somebody the record does not call that is somebody else.
-  const son = await table.invoke("set_npc", { name: "Young Hobb", gender: "Male" });
+  const son = await table.invoke("set_npc", { name: "Young Hobb", sex: "Male" });
   assert.equal(son.result?.npc, "Young Hobb", son.error);
   assert.deepEqual(people(), ["Hobb", "Young Hobb"]);
   model.pointAt(world);
@@ -345,7 +345,7 @@ await test("A person's prose is read from its words: structure at every table, p
   assert.deepEqual(personLines(world.campaign(), "«Sedetevi», dice Marla."), [
     { line: "Sedetevi", speaker: { kind: "npc", id: marla.id, name: "Marla Venn" } },
   ]);
-  const venn = npcs.upsertNpc({ campaignId: english.campaignId, name: "Marla Venn", gender: "Female" });
+  const venn = npcs.upsertNpc({ campaignId: english.campaignId, name: "Marla Venn", sex: "Female" });
   assert.deepEqual(personLines(english.campaign(), text), [{ line: "Sit.", speaker: { kind: "npc", id: venn.id, name: "Marla Venn" } }]);
   assert.deepEqual(personLines(english.campaign(), "No one speaks."), []);
 });
@@ -353,9 +353,9 @@ await test("A person's prose is read from its words: structure at every table, p
 await test("A paragraph that names one person keeps their lines from another the reader guessed, and a stranger's second line stays the stranger's.", async () => {
   const table = await openWorld({ gameSettings: { ttsEnabled: false } });
   const hero = table.addHero({ name: "Sarnivax", class: "fighter", level: 3 });
-  const thessaly = npcs.upsertNpc({ campaignId: table.campaignId, name: "Thessaly", gender: "Female" });
-  const ibbeth = npcs.upsertNpc({ campaignId: table.campaignId, name: "Ibbeth", gender: "Female" });
-  const quill = npcs.upsertNpc({ campaignId: table.campaignId, name: "Mother Quill", gender: "Female" });
+  const thessaly = npcs.upsertNpc({ campaignId: table.campaignId, name: "Thessaly", sex: "Female" });
+  const ibbeth = npcs.upsertNpc({ campaignId: table.campaignId, name: "Ibbeth", sex: "Female" });
+  const quill = npcs.upsertNpc({ campaignId: table.campaignId, name: "Mother Quill", sex: "Female" });
   model.pointAt(table);
   const told = async (text, claims) => {
     model.script([reply({ text })]);

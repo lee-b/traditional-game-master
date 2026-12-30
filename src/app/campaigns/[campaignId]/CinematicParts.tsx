@@ -106,10 +106,10 @@ export function facesFor(
   if (entry.kind === "pc" || entry.kind === "npc") {
     const sheet = sheets.find((candidate) => candidate.id === entry.id);
     if (sheet) {
-      // The gender too, so the cinematic table draws the face the Party tab,
+      // The sex too, so the cinematic table draws the face the Party tab,
       // the board and the chronicle draw (src/lib/speaker-faces.ts). The
       // form they are in stands where the portrait would, as on the board.
-      return [sheetFormFace(sheet, genre) ?? sheet.portrait?.url, characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender, genre })];
+      return [sheetFormFace(sheet, genre) ?? sheet.portrait?.url, characterPlaceholder({ race: sheet.race, class: sheet.class, sex: sheet.sex, genre })];
     }
     return [entry.kind === "npc" ? entry.face : null, npcPlaceholder(null, entry.name)];
   }
@@ -271,7 +271,7 @@ export function PartyRail({
           >
             <span key={`pulse-${hp}`} className="cine-party-pulse" data-dir={dir} aria-hidden="true" />
             <TokenFace
-              candidates={[sheetFormFace(sheet, genre) ?? sheet.portrait?.url, characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender, genre })]}
+              candidates={[sheetFormFace(sheet, genre) ?? sheet.portrait?.url, characterPlaceholder({ race: sheet.race, class: sheet.class, sex: sheet.sex, genre })]}
               name={sheet.name}
               className="cine-party-face"
             />

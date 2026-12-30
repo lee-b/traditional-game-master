@@ -584,8 +584,8 @@ await test("an AI GM's answer to a whisper stays out of the shared chat when the
   const quiet = await openWorld();
   quiet.addHero({ name: "Host" });
   const player = quiet.addUser("p");
-  const rook = quiet.addHero({ user: player, name: "Rook", gender: "Male", abilities: { cha: 20 } });
-  await quiet.invoke("set_npc", { name: "Vela", gender: "Female", drawnTo: ["men"] });
+  const rook = quiet.addHero({ user: player, name: "Rook", sex: "Male", abilities: { cha: 20 } });
+  await quiet.invoke("set_npc", { name: "Vela", sex: "Female", drawnTo: ["men"] });
   const bond = relationships.ensureRelationship({ campaignId: quiet.campaignId, characterId: rook.id, characterName: "Rook", subjectKind: "npc", subjectName: "Vela" });
   relationships.patchRelationship(bond.id, { approval: 80 });
   const model = await fakeModel();

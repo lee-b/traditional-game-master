@@ -55,7 +55,7 @@ export function storySoFar(campaignId: string): StorySoFar {
   return {
     heroes: sheets.map((sheet) => ({
       name: sheet.name,
-      gender: sheet.gender ?? "",
+      sex: sheet.sex ?? "",
       build: `level ${sheet.level} ${raceWords(sheet)} ${callingWords(sheet)}`.replace(/\s+/g, " ").trim(),
       backstory: sheet.backstory ?? "",
       companion: Boolean(sheet.isCompanion),
@@ -74,7 +74,7 @@ export function storySoFar(campaignId: string): StorySoFar {
       return {
         name: first.name,
         aliases: [...new Set(names)].filter((name) => name !== first.name),
-        gender: first.gender || newest.gender,
+        sex: first.sex || newest.sex,
         note: first.trait || newest.trait,
         attitude: newest.attitude,
         location: newest.location,
