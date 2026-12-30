@@ -3000,6 +3000,11 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
 /* Not a card on its way to the table: it flies up past the Hand's heading, and
    one that met a resting pointer there came home raised, over the buttons. */
 .cine-fight-hand > .session-hand-host > * .hand-card[data-played="true"][data-card-id] { pointer-events: none; }
+/* The turn's pips, and the label and hint beside them, are not controls but
+   they are the Hand's: a press on them lands on the Hand, not through it on
+   the map, whose frame would take the keyboard and draw its focus line across
+   the Hand's own toolbar. */
+.cine-fight-hand > .session-hand-host > * :is(.hand-pip, .hand-label, .hand-hint) { pointer-events: auto; }
 .cine-fight-hand .hand { margin-bottom: 0; }
 /* On the board the Hand's words stand on a painting, in either theme: the
    night's own ink, with a shadow to hold them over pale stone. */
