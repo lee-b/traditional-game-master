@@ -7,7 +7,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { connectionDropped, describeTransportFailure, fetchBackend } = await import("../src/lib/backend-fetch.ts");
+const { connectionDropped, describeTransportFailure, fetchBackend, retryAfterMs } = await import("../src/lib/backend-fetch.ts");
 
 let passed = 0;
 async function test(name, fn) {
@@ -91,6 +91,78 @@ await test("a failed connection is told apart by its cause: refused, DNS, TLS, a
   // Nothing recognisable keeps the sentence short rather than guessing.
   assert.deepEqual(describeTransportFailure(new TypeError("fetch failed")), { code: "unknown", reason: "" });
   assert.deepEqual(describeTransportFailure(null), { code: "unknown", reason: "" });
+});
+
+// A server that answers `replies` ([status, headers, body]) in turn, then 200.
+async function scripted(replies) {
+  let seen = 0;
+  const server = http.createServer((req, res) => {
+    const reply = replies[seen];
+    seen += 1;
+    if (reply) {
+      res.writeHead(reply[0], { "Content-Type": "application/json", ...reply[1] });
+      res.end(reply[2]);
+      return;
+    }
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end("{}");
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  return { url: `http://127.0.0.1:${server.address().port}/v1/chat/completions`, close: () => server.close(), seen: () => seen };
+}
+
+await test("a busy backend is waited for as it asks, not reported", async () => {
+  const busy = '{"error":{"message":"Too many requests","code":"concurrency_limit"}}';
+  const server = await scripted([[429, { "Retry-After": "0" }, busy], [429, {}, busy], [503, { "Retry-After": "0" }, ""]]);
+  const waits = [];
+  try {
+    const response = await fetchBackend(server.url, { method: "POST", body: "{}" }, { begin: () => waits.push("begin"), end: () => waits.push("end") });
+    assert.equal(response.status, 200);
+    assert.equal(server.seen(), 4);
+    assert.deepEqual(waits, ["begin", "end", "begin", "end", "begin", "end"]);
+  } finally {
+    server.close();
+  }
+});
+
+await test("a 429 that says the quota is spent is handed back, and a bare 503 is too", async () => {
+  const quota = await scripted([[429, {}, '{"error":{"code":"insufficient_quota","message":"You exceeded your current quota, please check your plan and billing details."}}']]);
+  const down = await scripted([[503, {}, "down"]]);
+  try {
+    assert.equal((await fetchBackend(quota.url, { method: "POST", body: "{}" })).status, 429);
+    assert.equal(quota.seen(), 1);
+    assert.equal((await fetchBackend(down.url, { method: "POST", body: "{}" })).status, 503);
+    assert.equal(down.seen(), 1);
+  } finally {
+    quota.close();
+    down.close();
+  }
+});
+
+await test("a wait gives way to the caller's abort", async () => {
+  const server = await scripted([[429, { "Retry-After": "60" }, "{}"]]);
+  try {
+    const controller = new AbortController();
+    setTimeout(() => controller.abort(), 100);
+    const started = Date.now();
+    const response = await fetchBackend(server.url, { method: "POST", body: "{}", signal: controller.signal });
+    assert.ok(Date.now() - started < 5_000);
+    assert.equal(server.seen(), 1);
+    assert.ok(response.status === 429 || response.status === 200);
+  } catch (error) {
+    // Aborted while the next request began: also a caller's abort.
+    assert.equal(error.name, "AbortError");
+  } finally {
+    server.close();
+  }
+});
+
+await test("Retry-After reads seconds and dates", () => {
+  assert.equal(retryAfterMs("5"), 5000);
+  assert.equal(retryAfterMs("0"), 0);
+  assert.equal(retryAfterMs(null), null);
+  assert.equal(retryAfterMs("soon"), null);
+  assert.equal(retryAfterMs(new Date(10_000).toUTCString(), 4_000), 6000);
 });
 
 console.log(`backend fetch: ${passed} tests passed`);

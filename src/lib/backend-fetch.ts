@@ -79,9 +79,65 @@ export function describeTransportFailure(error: unknown): TransportFailure {
   return { code: code || "unknown", reason: "" };
 }
 
-export async function fetchBackend(url: string, init: RequestInit): Promise<Response> {
+// A busy backend (a shared inference server at its concurrency limit says
+// 429, or 503 with a Retry-After) is asked again, not reported: the turn
+// waits its place in line as the server asks and the table only sees the GM
+// thinking. A 429 that says the account is out of credit or quota is not
+// busy, and is handed back at once. The wait is bounded, and it gives way to
+// the caller's signal (Stop, a rewind, the request's own timeout).
+export const BACKEND_BUSY_PATIENCE_MS = 30 * 60_000;
+const BUSY_FIRST_WAIT_MS = 2_000;
+const BUSY_LONGEST_WAIT_MS = 20_000;
+const BUSY_LONGEST_ASKED_MS = 60_000;
+const OUT_OF_CREDIT = /insufficient[_ ]quota|billing|credit|exceeded your current quota|payment/i;
+
+// How long a Retry-After header asks for, in milliseconds: a number of
+// seconds or an HTTP date. Null when it asks for nothing usable.
+export function retryAfterMs(header: string | null, now = Date.now()): number | null {
+  const value = header?.trim();
+  if (!value) return null;
+  if (/^\d+(\.\d+)?$/.test(value)) return Math.round(Number(value) * 1000);
+  const at = Date.parse(value);
+  return Number.isFinite(at) ? Math.max(0, at - now) : null;
+}
+
+async function busyReply(response: Response): Promise<{ wait: number | null } | null> {
+  if (response.status !== 429 && response.status !== 503) return null;
+  const asked = retryAfterMs(response.headers.get("retry-after"));
+  if (response.status === 503 && asked === null) return null;
+  if (response.status === 429) {
+    const { text } = await readBody(response.clone(), 4096).catch(() => ({ text: "" }));
+    if (OUT_OF_CREDIT.test(text) && !/concurrency|too many requests|rate.?limit/i.test(text)) return null;
+  }
+  return { wait: asked };
+}
+
+function sleepUnlessAborted(ms: number, signal?: AbortSignal | null): Promise<void> {
+  return new Promise((resolve) => {
+    if (signal?.aborted) return resolve();
+    const done = () => {
+      clearTimeout(timer);
+      signal?.removeEventListener("abort", done);
+      resolve();
+    };
+    const timer = setTimeout(done, ms);
+    signal?.addEventListener("abort", done, { once: true });
+  });
+}
+
+// `waiting` hears each stretch of waiting begin and end, so a caller whose
+// own timeout is for the answer, not for the queue, can stop that clock
+// while its request stands in line.
+export interface BackendWaiting {
+  begin(): void;
+  end(): void;
+}
+
+export async function fetchBackend(url: string, init: RequestInit, waiting?: BackendWaiting): Promise<Response> {
   let current = new URL(url);
   let retried = false;
+  let busyFor = 0;
+  let busyTurns = 0;
   for (let hops = 0; ; hops += 1) {
     let response: Response;
     try {
@@ -93,6 +149,27 @@ export async function fetchBackend(url: string, init: RequestInit): Promise<Resp
       retried = true;
       hops -= 1;
       continue;
+    }
+    if (!init.signal?.aborted && busyFor < BACKEND_BUSY_PATIENCE_MS) {
+      const busy = await busyReply(response);
+      if (busy) {
+        await response.body?.cancel().catch(() => {});
+        const backoff = Math.min(BUSY_LONGEST_WAIT_MS, BUSY_FIRST_WAIT_MS * 1.5 ** busyTurns);
+        const wait = Math.min(
+          busy.wait === null ? backoff * (0.75 + Math.random() * 0.5) : Math.min(busy.wait, BUSY_LONGEST_ASKED_MS),
+          BACKEND_BUSY_PATIENCE_MS - busyFor,
+        );
+        busyTurns += 1;
+        busyFor += wait;
+        waiting?.begin();
+        try {
+          await sleepUnlessAborted(wait, init.signal);
+        } finally {
+          waiting?.end();
+        }
+        hops -= 1;
+        continue;
+      }
     }
     if (response.status < 300 || response.status >= 400) {
       return response;

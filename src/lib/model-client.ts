@@ -896,7 +896,12 @@ function createRequestTimeout(ms: number) {
     ranOut = true;
     controller.abort();
   };
-  const timer = setTimeout(abortNow, ms);
+  let timer = setTimeout(abortNow, ms);
+  // The clock is for the answer. While the backend has the request waiting
+  // its turn (busy, told to come back), it stands still.
+  let left = ms;
+  let startedAt = Date.now();
+  let waits = 0;
   // The DM job this call runs in may be stopped (the lead's Stop, a rewind,
   // the queue's watchdog: src/lib/dm/job-control.ts). The request goes with
   // it, headers or stream, and says so rather than blaming the backend.
@@ -911,6 +916,24 @@ function createRequestTimeout(ms: number) {
     abortNow,
     cancel: () => controller.abort(),
     clear: () => clearTimeout(timer),
+    waiting: {
+      begin: () => {
+        // A request standing in line is alive, so the queue's watchdog does
+        // not take the quiet for a stall.
+        noteJobProgress();
+        if (waits++ === 0) {
+          clearTimeout(timer);
+          left = Math.max(1, left - (Date.now() - startedAt));
+        }
+      },
+      end: () => {
+        noteJobProgress();
+        if (--waits === 0 && !ranOut) {
+          startedAt = Date.now();
+          timer = setTimeout(abortNow, left);
+        }
+      },
+    },
     timedOut: () => ranOut,
     stopped: () => job?.aborted === true && !ranOut,
   };
@@ -1608,7 +1631,7 @@ async function requestCustomMessageNow(
       headers["HTTP-Referer"] = serverEnv("OPENROUTER_APP_URL", "http://localhost:3000");
       headers["X-Title"] = serverEnv("OPENROUTER_APP_TITLE", "Traditional Game Master");
     }
-    upstream = await fetchBackend(endpoint, jsonPost(requestPayload, requestTimeout.signal, headers));
+    upstream = await fetchBackend(endpoint, jsonPost(requestPayload, requestTimeout.signal, headers), requestTimeout.waiting);
   } catch (error) {
     if (error instanceof BackendRefusal) {
       return { error: Response.json({ error: error.message }, { status: 502 }) };
@@ -2055,7 +2078,7 @@ async function requestLocalMessageNow(
   const guardedReasoning = guardReasoningDelta(Boolean(onDelta), requestTimeout.cancel, shown, reasoningCap(options, true));
   let upstream: Response;
   try {
-    upstream = await fetchBackend(`${baseUrl}/api/chat`, jsonPost(requestPayload, requestTimeout.signal));
+    upstream = await fetchBackend(`${baseUrl}/api/chat`, jsonPost(requestPayload, requestTimeout.signal), requestTimeout.waiting);
   } catch (error) {
     if (requestTimeout.stopped()) {
       return stoppedResult();
