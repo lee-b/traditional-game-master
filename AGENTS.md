@@ -17,6 +17,17 @@ one change each, against `main`. Local machines that carry `AGENTS.override.md`
 (gitignored, never committed) apply its fork alignment rules on top of this
 file. The sections below cover the areas with rules of their own.
 
+## master is public: never rewrite it
+
+`master` is a public branch that others may have cloned. Never force-push it,
+never reset or rebase it after it has been pushed, and never delete it. Every
+change, fix or sync reaches `master` as new commits on top of what is already
+there, so a plain `git push` always works; if a push is rejected, fetch and
+integrate, do not force. To bring in upstream, merge `upstream/main` into
+`master` (resolving conflicts once, in the merge) instead of rebasing the
+fork's history onto it. Rework that needs rewriting history belongs on a
+side branch, and lands on `master` only as a merge of it.
+
 ## Traditional content
 
 Preserve the main traditional races, classes, alignments and religions, and
